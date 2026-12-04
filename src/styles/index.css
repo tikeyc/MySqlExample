@@ -1,0 +1,195 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  color-scheme: light;
+  --bg: #f8f7f3;
+  --surface: #ffffff;
+  --surface-2: #f2efe8;
+  --surface-3: #eae6dd;
+  --fg: #16211f;
+  --muted: #66716e;
+  --faint: #98a29f;
+  --border: #e4e0d6;
+  --border-strong: #cfc9bb;
+  --accent: #0f766e;
+  --accent-strong: #115e59;
+  --accent-soft: rgba(15, 118, 110, 0.09);
+  --brand: #00758f;
+  --cta: #e2861a;
+  --cta-strong: #c97412;
+  --cta-soft: rgba(226, 134, 26, 0.12);
+  --success: #16794c;
+  --success-soft: rgba(22, 121, 76, 0.1);
+  --danger: #b42318;
+  --danger-soft: rgba(180, 35, 24, 0.08);
+  --warning: #9a6700;
+  --code-bg: #f6f3ec;
+  --shadow-soft: 0 18px 40px -28px rgba(22, 33, 31, 0.35);
+  --font-sans: "Inter", "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", "Songti SC", "STSong", Georgia, serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", "Cascadia Code", Consolas, "Liberation Mono", monospace;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0a1214;
+  --surface: #101b1e;
+  --surface-2: #152326;
+  --surface-3: #1a2b2e;
+  --fg: #e8efed;
+  --muted: #94a4a1;
+  --faint: #6d7f7c;
+  --border: #223235;
+  --border-strong: #31464a;
+  --accent: #4cc2d9;
+  --accent-strong: #7dd8e9;
+  --accent-soft: rgba(76, 194, 217, 0.12);
+  --brand: #4cc2d9;
+  --cta: #f2a33a;
+  --cta-strong: #ffc06b;
+  --cta-soft: rgba(242, 163, 58, 0.14);
+  --success: #5ccf9a;
+  --success-soft: rgba(92, 207, 154, 0.12);
+  --danger: #ff8a80;
+  --danger-soft: rgba(255, 138, 128, 0.12);
+  --warning: #e7b955;
+  --code-bg: #0d181b;
+  --shadow-soft: 0 20px 50px -30px rgba(0, 0, 0, 0.9);
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--cta-soft);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+*::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+/* Shiki output */
+.shiki {
+  margin: 0;
+  padding: 1rem 1.1rem;
+  overflow-x: auto;
+  background: transparent !important;
+  font-family: var(--font-mono);
+  font-size: 12.75px;
+  line-height: 1.75;
+}
+
+.shiki code {
+  counter-reset: line;
+}
+
+.shiki .line::before {
+  counter-increment: line;
+  content: counter(line);
+  display: inline-block;
+  width: 2rem;
+  margin-right: 1rem;
+  text-align: right;
+  color: var(--faint);
+  opacity: 0.65;
+  user-select: none;
+}
+
+:where(a, button, summary, input, textarea, select, [role="tab"], [role="option"]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.85);
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.45s ease-out both;
+}
+
+.loading-bar {
+  background: linear-gradient(90deg, var(--surface-2), var(--surface-3), var(--surface-2));
+  background-size: 200% 100%;
+  animation: shimmer 1.2s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Dot-grid backdrop used on the hero */
+.dot-grid {
+  background-image: radial-gradient(circle at 1px 1px, var(--border-strong) 1px, transparent 0);
+  background-size: 22px 22px;
+}

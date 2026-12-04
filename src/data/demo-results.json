@@ -1,0 +1,6688 @@
+{
+  "generatedAt": "2026-11-25T06:47:05.132Z",
+  "serverVersion": "5.7.44-log",
+  "database": "mysql_example",
+  "results": {
+    "select-all": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "rows",
+          "statement": "-- 查询客户表全部列\nSELECT * FROM customers ORDER BY id",
+          "columns": [
+            {
+              "name": "id",
+              "type": "LONG",
+              "numeric": true
+            },
+            {
+              "name": "name",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "email",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "city",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "level",
+              "type": "STRING",
+              "numeric": false
+            },
+            {
+              "name": "points",
+              "type": "LONG",
+              "numeric": true
+            },
+            {
+              "name": "is_active",
+              "type": "TINY",
+              "numeric": true
+            },
+            {
+              "name": "profile",
+              "type": "JSON",
+              "numeric": false
+            },
+            {
+              "name": "created_at",
+              "type": "DATETIME",
+              "numeric": false
+            }
+          ],
+          "rowCount": 12,
+          "rows": [
+            [
+              1,
+              "张伟",
+              "zhangwei@example.com",
+              "杭州",
+              "gold",
+              1580,
+              1,
+              {
+                "vip": true,
+                "tags": [
+                  "数码",
+                  "咖啡"
+                ]
+              },
+              "2024-01-12 09:24:00"
+            ],
+            [
+              2,
+              "李娜",
+              "lina@example.com",
+              "上海",
+              "silver",
+              860,
+              1,
+              {
+                "tags": [
+                  "图书"
+                ]
+              },
+              "2024-02-03 14:10:00"
+            ],
+            [
+              3,
+              "王强",
+              "wangqiang@example.com",
+              "北京",
+              "gold",
+              2210,
+              1,
+              {
+                "vip": true,
+                "tags": [
+                  "运动",
+                  "数码"
+                ]
+              },
+              "2024-02-18 11:05:00"
+            ],
+            [
+              4,
+              "刘洋",
+              "liuyang@example.com",
+              "深圳",
+              "bronze",
+              210,
+              1,
+              {
+                "tags": [
+                  "美妆"
+                ]
+              },
+              "2024-03-07 16:42:00"
+            ],
+            [
+              5,
+              "陈静",
+              "chenjing@example.com",
+              "杭州",
+              "silver",
+              940,
+              1,
+              {
+                "tags": [
+                  "家居"
+                ]
+              },
+              "2024-04-21 10:18:00"
+            ],
+            [
+              6,
+              "杨磊",
+              "yanglei@example.com",
+              "成都",
+              "bronze",
+              120,
+              1,
+              {
+                "tags": []
+              },
+              "2024-05-09 20:03:00"
+            ],
+            [
+              7,
+              "赵敏",
+              "zhaomin@example.com",
+              "上海",
+              "gold",
+              1760,
+              1,
+              {
+                "vip": true,
+                "tags": [
+                  "图书",
+                  "数码"
+                ]
+              },
+              "2024-06-14 08:47:00"
+            ],
+            [
+              8,
+              "孙悦",
+              "sunyue@example.com",
+              "广州",
+              "silver",
+              670,
+              1,
+              {
+                "tags": [
+                  "运动"
+                ]
+              },
+              "2024-07-02 19:12:00"
+            ],
+            [
+              9,
+              "周杰",
+              "zhoujie@example.com",
+              "北京",
+              "bronze",
+              45,
+              0,
+              {
+                "tags": []
+              },
+              "2024-08-25 13:30:00"
+            ],
+            [
+              10,
+              "吴倩",
+              "wuqian@example.com",
+              "杭州",
+              "gold",
+              1320,
+              1,
+              {
+                "vip": true,
+                "tags": [
+                  "家居",
+                  "美妆"
+                ]
+              },
+              "2024-09-11 15:26:00"
+            ],
+            [
+              11,
+              "郑雨",
+              "zhengyu@example.com",
+              "深圳",
+              "silver",
+              830,
+              1,
+              {
+                "tags": [
+                  "数码"
+                ]
+              },
+              "2024-10-30 09:55:00"
+            ],
+            [
+              12,
+              "冯雪",
+              "fengxue@example.com",
+              "成都",
+              "bronze",
+              90,
+              0,
+              {
+                "tags": [
+                  "图书"
+                ]
+              },
+              "2024-12-08 21:08:00"
+            ]
+          ]
+        }
+      ],
+      "demoId": "select-all",
+      "durationMs": 3,
+      "executedAt": "2026-11-25T06:47:04.935Z",
+      "capture": "rollback"
+    },
+    "select-columns": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "rows",
+          "statement": "-- 只取需要的列，并用 AS 起中文别名\nSELECT id, name AS 姓名, city AS 城市, level AS 等级, points AS 积分\nFROM customers\nORDER BY points DESC\nLIMIT 8",
+          "columns": [
+            {
+              "name": "id",
+              "type": "LONG",
+              "numeric": true
+            },
+            {
+              "name": "姓名",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "城市",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "等级",
+              "type": "STRING",
+              "numeric": false
+            },
+            {
+              "name": "积分",
+              "type": "LONG",
+              "numeric": true
+            }
+          ],
+          "rowCount": 8,
+          "rows": [
+            [
+              3,
+              "王强",
+              "北京",
+              "gold",
+              2210
+            ],
+            [
+              7,
+              "赵敏",
+              "上海",
+              "gold",
+              1760
+            ],
+            [
+              1,
+              "张伟",
+              "杭州",
+              "gold",
+              1580
+            ],
+            [
+              10,
+              "吴倩",
+              "杭州",
+              "gold",
+              1320
+            ],
+            [
+              5,
+              "陈静",
+              "杭州",
+              "silver",
+              940
+            ],
+            [
+              2,
+              "李娜",
+              "上海",
+              "silver",
+              860
+            ],
+            [
+              11,
+              "郑雨",
+              "深圳",
+              "silver",
+              830
+            ],
+            [
+              8,
+              "孙悦",
+              "广州",
+              "silver",
+              670
+            ]
+          ]
+        }
+      ],
+      "demoId": "select-columns",
+      "durationMs": 1,
+      "executedAt": "2026-11-25T06:47:04.937Z",
+      "capture": "rollback"
+    },
+    "where-filter": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "rows",
+          "statement": "SELECT name AS 姓名, city AS 城市, level AS 等级, points AS 积分\nFROM customers\nWHERE city = '杭州' AND level = 'gold'\nORDER BY points DESC",
+          "columns": [
+            {
+              "name": "姓名",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "城市",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "等级",
+              "type": "STRING",
+              "numeric": false
+            },
+            {
+              "name": "积分",
+              "type": "LONG",
+              "numeric": true
+            }
+          ],
+          "rowCount": 2,
+          "rows": [
+            [
+              "张伟",
+              "杭州",
+              "gold",
+              1580
+            ],
+            [
+              "吴倩",
+              "杭州",
+              "gold",
+              1320
+            ]
+          ]
+        }
+      ],
+      "demoId": "where-filter",
+      "durationMs": 1,
+      "executedAt": "2026-11-25T06:47:04.938Z",
+      "capture": "rollback"
+    },
+    "order-limit": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "rows",
+          "statement": "-- 在售商品按价格降序，跳过前 3 条再取 5 条\nSELECT name AS 商品, price AS 价格, stock AS 库存\nFROM products\nWHERE status = 'on_sale'\nORDER BY price DESC\nLIMIT 5 OFFSET 3",
+          "columns": [
+            {
+              "name": "商品",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "价格",
+              "type": "NEWDECIMAL",
+              "numeric": true
+            },
+            {
+              "name": "库存",
+              "type": "LONG",
+              "numeric": true
+            }
+          ],
+          "rowCount": 5,
+          "rows": [
+            [
+              "机械键盘",
+              "499.00",
+              65
+            ],
+            [
+              "智能手环",
+              "259.00",
+              120
+            ],
+            [
+              "香薰加湿器",
+              "199.00",
+              36
+            ],
+            [
+              "移动电源",
+              "159.00",
+              88
+            ],
+            [
+              "深入理解计算机系统",
+              "139.00",
+              40
+            ]
+          ]
+        }
+      ],
+      "demoId": "order-limit",
+      "durationMs": 1,
+      "executedAt": "2026-11-25T06:47:04.939Z",
+      "capture": "rollback"
+    },
+    "distinct": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "rows",
+          "statement": "SELECT DISTINCT city AS 城市\nFROM customers\nORDER BY city",
+          "columns": [
+            {
+              "name": "城市",
+              "type": "VAR_STRING",
+              "numeric": false
+            }
+          ],
+          "rowCount": 6,
+          "rows": [
+            [
+              "上海"
+            ],
+            [
+              "北京"
+            ],
+            [
+              "广州"
+            ],
+            [
+              "成都"
+            ],
+            [
+              "杭州"
+            ],
+            [
+              "深圳"
+            ]
+          ]
+        }
+      ],
+      "demoId": "distinct",
+      "durationMs": 1,
+      "executedAt": "2026-11-25T06:47:04.940Z",
+      "capture": "rollback"
+    },
+    "like-match": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "rows",
+          "statement": "SELECT name AS 姓名, email AS 邮箱, city AS 城市\nFROM customers\nWHERE name LIKE '张%' OR name LIKE '陈%' OR email LIKE '%sun%'\nORDER BY id",
+          "columns": [
+            {
+              "name": "姓名",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "邮箱",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "城市",
+              "type": "VAR_STRING",
+              "numeric": false
+            }
+          ],
+          "rowCount": 3,
+          "rows": [
+            [
+              "张伟",
+              "zhangwei@example.com",
+              "杭州"
+            ],
+            [
+              "陈静",
+              "chenjing@example.com",
+              "杭州"
+            ],
+            [
+              "孙悦",
+              "sunyue@example.com",
+              "广州"
+            ]
+          ]
+        }
+      ],
+      "demoId": "like-match",
+      "durationMs": 1,
+      "executedAt": "2026-11-25T06:47:04.941Z",
+      "capture": "rollback"
+    },
+    "between": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "rows",
+          "statement": "SELECT name AS 商品, price AS 单价\nFROM products\nWHERE price BETWEEN 100 AND 500\nORDER BY price",
+          "columns": [
+            {
+              "name": "商品",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "单价",
+              "type": "NEWDECIMAL",
+              "numeric": true
+            }
+          ],
+          "rowCount": 8,
+          "rows": [
+            [
+              "防晒霜",
+              "119.00"
+            ],
+            [
+              "记忆棉枕头",
+              "129.00"
+            ],
+            [
+              "深入理解计算机系统",
+              "139.00"
+            ],
+            [
+              "移动电源",
+              "159.00"
+            ],
+            [
+              "香薰加湿器",
+              "199.00"
+            ],
+            [
+              "北欧台灯",
+              "249.00"
+            ],
+            [
+              "智能手环",
+              "259.00"
+            ],
+            [
+              "机械键盘",
+              "499.00"
+            ]
+          ]
+        }
+      ],
+      "demoId": "between",
+      "durationMs": 0,
+      "executedAt": "2026-11-25T06:47:04.941Z",
+      "capture": "rollback"
+    },
+    "in-list": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "rows",
+          "statement": "SELECT name AS 姓名, level AS 等级, points AS 积分\nFROM customers\nWHERE level IN ('gold', 'silver')\nORDER BY level DESC, points DESC",
+          "columns": [
+            {
+              "name": "姓名",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "等级",
+              "type": "STRING",
+              "numeric": false
+            },
+            {
+              "name": "积分",
+              "type": "LONG",
+              "numeric": true
+            }
+          ],
+          "rowCount": 8,
+          "rows": [
+            [
+              "王强",
+              "gold",
+              2210
+            ],
+            [
+              "赵敏",
+              "gold",
+              1760
+            ],
+            [
+              "张伟",
+              "gold",
+              1580
+            ],
+            [
+              "吴倩",
+              "gold",
+              1320
+            ],
+            [
+              "陈静",
+              "silver",
+              940
+            ],
+            [
+              "李娜",
+              "silver",
+              860
+            ],
+            [
+              "郑雨",
+              "silver",
+              830
+            ],
+            [
+              "孙悦",
+              "silver",
+              670
+            ]
+          ]
+        }
+      ],
+      "demoId": "in-list",
+      "durationMs": 1,
+      "executedAt": "2026-11-25T06:47:04.942Z",
+      "capture": "rollback"
+    },
+    "null-check": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "rows",
+          "statement": "-- 找出没有填写备注的订单\nSELECT id AS 订单号, customer_id AS 客户, remark AS 备注\nFROM orders\nWHERE remark IS NULL\nORDER BY id\nLIMIT 8",
+          "columns": [
+            {
+              "name": "订单号",
+              "type": "LONG",
+              "numeric": true
+            },
+            {
+              "name": "客户",
+              "type": "LONG",
+              "numeric": true
+            },
+            {
+              "name": "备注",
+              "type": "VAR_STRING",
+              "numeric": false
+            }
+          ],
+          "rowCount": 8,
+          "rows": [
+            [
+              1,
+              1,
+              null
+            ],
+            [
+              4,
+              5,
+              null
+            ],
+            [
+              7,
+              1,
+              null
+            ],
+            [
+              9,
+              9,
+              null
+            ],
+            [
+              10,
+              3,
+              null
+            ],
+            [
+              12,
+              2,
+              null
+            ],
+            [
+              14,
+              7,
+              null
+            ],
+            [
+              15,
+              1,
+              null
+            ]
+          ]
+        }
+      ],
+      "demoId": "null-check",
+      "durationMs": 2,
+      "executedAt": "2026-11-25T06:47:04.944Z",
+      "capture": "rollback"
+    },
+    "date-between": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "rows",
+          "statement": "SELECT id AS 订单号, status AS 状态, total_amount AS 金额, ordered_at AS 下单时间\nFROM orders\nWHERE ordered_at BETWEEN '2026-10-01 00:00:00' AND '2026-10-31 23:59:59'\nORDER BY ordered_at",
+          "columns": [
+            {
+              "name": "订单号",
+              "type": "LONG",
+              "numeric": true
+            },
+            {
+              "name": "状态",
+              "type": "STRING",
+              "numeric": false
+            },
+            {
+              "name": "金额",
+              "type": "NEWDECIMAL",
+              "numeric": true
+            },
+            {
+              "name": "下单时间",
+              "type": "DATETIME",
+              "numeric": false
+            }
+          ],
+          "rowCount": 5,
+          "rows": [
+            [
+              13,
+              "completed",
+              "249.00",
+              "2026-10-01 09:09:00"
+            ],
+            [
+              14,
+              "pending",
+              "1299.00",
+              "2026-10-06 13:45:00"
+            ],
+            [
+              15,
+              "completed",
+              "238.00",
+              "2026-10-12 16:30:00"
+            ],
+            [
+              16,
+              "cancelled",
+              "69.00",
+              "2026-10-18 18:22:00"
+            ],
+            [
+              17,
+              "paid",
+              "499.00",
+              "2026-10-25 11:56:00"
+            ]
+          ]
+        }
+      ],
+      "demoId": "date-between",
+      "durationMs": 0,
+      "executedAt": "2026-11-25T06:47:04.944Z",
+      "capture": "rollback"
+    },
+    "select-expression": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "rows",
+          "statement": "SELECT\n  CONCAT(name, ' / ', city) AS 客户,\n  points * 2 AS 双倍积分,\n  ROUND(points / 100, 1) AS 等级分,\n  NOW() AS 当前时间\nFROM customers\nORDER BY points DESC\nLIMIT 5",
+          "columns": [
+            {
+              "name": "客户",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "双倍积分",
+              "type": "LONGLONG",
+              "numeric": true
+            },
+            {
+              "name": "等级分",
+              "type": "NEWDECIMAL",
+              "numeric": true
+            },
+            {
+              "name": "当前时间",
+              "type": "DATETIME",
+              "numeric": false
+            }
+          ],
+          "rowCount": 5,
+          "rows": [
+            [
+              "王强 / 北京",
+              4420,
+              "22.1",
+              "2026-11-25 14:47:04"
+            ],
+            [
+              "赵敏 / 上海",
+              3520,
+              "17.6",
+              "2026-11-25 14:47:04"
+            ],
+            [
+              "张伟 / 杭州",
+              3160,
+              "15.8",
+              "2026-11-25 14:47:04"
+            ],
+            [
+              "吴倩 / 杭州",
+              2640,
+              "13.2",
+              "2026-11-25 14:47:04"
+            ],
+            [
+              "陈静 / 杭州",
+              1880,
+              "9.4",
+              "2026-11-25 14:47:04"
+            ]
+          ]
+        }
+      ],
+      "demoId": "select-expression",
+      "durationMs": 1,
+      "executedAt": "2026-11-25T06:47:04.945Z",
+      "capture": "rollback"
+    },
+    "regexp": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "rows",
+          "statement": "SELECT id, name, email, city\nFROM customers\nWHERE email REGEXP '@example\\.com$'\n  AND name REGEXP '^(张|陈|王)'\nORDER BY id",
+          "columns": [
+            {
+              "name": "id",
+              "type": "LONG",
+              "numeric": true
+            },
+            {
+              "name": "name",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "email",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "city",
+              "type": "VAR_STRING",
+              "numeric": false
+            }
+          ],
+          "rowCount": 3,
+          "rows": [
+            [
+              1,
+              "张伟",
+              "zhangwei@example.com",
+              "杭州"
+            ],
+            [
+              3,
+              "王强",
+              "wangqiang@example.com",
+              "北京"
+            ],
+            [
+              5,
+              "陈静",
+              "chenjing@example.com",
+              "杭州"
+            ]
+          ]
+        }
+      ],
+      "demoId": "regexp",
+      "durationMs": 0,
+      "executedAt": "2026-11-25T06:47:04.945Z",
+      "capture": "rollback"
+    },
+    "order-multi": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "rows",
+          "statement": "SELECT name, city, level, points\nFROM customers\nWHERE is_active = 1\nORDER BY city ASC, level DESC, points DESC\nLIMIT 12",
+          "columns": [
+            {
+              "name": "name",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "city",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "level",
+              "type": "STRING",
+              "numeric": false
+            },
+            {
+              "name": "points",
+              "type": "LONG",
+              "numeric": true
+            }
+          ],
+          "rowCount": 10,
+          "rows": [
+            [
+              "赵敏",
+              "上海",
+              "gold",
+              1760
+            ],
+            [
+              "李娜",
+              "上海",
+              "silver",
+              860
+            ],
+            [
+              "王强",
+              "北京",
+              "gold",
+              2210
+            ],
+            [
+              "孙悦",
+              "广州",
+              "silver",
+              670
+            ],
+            [
+              "杨磊",
+              "成都",
+              "bronze",
+              120
+            ],
+            [
+              "张伟",
+              "杭州",
+              "gold",
+              1580
+            ],
+            [
+              "吴倩",
+              "杭州",
+              "gold",
+              1320
+            ],
+            [
+              "陈静",
+              "杭州",
+              "silver",
+              940
+            ],
+            [
+              "郑雨",
+              "深圳",
+              "silver",
+              830
+            ],
+            [
+              "刘洋",
+              "深圳",
+              "bronze",
+              210
+            ]
+          ]
+        }
+      ],
+      "demoId": "order-multi",
+      "durationMs": 1,
+      "executedAt": "2026-11-25T06:47:04.946Z",
+      "capture": "rollback"
+    },
+    "agg-basic": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "rows",
+          "statement": "SELECT\n  COUNT(*) AS 客户总数,\n  SUM(points) AS 积分总和,\n  ROUND(AVG(points), 1) AS 平均积分,\n  MAX(points) AS 最高积分,\n  MIN(points) AS 最低积分\nFROM customers",
+          "columns": [
+            {
+              "name": "客户总数",
+              "type": "LONGLONG",
+              "numeric": true
+            },
+            {
+              "name": "积分总和",
+              "type": "NEWDECIMAL",
+              "numeric": true
+            },
+            {
+              "name": "平均积分",
+              "type": "NEWDECIMAL",
+              "numeric": true
+            },
+            {
+              "name": "最高积分",
+              "type": "LONG",
+              "numeric": true
+            },
+            {
+              "name": "最低积分",
+              "type": "LONG",
+              "numeric": true
+            }
+          ],
+          "rowCount": 1,
+          "rows": [
+            [
+              12,
+              "10635",
+              "886.3",
+              2210,
+              45
+            ]
+          ]
+        }
+      ],
+      "demoId": "agg-basic",
+      "durationMs": 1,
+      "executedAt": "2026-11-25T06:47:04.947Z",
+      "capture": "rollback"
+    },
+    "group-by-city": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "rows",
+          "statement": "SELECT city AS 城市, COUNT(*) AS 客户数, SUM(points) AS 总积分\nFROM customers\nGROUP BY city\nORDER BY 客户数 DESC, 城市",
+          "columns": [
+            {
+              "name": "城市",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "客户数",
+              "type": "LONGLONG",
+              "numeric": true
+            },
+            {
+              "name": "总积分",
+              "type": "NEWDECIMAL",
+              "numeric": true
+            }
+          ],
+          "rowCount": 6,
+          "rows": [
+            [
+              "杭州",
+              3,
+              "3840"
+            ],
+            [
+              "上海",
+              2,
+              "2620"
+            ],
+            [
+              "北京",
+              2,
+              "2255"
+            ],
+            [
+              "成都",
+              2,
+              "210"
+            ],
+            [
+              "深圳",
+              2,
+              "1040"
+            ],
+            [
+              "广州",
+              1,
+              "670"
+            ]
+          ]
+        }
+      ],
+      "demoId": "group-by-city",
+      "durationMs": 0,
+      "executedAt": "2026-11-25T06:47:04.947Z",
+      "capture": "rollback"
+    },
+    "group-by-join": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "rows",
+          "statement": "SELECT c.name AS 分类,\n       COUNT(p.id) AS 商品数,\n       ROUND(AVG(p.price), 2) AS 平均价格,\n       SUM(p.stock) AS 总库存\nFROM categories c\nLEFT JOIN products p ON p.category_id = c.id\nGROUP BY c.id, c.name\nORDER BY 商品数 DESC, c.id",
+          "columns": [
+            {
+              "name": "分类",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "商品数",
+              "type": "LONGLONG",
+              "numeric": true
+            },
+            {
+              "name": "平均价格",
+              "type": "NEWDECIMAL",
+              "numeric": true
+            },
+            {
+              "name": "总库存",
+              "type": "NEWDECIMAL",
+              "numeric": true
+            }
+          ],
+          "rowCount": 5,
+          "rows": [
+            [
+              "数码",
+              5,
+              "623.00",
+              "315"
+            ],
+            [
+              "家居",
+              4,
+              "164.00",
+              "308"
+            ],
+            [
+              "图书",
+              3,
+              "99.00",
+              "214"
+            ],
+            [
+              "运动",
+              3,
+              "879.00",
+              "98"
+            ],
+            [
+              "美妆",
+              2,
+              "94.00",
+              "102"
+            ]
+          ]
+        }
+      ],
+      "demoId": "group-by-join",
+      "durationMs": 2,
+      "executedAt": "2026-11-25T06:47:04.949Z",
+      "capture": "rollback"
+    },
+    "having": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "rows",
+          "statement": "SELECT c.id AS 客户ID, c.name AS 客户,\n       COUNT(o.id) AS 订单数, SUM(o.total_amount) AS 总消费\nFROM customers c\nJOIN orders o ON o.customer_id = c.id\nWHERE o.status <> 'cancelled'\nGROUP BY c.id, c.name\nHAVING COUNT(o.id) >= 2\nORDER BY 总消费 DESC",
+          "columns": [
+            {
+              "name": "客户ID",
+              "type": "LONG",
+              "numeric": true
+            },
+            {
+              "name": "客户",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "订单数",
+              "type": "LONGLONG",
+              "numeric": true
+            },
+            {
+              "name": "总消费",
+              "type": "NEWDECIMAL",
+              "numeric": true
+            }
+          ],
+          "rowCount": 7,
+          "rows": [
+            [
+              3,
+              "王强",
+              3,
+              "3422.00"
+            ],
+            [
+              7,
+              "赵敏",
+              2,
+              "2757.00"
+            ],
+            [
+              8,
+              "孙悦",
+              2,
+              "2726.00"
+            ],
+            [
+              1,
+              "张伟",
+              4,
+              "1693.00"
+            ],
+            [
+              10,
+              "吴倩",
+              2,
+              "906.00"
+            ],
+            [
+              5,
+              "陈静",
+              2,
+              "606.00"
+            ],
+            [
+              2,
+              "李娜",
+              2,
+              "394.00"
+            ]
+          ]
+        }
+      ],
+      "demoId": "having",
+      "durationMs": 1,
+      "executedAt": "2026-11-25T06:47:04.950Z",
+      "capture": "rollback"
+    },
+    "group-concat": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "rows",
+          "statement": "SELECT o.id AS 订单号, c.name AS 客户,\n       GROUP_CONCAT(p.name ORDER BY p.name SEPARATOR ' / ') AS 商品清单\nFROM orders o\nJOIN customers c ON c.id = o.customer_id\nJOIN order_items oi ON oi.order_id = o.id\nJOIN products p ON p.id = oi.product_id\nGROUP BY o.id, c.name\nORDER BY o.id\nLIMIT 6",
+          "columns": [
+            {
+              "name": "订单号",
+              "type": "LONG",
+              "numeric": true
+            },
+            {
+              "name": "客户",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "商品清单",
+              "type": "VAR_STRING",
+              "numeric": false
+            }
+          ],
+          "rowCount": 6,
+          "rows": [
+            [
+              1,
+              "张伟",
+              "无线降噪耳机 / 移动电源"
+            ],
+            [
+              2,
+              "王强",
+              "智能手环 / 机械键盘"
+            ],
+            [
+              3,
+              "李娜",
+              "MySQL 必知必会 / 设计数据密集型应用"
+            ],
+            [
+              4,
+              "陈静",
+              "折叠收纳箱 / 香薰加湿器"
+            ],
+            [
+              5,
+              "赵敏",
+              "便携显示器 / 移动电源"
+            ],
+            [
+              6,
+              "刘洋",
+              "防晒霜"
+            ]
+          ]
+        }
+      ],
+      "demoId": "group-concat",
+      "durationMs": 2,
+      "executedAt": "2026-11-25T06:47:04.952Z",
+      "capture": "rollback"
+    },
+    "conditional-agg": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "rows",
+          "statement": "SELECT\n  COUNT(*) AS 订单总数,\n  SUM(status = 'completed') AS 已完成,\n  SUM(status = 'pending') AS 待处理,\n  SUM(status = 'cancelled') AS 已取消,\n  ROUND(SUM(status = 'completed') / COUNT(*) * 100, 1) AS 完成率百分比\nFROM orders",
+          "columns": [
+            {
+              "name": "订单总数",
+              "type": "LONGLONG",
+              "numeric": true
+            },
+            {
+              "name": "已完成",
+              "type": "NEWDECIMAL",
+              "numeric": true
+            },
+            {
+              "name": "待处理",
+              "type": "NEWDECIMAL",
+              "numeric": true
+            },
+            {
+              "name": "已取消",
+              "type": "NEWDECIMAL",
+              "numeric": true
+            },
+            {
+              "name": "完成率百分比",
+              "type": "NEWDECIMAL",
+              "numeric": true
+            }
+          ],
+          "rowCount": 1,
+          "rows": [
+            [
+              21,
+              "9",
+              "3",
+              "2",
+              "42.9"
+            ]
+          ]
+        }
+      ],
+      "demoId": "conditional-agg",
+      "durationMs": 1,
+      "executedAt": "2026-11-25T06:47:04.953Z",
+      "capture": "rollback"
+    },
+    "count-distinct": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "rows",
+          "statement": "SELECT\n  COUNT(*) AS 订单总数,\n  COUNT(remark) AS 有备注订单,\n  COUNT(DISTINCT customer_id) AS 下单客户数,\n  COUNT(DISTINCT status) AS 状态种类\nFROM orders",
+          "columns": [
+            {
+              "name": "订单总数",
+              "type": "LONGLONG",
+              "numeric": true
+            },
+            {
+              "name": "有备注订单",
+              "type": "LONGLONG",
+              "numeric": true
+            },
+            {
+              "name": "下单客户数",
+              "type": "LONGLONG",
+              "numeric": true
+            },
+            {
+              "name": "状态种类",
+              "type": "LONGLONG",
+              "numeric": true
+            }
+          ],
+          "rowCount": 1,
+          "rows": [
+            [
+              21,
+              9,
+              10,
+              5
+            ]
+          ]
+        }
+      ],
+      "demoId": "count-distinct",
+      "durationMs": 1,
+      "executedAt": "2026-11-25T06:47:04.954Z",
+      "capture": "rollback"
+    },
+    "min-max-avg": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "rows",
+          "statement": "SELECT\n  COUNT(*) AS 商品数,\n  MIN(price) AS 最低价,\n  MAX(price) AS 最高价,\n  ROUND(AVG(price), 2) AS 均价,\n  SUM(stock) AS 总库存\nFROM products",
+          "columns": [
+            {
+              "name": "商品数",
+              "type": "LONGLONG",
+              "numeric": true
+            },
+            {
+              "name": "最低价",
+              "type": "NEWDECIMAL",
+              "numeric": true
+            },
+            {
+              "name": "最高价",
+              "type": "NEWDECIMAL",
+              "numeric": true
+            },
+            {
+              "name": "均价",
+              "type": "NEWDECIMAL",
+              "numeric": true
+            },
+            {
+              "name": "总库存",
+              "type": "NEWDECIMAL",
+              "numeric": true
+            }
+          ],
+          "rowCount": 1,
+          "rows": [
+            [
+              17,
+              "49.00",
+              "2499.00",
+              "405.47",
+              "1037"
+            ]
+          ]
+        }
+      ],
+      "demoId": "min-max-avg",
+      "durationMs": 0,
+      "executedAt": "2026-11-25T06:47:04.954Z",
+      "capture": "rollback"
+    },
+    "group-rollup": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "rows",
+          "statement": "SELECT\n  status AS 状态,\n  COUNT(*) AS 订单数,\n  ROUND(SUM(total_amount), 2) AS 金额\nFROM orders\nGROUP BY status WITH ROLLUP",
+          "columns": [
+            {
+              "name": "状态",
+              "type": "STRING",
+              "numeric": false
+            },
+            {
+              "name": "订单数",
+              "type": "LONGLONG",
+              "numeric": true
+            },
+            {
+              "name": "金额",
+              "type": "NEWDECIMAL",
+              "numeric": true
+            }
+          ],
+          "rowCount": 6,
+          "rows": [
+            [
+              "pending",
+              3,
+              "6386.00"
+            ],
+            [
+              "paid",
+              4,
+              "1952.00"
+            ],
+            [
+              "shipped",
+              3,
+              "1973.00"
+            ],
+            [
+              "completed",
+              9,
+              "4949.00"
+            ],
+            [
+              "cancelled",
+              2,
+              "188.00"
+            ],
+            [
+              null,
+              21,
+              "15448.00"
+            ]
+          ]
+        }
+      ],
+      "demoId": "group-rollup",
+      "durationMs": 1,
+      "executedAt": "2026-11-25T06:47:04.955Z",
+      "capture": "rollback"
+    },
+    "inner-join": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "rows",
+          "statement": "SELECT o.id AS 订单号, c.name AS 客户, o.status AS 状态,\n       o.total_amount AS 金额, o.ordered_at AS 下单时间\nFROM orders o\nINNER JOIN customers c ON c.id = o.customer_id\nORDER BY o.ordered_at DESC\nLIMIT 8",
+          "columns": [
+            {
+              "name": "订单号",
+              "type": "LONG",
+              "numeric": true
+            },
+            {
+              "name": "客户",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "状态",
+              "type": "STRING",
+              "numeric": false
+            },
+            {
+              "name": "金额",
+              "type": "NEWDECIMAL",
+              "numeric": true
+            },
+            {
+              "name": "下单时间",
+              "type": "DATETIME",
+              "numeric": false
+            }
+          ],
+          "rowCount": 8,
+          "rows": [
+            [
+              21,
+              "张伟",
+              "shipped",
+              "199.00",
+              "2026-11-20 09:36:00"
+            ],
+            [
+              20,
+              "杨磊",
+              "paid",
+              "257.00",
+              "2026-11-15 10:25:00"
+            ],
+            [
+              19,
+              "孙悦",
+              "pending",
+              "2588.00",
+              "2026-11-09 20:40:00"
+            ],
+            [
+              18,
+              "王强",
+              "completed",
+              "1247.00",
+              "2026-11-02 14:14:00"
+            ],
+            [
+              17,
+              "吴倩",
+              "paid",
+              "499.00",
+              "2026-10-25 11:56:00"
+            ],
+            [
+              16,
+              "杨磊",
+              "cancelled",
+              "69.00",
+              "2026-10-18 18:22:00"
+            ],
+            [
+              15,
+              "张伟",
+              "completed",
+              "238.00",
+              "2026-10-12 16:30:00"
+            ],
+            [
+              14,
+              "赵敏",
+              "pending",
+              "1299.00",
+              "2026-10-06 13:45:00"
+            ]
+          ]
+        }
+      ],
+      "demoId": "inner-join",
+      "durationMs": 0,
+      "executedAt": "2026-11-25T06:47:04.955Z",
+      "capture": "rollback"
+    },
+    "multi-join": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "rows",
+          "statement": "SELECT o.id AS 订单号, c.name AS 客户,\n       p.name AS 商品, oi.quantity AS 数量,\n       oi.unit_price AS 单价,\n       oi.quantity * oi.unit_price AS 小计\nFROM orders o\nJOIN customers c ON c.id = o.customer_id\nJOIN order_items oi ON oi.order_id = o.id\nJOIN products p ON p.id = oi.product_id\nORDER BY o.id, oi.id\nLIMIT 12",
+          "columns": [
+            {
+              "name": "订单号",
+              "type": "LONG",
+              "numeric": true
+            },
+            {
+              "name": "客户",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "商品",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "数量",
+              "type": "LONG",
+              "numeric": true
+            },
+            {
+              "name": "单价",
+              "type": "NEWDECIMAL",
+              "numeric": true
+            },
+            {
+              "name": "小计",
+              "type": "NEWDECIMAL",
+              "numeric": true
+            }
+          ],
+          "rowCount": 12,
+          "rows": [
+            [
+              1,
+              "张伟",
+              "无线降噪耳机",
+              1,
+              "899.00",
+              "899.00"
+            ],
+            [
+              1,
+              "张伟",
+              "移动电源",
+              1,
+              "159.00",
+              "159.00"
+            ],
+            [
+              2,
+              "王强",
+              "机械键盘",
+              1,
+              "499.00",
+              "499.00"
+            ],
+            [
+              2,
+              "王强",
+              "智能手环",
+              1,
+              "259.00",
+              "259.00"
+            ],
+            [
+              3,
+              "李娜",
+              "MySQL 必知必会",
+              2,
+              "59.00",
+              "118.00"
+            ],
+            [
+              3,
+              "李娜",
+              "设计数据密集型应用",
+              1,
+              "99.00",
+              "99.00"
+            ],
+            [
+              4,
+              "陈静",
+              "香薰加湿器",
+              1,
+              "199.00",
+              "199.00"
+            ],
+            [
+              4,
+              "陈静",
+              "折叠收纳箱",
+              2,
+              "79.00",
+              "158.00"
+            ],
+            [
+              5,
+              "赵敏",
+              "便携显示器",
+              1,
+              "1299.00",
+              "1299.00"
+            ],
+            [
+              5,
+              "赵敏",
+              "移动电源",
+              1,
+              "159.00",
+              "159.00"
+            ],
+            [
+              6,
+              "刘洋",
+              "防晒霜",
+              1,
+              "119.00",
+              "119.00"
+            ],
+            [
+              7,
+              "张伟",
+              "MySQL 必知必会",
+              1,
+              "59.00",
+              "59.00"
+            ]
+          ]
+        }
+      ],
+      "demoId": "multi-join",
+      "durationMs": 1,
+      "executedAt": "2026-11-25T06:47:04.956Z",
+      "capture": "rollback"
+    },
+    "left-join": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "rows",
+          "statement": "SELECT c.id AS 客户ID, c.name AS 客户, COUNT(o.id) AS 订单数\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id\nGROUP BY c.id, c.name\nORDER BY 订单数 ASC, c.id\nLIMIT 8",
+          "columns": [
+            {
+              "name": "客户ID",
+              "type": "LONG",
+              "numeric": true
+            },
+            {
+              "name": "客户",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "订单数",
+              "type": "LONGLONG",
+              "numeric": true
+            }
+          ],
+          "rowCount": 8,
+          "rows": [
+            [
+              11,
+              "郑雨",
+              0
+            ],
+            [
+              12,
+              "冯雪",
+              0
+            ],
+            [
+              4,
+              "刘洋",
+              1
+            ],
+            [
+              9,
+              "周杰",
+              1
+            ],
+            [
+              2,
+              "李娜",
+              2
+            ],
+            [
+              5,
+              "陈静",
+              2
+            ],
+            [
+              6,
+              "杨磊",
+              2
+            ],
+            [
+              7,
+              "赵敏",
+              2
+            ]
+          ]
+        }
+      ],
+      "demoId": "left-join",
+      "durationMs": 0,
+      "executedAt": "2026-11-25T06:47:04.956Z",
+      "capture": "rollback"
+    },
+    "right-join": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "rows",
+          "statement": "SELECT c.id AS 客户ID, c.name AS 客户, o.id AS 订单号\nFROM orders o\nRIGHT JOIN customers c ON o.customer_id = c.id\nWHERE o.id IS NULL\nORDER BY c.id",
+          "columns": [
+            {
+              "name": "客户ID",
+              "type": "LONG",
+              "numeric": true
+            },
+            {
+              "name": "客户",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "订单号",
+              "type": "LONG",
+              "numeric": true
+            }
+          ],
+          "rowCount": 2,
+          "rows": [
+            [
+              11,
+              "郑雨",
+              null
+            ],
+            [
+              12,
+              "冯雪",
+              null
+            ]
+          ]
+        }
+      ],
+      "demoId": "right-join",
+      "durationMs": 1,
+      "executedAt": "2026-11-25T06:47:04.957Z",
+      "capture": "rollback"
+    },
+    "self-join": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "rows",
+          "statement": "SELECT e.id AS 工号, e.name AS 员工, e.department AS 部门,\n       IFNULL(m.name, '—') AS 直属上级, e.salary AS 月薪\nFROM employees e\nLEFT JOIN employees m ON m.id = e.manager_id\nORDER BY e.department, e.id",
+          "columns": [
+            {
+              "name": "工号",
+              "type": "LONG",
+              "numeric": true
+            },
+            {
+              "name": "员工",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "部门",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "直属上级",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "月薪",
+              "type": "NEWDECIMAL",
+              "numeric": true
+            }
+          ],
+          "rowCount": 9,
+          "rows": [
+            [
+              1,
+              "陈磊",
+              "技术部",
+              "—",
+              "32000.00"
+            ],
+            [
+              2,
+              "林峰",
+              "技术部",
+              "陈磊",
+              "24000.00"
+            ],
+            [
+              3,
+              "何雨",
+              "技术部",
+              "陈磊",
+              "21000.00"
+            ],
+            [
+              7,
+              "张敏",
+              "运营部",
+              "—",
+              "23000.00"
+            ],
+            [
+              8,
+              "周航",
+              "运营部",
+              "张敏",
+              "12000.00"
+            ],
+            [
+              9,
+              "许诺",
+              "运营部",
+              "张敏",
+              "11800.00"
+            ],
+            [
+              4,
+              "王芳",
+              "销售部",
+              "—",
+              "26000.00"
+            ],
+            [
+              5,
+              "孙浩",
+              "销售部",
+              "王芳",
+              "15000.00"
+            ],
+            [
+              6,
+              "李婷",
+              "销售部",
+              "王芳",
+              "14200.00"
+            ]
+          ]
+        }
+      ],
+      "demoId": "self-join",
+      "durationMs": 3,
+      "executedAt": "2026-11-25T06:47:04.960Z",
+      "capture": "rollback"
+    },
+    "union-all": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "rows",
+          "statement": "SELECT name AS 姓名, '客户' AS 类型, city AS 城市\nFROM customers\nWHERE city = '上海'\nUNION ALL\nSELECT name, '员工', department\nFROM employees\nWHERE department = '销售部'\nORDER BY 类型 DESC, 姓名",
+          "columns": [
+            {
+              "name": "姓名",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "类型",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "城市",
+              "type": "VAR_STRING",
+              "numeric": false
+            }
+          ],
+          "rowCount": 5,
+          "rows": [
+            [
+              "李娜",
+              "客户",
+              "上海"
+            ],
+            [
+              "赵敏",
+              "客户",
+              "上海"
+            ],
+            [
+              "孙浩",
+              "员工",
+              "销售部"
+            ],
+            [
+              "李婷",
+              "员工",
+              "销售部"
+            ],
+            [
+              "王芳",
+              "员工",
+              "销售部"
+            ]
+          ]
+        }
+      ],
+      "demoId": "union-all",
+      "durationMs": 1,
+      "executedAt": "2026-11-25T06:47:04.961Z",
+      "capture": "rollback"
+    },
+    "join-agg": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "rows",
+          "statement": "SELECT p.id AS 商品ID, p.name AS 商品, c.name AS 分类,\n       SUM(oi.quantity) AS 累计销量,\n       SUM(oi.quantity * oi.unit_price) AS 销售额\nFROM products p\nJOIN categories c ON c.id = p.category_id\nLEFT JOIN order_items oi ON oi.product_id = p.id\nGROUP BY p.id, p.name, c.name\nORDER BY 累计销量 DESC\nLIMIT 8",
+          "columns": [
+            {
+              "name": "商品ID",
+              "type": "LONG",
+              "numeric": true
+            },
+            {
+              "name": "商品",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "分类",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "累计销量",
+              "type": "NEWDECIMAL",
+              "numeric": true
+            },
+            {
+              "name": "销售额",
+              "type": "NEWDECIMAL",
+              "numeric": true
+            }
+          ],
+          "rowCount": 8,
+          "rows": [
+            [
+              10,
+              "MySQL 必知必会",
+              "图书",
+              "6",
+              "354.00"
+            ],
+            [
+              4,
+              "智能手环",
+              "数码",
+              "4",
+              "1036.00"
+            ],
+            [
+              1,
+              "无线降噪耳机",
+              "数码",
+              "3",
+              "2697.00"
+            ],
+            [
+              16,
+              "氨基酸洁面",
+              "美妆",
+              "3",
+              "207.00"
+            ],
+            [
+              6,
+              "香薰加湿器",
+              "家居",
+              "3",
+              "597.00"
+            ],
+            [
+              8,
+              "折叠收纳箱",
+              "家居",
+              "3",
+              "237.00"
+            ],
+            [
+              13,
+              "瑜伽垫",
+              "运动",
+              "3",
+              "267.00"
+            ],
+            [
+              14,
+              "跑步机",
+              "运动",
+              "2",
+              "4998.00"
+            ]
+          ]
+        }
+      ],
+      "demoId": "join-agg",
+      "durationMs": 0,
+      "executedAt": "2026-11-25T06:47:04.961Z",
+      "capture": "rollback"
+    },
+    "cross-join": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "rows",
+          "statement": "SELECT\n  c.name AS 客户,\n  c.city AS 城市,\n  cat.name AS 分类\nFROM customers c\nCROSS JOIN categories cat\nWHERE c.city = '杭州'\nORDER BY c.name, cat.name",
+          "columns": [
+            {
+              "name": "客户",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "城市",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "分类",
+              "type": "VAR_STRING",
+              "numeric": false
+            }
+          ],
+          "rowCount": 15,
+          "rows": [
+            [
+              "吴倩",
+              "杭州",
+              "图书"
+            ],
+            [
+              "吴倩",
+              "杭州",
+              "家居"
+            ],
+            [
+              "吴倩",
+              "杭州",
+              "数码"
+            ],
+            [
+              "吴倩",
+              "杭州",
+              "美妆"
+            ],
+            [
+              "吴倩",
+              "杭州",
+              "运动"
+            ],
+            [
+              "张伟",
+              "杭州",
+              "图书"
+            ],
+            [
+              "张伟",
+              "杭州",
+              "家居"
+            ],
+            [
+              "张伟",
+              "杭州",
+              "数码"
+            ],
+            [
+              "张伟",
+              "杭州",
+              "美妆"
+            ],
+            [
+              "张伟",
+              "杭州",
+              "运动"
+            ],
+            [
+              "陈静",
+              "杭州",
+              "图书"
+            ],
+            [
+              "陈静",
+              "杭州",
+              "家居"
+            ],
+            [
+              "陈静",
+              "杭州",
+              "数码"
+            ],
+            [
+              "陈静",
+              "杭州",
+              "美妆"
+            ],
+            [
+              "陈静",
+              "杭州",
+              "运动"
+            ]
+          ]
+        }
+      ],
+      "demoId": "cross-join",
+      "durationMs": 0,
+      "executedAt": "2026-11-25T06:47:04.962Z",
+      "capture": "rollback"
+    },
+    "union-mix": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "rows",
+          "statement": "SELECT department AS 名称, '部门' AS 类型 FROM employees\nUNION\nSELECT DISTINCT city, '城市' FROM customers\nORDER BY 类型, 名称",
+          "columns": [
+            {
+              "name": "名称",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "类型",
+              "type": "VAR_STRING",
+              "numeric": false
+            }
+          ],
+          "rowCount": 9,
+          "rows": [
+            [
+              "上海",
+              "城市"
+            ],
+            [
+              "北京",
+              "城市"
+            ],
+            [
+              "广州",
+              "城市"
+            ],
+            [
+              "成都",
+              "城市"
+            ],
+            [
+              "杭州",
+              "城市"
+            ],
+            [
+              "深圳",
+              "城市"
+            ],
+            [
+              "技术部",
+              "部门"
+            ],
+            [
+              "运营部",
+              "部门"
+            ],
+            [
+              "销售部",
+              "部门"
+            ]
+          ]
+        },
+        {
+          "kind": "rows",
+          "statement": "SELECT department AS 部门, COUNT(*) AS 人数\nFROM employees\nGROUP BY department\nUNION ALL\nSELECT '合计', COUNT(*) FROM employees",
+          "columns": [
+            {
+              "name": "部门",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "人数",
+              "type": "LONGLONG",
+              "numeric": true
+            }
+          ],
+          "rowCount": 4,
+          "rows": [
+            [
+              "技术部",
+              3
+            ],
+            [
+              "运营部",
+              3
+            ],
+            [
+              "销售部",
+              3
+            ],
+            [
+              "合计",
+              9
+            ]
+          ]
+        }
+      ],
+      "demoId": "union-mix",
+      "durationMs": 1,
+      "executedAt": "2026-11-25T06:47:04.963Z",
+      "capture": "rollback"
+    },
+    "left-anti": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "rows",
+          "statement": "SELECT p.id, p.name, p.price, p.stock\nFROM products p\nLEFT JOIN order_items oi ON oi.product_id = p.id\nWHERE oi.product_id IS NULL\nORDER BY p.id",
+          "columns": [
+            {
+              "name": "id",
+              "type": "LONG",
+              "numeric": true
+            },
+            {
+              "name": "name",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "price",
+              "type": "NEWDECIMAL",
+              "numeric": true
+            },
+            {
+              "name": "stock",
+              "type": "LONG",
+              "numeric": true
+            }
+          ],
+          "rowCount": 0,
+          "rows": []
+        }
+      ],
+      "demoId": "left-anti",
+      "durationMs": 5,
+      "executedAt": "2026-11-25T06:47:04.968Z",
+      "capture": "rollback"
+    },
+    "scalar-subquery": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "rows",
+          "statement": "SELECT name AS 商品, price AS 单价,\n       ROUND((SELECT AVG(price) FROM products), 2) AS 全场均价\nFROM products\nWHERE price > (SELECT AVG(price) FROM products)\nORDER BY price DESC",
+          "columns": [
+            {
+              "name": "商品",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "单价",
+              "type": "NEWDECIMAL",
+              "numeric": true
+            },
+            {
+              "name": "全场均价",
+              "type": "NEWDECIMAL",
+              "numeric": true
+            }
+          ],
+          "rowCount": 4,
+          "rows": [
+            [
+              "跑步机",
+              "2499.00",
+              "405.47"
+            ],
+            [
+              "便携显示器",
+              "1299.00",
+              "405.47"
+            ],
+            [
+              "无线降噪耳机",
+              "899.00",
+              "405.47"
+            ],
+            [
+              "机械键盘",
+              "499.00",
+              "405.47"
+            ]
+          ]
+        }
+      ],
+      "demoId": "scalar-subquery",
+      "durationMs": 4,
+      "executedAt": "2026-11-25T06:47:04.972Z",
+      "capture": "rollback"
+    },
+    "in-subquery": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "rows",
+          "statement": "SELECT id AS 客户ID, name AS 客户, city AS 城市\nFROM customers\nWHERE id IN (\n  SELECT customer_id FROM orders WHERE total_amount > 1000\n)\nORDER BY id",
+          "columns": [
+            {
+              "name": "客户ID",
+              "type": "LONG",
+              "numeric": true
+            },
+            {
+              "name": "客户",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "城市",
+              "type": "VAR_STRING",
+              "numeric": false
+            }
+          ],
+          "rowCount": 5,
+          "rows": [
+            [
+              1,
+              "张伟",
+              "杭州"
+            ],
+            [
+              3,
+              "王强",
+              "北京"
+            ],
+            [
+              7,
+              "赵敏",
+              "上海"
+            ],
+            [
+              8,
+              "孙悦",
+              "广州"
+            ],
+            [
+              9,
+              "周杰",
+              "北京"
+            ]
+          ]
+        }
+      ],
+      "demoId": "in-subquery",
+      "durationMs": 1,
+      "executedAt": "2026-11-25T06:47:04.973Z",
+      "capture": "rollback"
+    },
+    "exists": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "rows",
+          "statement": "SELECT c.id AS 客户ID, c.name AS 客户\nFROM customers c\nWHERE EXISTS (\n  SELECT 1 FROM orders o\n  WHERE o.customer_id = c.id AND o.status = 'completed'\n)\nORDER BY c.id",
+          "columns": [
+            {
+              "name": "客户ID",
+              "type": "LONG",
+              "numeric": true
+            },
+            {
+              "name": "客户",
+              "type": "VAR_STRING",
+              "numeric": false
+            }
+          ],
+          "rowCount": 6,
+          "rows": [
+            [
+              1,
+              "张伟"
+            ],
+            [
+              2,
+              "李娜"
+            ],
+            [
+              3,
+              "王强"
+            ],
+            [
+              5,
+              "陈静"
+            ],
+            [
+              7,
+              "赵敏"
+            ],
+            [
+              10,
+              "吴倩"
+            ]
+          ]
+        }
+      ],
+      "demoId": "exists",
+      "durationMs": 0,
+      "executedAt": "2026-11-25T06:47:04.973Z",
+      "capture": "rollback"
+    },
+    "not-exists": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "rows",
+          "statement": "SELECT c.id AS 客户ID, c.name AS 客户\nFROM customers c\nWHERE NOT EXISTS (\n  SELECT 1 FROM orders o WHERE o.customer_id = c.id\n)\nORDER BY c.id",
+          "columns": [
+            {
+              "name": "客户ID",
+              "type": "LONG",
+              "numeric": true
+            },
+            {
+              "name": "客户",
+              "type": "VAR_STRING",
+              "numeric": false
+            }
+          ],
+          "rowCount": 2,
+          "rows": [
+            [
+              11,
+              "郑雨"
+            ],
+            [
+              12,
+              "冯雪"
+            ]
+          ]
+        }
+      ],
+      "demoId": "not-exists",
+      "durationMs": 1,
+      "executedAt": "2026-11-25T06:47:04.974Z",
+      "capture": "rollback"
+    },
+    "derived-table": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "rows",
+          "statement": "SELECT t.city AS 城市, t.avg_points AS 平均积分, t.customer_count AS 客户数\nFROM (\n  SELECT city, ROUND(AVG(points), 1) AS avg_points, COUNT(*) AS customer_count\n  FROM customers\n  GROUP BY city\n) AS t\nWHERE t.avg_points > 400\nORDER BY t.avg_points DESC",
+          "columns": [
+            {
+              "name": "城市",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "平均积分",
+              "type": "NEWDECIMAL",
+              "numeric": true
+            },
+            {
+              "name": "客户数",
+              "type": "LONGLONG",
+              "numeric": true
+            }
+          ],
+          "rowCount": 5,
+          "rows": [
+            [
+              "上海",
+              "1310.0",
+              2
+            ],
+            [
+              "杭州",
+              "1280.0",
+              3
+            ],
+            [
+              "北京",
+              "1127.5",
+              2
+            ],
+            [
+              "广州",
+              "670.0",
+              1
+            ],
+            [
+              "深圳",
+              "520.0",
+              2
+            ]
+          ]
+        }
+      ],
+      "demoId": "derived-table",
+      "durationMs": 0,
+      "executedAt": "2026-11-25T06:47:04.974Z",
+      "capture": "rollback"
+    },
+    "correlated": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "rows",
+          "statement": "SELECT p.id AS 商品ID, p.name AS 商品,\n       (SELECT COUNT(*) FROM order_items oi WHERE oi.product_id = p.id) AS 被购买次数,\n       (SELECT IFNULL(SUM(quantity), 0) FROM order_items oi WHERE oi.product_id = p.id) AS 累计件数\nFROM products p\nORDER BY 累计件数 DESC, p.id\nLIMIT 8",
+          "columns": [
+            {
+              "name": "商品ID",
+              "type": "LONG",
+              "numeric": true
+            },
+            {
+              "name": "商品",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "被购买次数",
+              "type": "LONGLONG",
+              "numeric": true
+            },
+            {
+              "name": "累计件数",
+              "type": "NEWDECIMAL",
+              "numeric": true
+            }
+          ],
+          "rowCount": 8,
+          "rows": [
+            [
+              10,
+              "MySQL 必知必会",
+              3,
+              "6"
+            ],
+            [
+              4,
+              "智能手环",
+              3,
+              "4"
+            ],
+            [
+              1,
+              "无线降噪耳机",
+              3,
+              "3"
+            ],
+            [
+              6,
+              "香薰加湿器",
+              3,
+              "3"
+            ],
+            [
+              8,
+              "折叠收纳箱",
+              2,
+              "3"
+            ],
+            [
+              13,
+              "瑜伽垫",
+              3,
+              "3"
+            ],
+            [
+              16,
+              "氨基酸洁面",
+              2,
+              "3"
+            ],
+            [
+              2,
+              "机械键盘",
+              2,
+              "2"
+            ]
+          ]
+        }
+      ],
+      "demoId": "correlated",
+      "durationMs": 2,
+      "executedAt": "2026-11-25T06:47:04.976Z",
+      "capture": "rollback"
+    },
+    "any-all": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "rows",
+          "statement": "SELECT name, department, salary\nFROM employees\nWHERE salary > ANY (\n    SELECT salary FROM employees WHERE department = '运营部'\n  )\n  AND salary < ALL (\n    SELECT salary FROM employees WHERE department = '技术部'\n  )\nORDER BY salary",
+          "columns": [
+            {
+              "name": "name",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "department",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "salary",
+              "type": "NEWDECIMAL",
+              "numeric": true
+            }
+          ],
+          "rowCount": 3,
+          "rows": [
+            [
+              "周航",
+              "运营部",
+              "12000.00"
+            ],
+            [
+              "李婷",
+              "销售部",
+              "14200.00"
+            ],
+            [
+              "孙浩",
+              "销售部",
+              "15000.00"
+            ]
+          ]
+        }
+      ],
+      "demoId": "any-all",
+      "durationMs": 2,
+      "executedAt": "2026-11-25T06:47:04.978Z",
+      "capture": "rollback"
+    },
+    "scalar-column": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "rows",
+          "statement": "SELECT\n  c.id,\n  c.name,\n  (SELECT COUNT(*) FROM orders o WHERE o.customer_id = c.id) AS 订单数,\n  (SELECT COALESCE(SUM(o.total_amount), 0)\n     FROM orders o\n    WHERE o.customer_id = c.id AND o.status <> 'cancelled') AS 有效消费\nFROM customers c\nORDER BY 有效消费 DESC, c.id\nLIMIT 6",
+          "columns": [
+            {
+              "name": "id",
+              "type": "LONG",
+              "numeric": true
+            },
+            {
+              "name": "name",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "订单数",
+              "type": "LONGLONG",
+              "numeric": true
+            },
+            {
+              "name": "有效消费",
+              "type": "NEWDECIMAL",
+              "numeric": true
+            }
+          ],
+          "rowCount": 6,
+          "rows": [
+            [
+              3,
+              "王强",
+              3,
+              "3422.00"
+            ],
+            [
+              7,
+              "赵敏",
+              2,
+              "2757.00"
+            ],
+            [
+              8,
+              "孙悦",
+              2,
+              "2726.00"
+            ],
+            [
+              9,
+              "周杰",
+              1,
+              "2499.00"
+            ],
+            [
+              1,
+              "张伟",
+              4,
+              "1693.00"
+            ],
+            [
+              10,
+              "吴倩",
+              2,
+              "906.00"
+            ]
+          ]
+        }
+      ],
+      "demoId": "scalar-column",
+      "durationMs": 2,
+      "executedAt": "2026-11-25T06:47:04.980Z",
+      "capture": "rollback"
+    },
+    "insert-row": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "affected",
+          "statement": "INSERT INTO demo_notes (title, done)\nVALUES ('从示例页插入的便签', 0)",
+          "affectedRows": 1,
+          "changedRows": 0,
+          "insertId": 6,
+          "info": ""
+        },
+        {
+          "kind": "rows",
+          "statement": "SELECT id, title, done, created_at\nFROM demo_notes\nORDER BY id DESC\nLIMIT 5",
+          "columns": [
+            {
+              "name": "id",
+              "type": "LONG",
+              "numeric": true
+            },
+            {
+              "name": "title",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "done",
+              "type": "TINY",
+              "numeric": true
+            },
+            {
+              "name": "created_at",
+              "type": "DATETIME",
+              "numeric": false
+            }
+          ],
+          "rowCount": 5,
+          "rows": [
+            [
+              6,
+              "从示例页插入的便签",
+              0,
+              "2026-11-25 14:47:04"
+            ],
+            [
+              5,
+              "阅读执行计划",
+              1,
+              "2026-09-08 11:00:00"
+            ],
+            [
+              4,
+              "测试删除我 2",
+              0,
+              "2026-09-05 10:05:00"
+            ],
+            [
+              3,
+              "测试删除我",
+              0,
+              "2026-09-05 10:00:00"
+            ],
+            [
+              2,
+              "练习 JOIN 查询",
+              0,
+              "2026-09-03 09:30:00"
+            ]
+          ]
+        }
+      ],
+      "demoId": "insert-row",
+      "durationMs": 3,
+      "executedAt": "2026-11-25T06:47:04.983Z",
+      "capture": "rollback"
+    },
+    "insert-multi": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "affected",
+          "statement": "INSERT IGNORE INTO categories (name, slug)\nVALUES ('食品', 'food'), ('宠物', 'pets')",
+          "affectedRows": 2,
+          "changedRows": 0,
+          "insertId": 6,
+          "info": "Records: 2  Duplicates: 0  Warnings: 0"
+        },
+        {
+          "kind": "rows",
+          "statement": "SELECT id, name, slug FROM categories ORDER BY id",
+          "columns": [
+            {
+              "name": "id",
+              "type": "LONG",
+              "numeric": true
+            },
+            {
+              "name": "name",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "slug",
+              "type": "VAR_STRING",
+              "numeric": false
+            }
+          ],
+          "rowCount": 7,
+          "rows": [
+            [
+              1,
+              "数码",
+              "digital"
+            ],
+            [
+              2,
+              "家居",
+              "home"
+            ],
+            [
+              3,
+              "图书",
+              "books"
+            ],
+            [
+              4,
+              "运动",
+              "sports"
+            ],
+            [
+              5,
+              "美妆",
+              "beauty"
+            ],
+            [
+              6,
+              "食品",
+              "food"
+            ],
+            [
+              7,
+              "宠物",
+              "pets"
+            ]
+          ]
+        }
+      ],
+      "demoId": "insert-multi",
+      "durationMs": 2,
+      "executedAt": "2026-11-25T06:47:04.985Z",
+      "capture": "rollback"
+    },
+    "insert-select": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "affected",
+          "statement": "INSERT INTO customer_archive (customer_id, name, level, archived_at)\nSELECT c.id, c.name, c.level, '2026-11-01 00:00:00'\nFROM customers c\nLEFT JOIN customer_archive a ON a.customer_id = c.id\nWHERE c.level = 'gold' AND a.customer_id IS NULL",
+          "affectedRows": 4,
+          "changedRows": 0,
+          "insertId": 1,
+          "info": "Records: 4  Duplicates: 0  Warnings: 0"
+        },
+        {
+          "kind": "rows",
+          "statement": "SELECT customer_id AS 客户ID, name AS 客户, level AS 等级, archived_at AS 归档时间\nFROM customer_archive\nORDER BY customer_id",
+          "columns": [
+            {
+              "name": "客户ID",
+              "type": "LONG",
+              "numeric": true
+            },
+            {
+              "name": "客户",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "等级",
+              "type": "STRING",
+              "numeric": false
+            },
+            {
+              "name": "归档时间",
+              "type": "DATETIME",
+              "numeric": false
+            }
+          ],
+          "rowCount": 4,
+          "rows": [
+            [
+              1,
+              "张伟",
+              "gold",
+              "2026-11-01 00:00:00"
+            ],
+            [
+              3,
+              "王强",
+              "gold",
+              "2026-11-01 00:00:00"
+            ],
+            [
+              7,
+              "赵敏",
+              "gold",
+              "2026-11-01 00:00:00"
+            ],
+            [
+              10,
+              "吴倩",
+              "gold",
+              "2026-11-01 00:00:00"
+            ]
+          ]
+        }
+      ],
+      "demoId": "insert-select",
+      "durationMs": 5,
+      "executedAt": "2026-11-25T06:47:04.990Z",
+      "capture": "rollback"
+    },
+    "update-basic": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "affected",
+          "statement": "UPDATE customers\nSET points = points + 50\nWHERE level = 'gold'",
+          "affectedRows": 4,
+          "changedRows": 4,
+          "insertId": 0,
+          "info": "Rows matched: 4  Changed: 4  Warnings: 0"
+        },
+        {
+          "kind": "rows",
+          "statement": "SELECT id, name, level, points\nFROM customers\nWHERE level = 'gold'\nORDER BY id",
+          "columns": [
+            {
+              "name": "id",
+              "type": "LONG",
+              "numeric": true
+            },
+            {
+              "name": "name",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "level",
+              "type": "STRING",
+              "numeric": false
+            },
+            {
+              "name": "points",
+              "type": "LONG",
+              "numeric": true
+            }
+          ],
+          "rowCount": 4,
+          "rows": [
+            [
+              1,
+              "张伟",
+              "gold",
+              1630
+            ],
+            [
+              3,
+              "王强",
+              "gold",
+              2260
+            ],
+            [
+              7,
+              "赵敏",
+              "gold",
+              1810
+            ],
+            [
+              10,
+              "吴倩",
+              "gold",
+              1370
+            ]
+          ]
+        }
+      ],
+      "demoId": "update-basic",
+      "durationMs": 2,
+      "executedAt": "2026-11-25T06:47:04.992Z",
+      "capture": "rollback"
+    },
+    "update-join": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "affected",
+          "statement": "UPDATE orders o\nJOIN customers c ON c.id = o.customer_id\nSET o.remark = CONCAT('VIP 客户 · ', c.city)\nWHERE c.level = 'gold' AND o.remark IS NULL",
+          "affectedRows": 6,
+          "changedRows": 6,
+          "insertId": 0,
+          "info": "Rows matched: 6  Changed: 6  Warnings: 0"
+        },
+        {
+          "kind": "rows",
+          "statement": "SELECT o.id AS 订单号, c.name AS 客户, o.remark AS 备注\nFROM orders o\nJOIN customers c ON c.id = o.customer_id\nWHERE c.level = 'gold'\nORDER BY o.id",
+          "columns": [
+            {
+              "name": "订单号",
+              "type": "LONG",
+              "numeric": true
+            },
+            {
+              "name": "客户",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "备注",
+              "type": "VAR_STRING",
+              "numeric": false
+            }
+          ],
+          "rowCount": 11,
+          "rows": [
+            [
+              1,
+              "张伟",
+              "VIP 客户 · 杭州"
+            ],
+            [
+              2,
+              "王强",
+              "加急发货"
+            ],
+            [
+              5,
+              "赵敏",
+              "VIP 客户"
+            ],
+            [
+              7,
+              "张伟",
+              "VIP 客户 · 杭州"
+            ],
+            [
+              10,
+              "王强",
+              "VIP 客户 · 北京"
+            ],
+            [
+              11,
+              "吴倩",
+              "VIP 客户"
+            ],
+            [
+              14,
+              "赵敏",
+              "VIP 客户 · 上海"
+            ],
+            [
+              15,
+              "张伟",
+              "VIP 客户 · 杭州"
+            ],
+            [
+              17,
+              "吴倩",
+              "VIP 客户 · 杭州"
+            ],
+            [
+              18,
+              "王强",
+              "例行补货"
+            ],
+            [
+              21,
+              "张伟",
+              "VIP 客户"
+            ]
+          ]
+        }
+      ],
+      "demoId": "update-join",
+      "durationMs": 1,
+      "executedAt": "2026-11-25T06:47:04.993Z",
+      "capture": "rollback"
+    },
+    "delete-rows": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "affected",
+          "statement": "DELETE FROM demo_notes\nWHERE title LIKE '测试%'",
+          "affectedRows": 2,
+          "changedRows": 0,
+          "insertId": 0,
+          "info": ""
+        },
+        {
+          "kind": "rows",
+          "statement": "SELECT id, title, done FROM demo_notes ORDER BY id",
+          "columns": [
+            {
+              "name": "id",
+              "type": "LONG",
+              "numeric": true
+            },
+            {
+              "name": "title",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "done",
+              "type": "TINY",
+              "numeric": true
+            }
+          ],
+          "rowCount": 3,
+          "rows": [
+            [
+              1,
+              "学习 SELECT 基础",
+              1
+            ],
+            [
+              2,
+              "练习 JOIN 查询",
+              0
+            ],
+            [
+              5,
+              "阅读执行计划",
+              1
+            ]
+          ]
+        }
+      ],
+      "demoId": "delete-rows",
+      "durationMs": 2,
+      "executedAt": "2026-11-25T06:47:04.995Z",
+      "capture": "rollback"
+    },
+    "upsert": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "affected",
+          "statement": "INSERT INTO demo_notes (id, title, done)\nVALUES (1, '学习 SELECT 基础', 1)\nON DUPLICATE KEY UPDATE done = done + 1, title = VALUES(title)",
+          "affectedRows": 2,
+          "changedRows": 0,
+          "insertId": 1,
+          "info": ""
+        },
+        {
+          "kind": "rows",
+          "statement": "SELECT id, title, done FROM demo_notes WHERE id = 1",
+          "columns": [
+            {
+              "name": "id",
+              "type": "LONG",
+              "numeric": true
+            },
+            {
+              "name": "title",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "done",
+              "type": "TINY",
+              "numeric": true
+            }
+          ],
+          "rowCount": 1,
+          "rows": [
+            [
+              1,
+              "学习 SELECT 基础",
+              2
+            ]
+          ]
+        }
+      ],
+      "demoId": "upsert",
+      "durationMs": 1,
+      "executedAt": "2026-11-25T06:47:04.996Z",
+      "capture": "rollback"
+    },
+    "insert-ignore": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "affected",
+          "statement": "INSERT IGNORE INTO demo_notes (id, title, done)\nVALUES (5, '重复主键会被忽略', 0), (6, '新便签可以插入', 0)",
+          "affectedRows": 1,
+          "changedRows": 0,
+          "insertId": 6,
+          "info": "Records: 2  Duplicates: 1  Warnings: 1"
+        },
+        {
+          "kind": "rows",
+          "statement": "SELECT id, title, done FROM demo_notes ORDER BY id",
+          "columns": [
+            {
+              "name": "id",
+              "type": "LONG",
+              "numeric": true
+            },
+            {
+              "name": "title",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "done",
+              "type": "TINY",
+              "numeric": true
+            }
+          ],
+          "rowCount": 6,
+          "rows": [
+            [
+              1,
+              "学习 SELECT 基础",
+              1
+            ],
+            [
+              2,
+              "练习 JOIN 查询",
+              0
+            ],
+            [
+              3,
+              "测试删除我",
+              0
+            ],
+            [
+              4,
+              "测试删除我 2",
+              0
+            ],
+            [
+              5,
+              "阅读执行计划",
+              1
+            ],
+            [
+              6,
+              "新便签可以插入",
+              0
+            ]
+          ]
+        }
+      ],
+      "demoId": "insert-ignore",
+      "durationMs": 1,
+      "executedAt": "2026-11-25T06:47:04.997Z",
+      "capture": "rollback"
+    },
+    "replace-into": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "affected",
+          "statement": "REPLACE INTO demo_notes (id, title, done)\nVALUES (5, 'REPLACE 覆盖了这条便签', 0)",
+          "affectedRows": 2,
+          "changedRows": 0,
+          "insertId": 5,
+          "info": ""
+        },
+        {
+          "kind": "rows",
+          "statement": "SELECT id, title, done FROM demo_notes WHERE id = 5",
+          "columns": [
+            {
+              "name": "id",
+              "type": "LONG",
+              "numeric": true
+            },
+            {
+              "name": "title",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "done",
+              "type": "TINY",
+              "numeric": true
+            }
+          ],
+          "rowCount": 1,
+          "rows": [
+            [
+              5,
+              "REPLACE 覆盖了这条便签",
+              0
+            ]
+          ]
+        }
+      ],
+      "demoId": "replace-into",
+      "durationMs": 1,
+      "executedAt": "2026-11-25T06:47:04.998Z",
+      "capture": "rollback"
+    },
+    "update-case": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "affected",
+          "statement": "UPDATE products\nSET price = ROUND(price * CASE category_id\n    WHEN 1 THEN 0.95\n    WHEN 3 THEN 0.90\n    ELSE 0.98\n  END, 2)\nWHERE category_id IN (1, 3, 5)",
+          "affectedRows": 10,
+          "changedRows": 10,
+          "insertId": 0,
+          "info": "Rows matched: 10  Changed: 10  Warnings: 0"
+        },
+        {
+          "kind": "rows",
+          "statement": "SELECT id, name, category_id, price\nFROM products\nWHERE category_id IN (1, 3, 5)\nORDER BY category_id, id",
+          "columns": [
+            {
+              "name": "id",
+              "type": "LONG",
+              "numeric": true
+            },
+            {
+              "name": "name",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "category_id",
+              "type": "LONG",
+              "numeric": true
+            },
+            {
+              "name": "price",
+              "type": "NEWDECIMAL",
+              "numeric": true
+            }
+          ],
+          "rowCount": 10,
+          "rows": [
+            [
+              1,
+              "无线降噪耳机",
+              1,
+              "854.05"
+            ],
+            [
+              2,
+              "机械键盘",
+              1,
+              "474.05"
+            ],
+            [
+              3,
+              "便携显示器",
+              1,
+              "1234.05"
+            ],
+            [
+              4,
+              "智能手环",
+              1,
+              "246.05"
+            ],
+            [
+              5,
+              "移动电源",
+              1,
+              "151.05"
+            ],
+            [
+              10,
+              "MySQL 必知必会",
+              3,
+              "53.10"
+            ],
+            [
+              11,
+              "深入理解计算机系统",
+              3,
+              "125.10"
+            ],
+            [
+              12,
+              "设计数据密集型应用",
+              3,
+              "89.10"
+            ],
+            [
+              16,
+              "氨基酸洁面",
+              5,
+              "67.62"
+            ],
+            [
+              17,
+              "防晒霜",
+              5,
+              "116.62"
+            ]
+          ]
+        }
+      ],
+      "demoId": "update-case",
+      "durationMs": 1,
+      "executedAt": "2026-11-25T06:47:04.999Z",
+      "capture": "rollback"
+    },
+    "create-table": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "affected",
+          "statement": "DROP TABLE IF EXISTS demo_tickets",
+          "affectedRows": 0,
+          "changedRows": 0,
+          "insertId": 0,
+          "info": ""
+        },
+        {
+          "kind": "affected",
+          "statement": "CREATE TABLE demo_tickets (\n  id INT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '主键',\n  title VARCHAR(100) NOT NULL COMMENT '工单标题',\n  priority TINYINT NOT NULL DEFAULT 3 COMMENT '优先级 1-5',\n  status ENUM('open', 'closed') NOT NULL DEFAULT 'open',\n  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,\n  PRIMARY KEY (id),\n  UNIQUE KEY uk_tickets_title (title)\n) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT = '演示工单表'",
+          "affectedRows": 0,
+          "changedRows": 0,
+          "insertId": 0,
+          "info": ""
+        },
+        {
+          "kind": "rows",
+          "statement": "SHOW CREATE TABLE demo_tickets",
+          "columns": [
+            {
+              "name": "Table",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "Create Table",
+              "type": "VAR_STRING",
+              "numeric": false
+            }
+          ],
+          "rowCount": 1,
+          "rows": [
+            [
+              "demo_tickets",
+              "CREATE TABLE `demo_tickets` (\n  `id` int(10) unsigned NOT NULL AUTO_INCREMENT COMMENT '主键',\n  `title` varchar(100) NOT NULL COMMENT '工单标题',\n  `priority` tinyint(4) NOT NULL DEFAULT '3' COMMENT '优先级 1-5',\n  `status` enum('open','closed') NOT NULL DEFAULT 'open',\n  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `uk_tickets_title` (`title`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='演示工单表'"
+            ]
+          ]
+        }
+      ],
+      "demoId": "create-table",
+      "durationMs": 19,
+      "executedAt": "2026-11-25T06:47:05.018Z",
+      "capture": "direct"
+    },
+    "alter-table": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "affected",
+          "statement": "DROP TABLE IF EXISTS demo_tickets",
+          "affectedRows": 0,
+          "changedRows": 0,
+          "insertId": 0,
+          "info": ""
+        },
+        {
+          "kind": "affected",
+          "statement": "CREATE TABLE demo_tickets (\n  id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,\n  title VARCHAR(100) NOT NULL\n) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4",
+          "affectedRows": 0,
+          "changedRows": 0,
+          "insertId": 0,
+          "info": ""
+        },
+        {
+          "kind": "affected",
+          "statement": "ALTER TABLE demo_tickets\n  ADD COLUMN priority TINYINT NOT NULL DEFAULT 3 COMMENT '优先级',\n  ADD COLUMN assignee VARCHAR(30) DEFAULT NULL COMMENT '处理人',\n  ADD INDEX idx_tickets_priority (priority)",
+          "affectedRows": 0,
+          "changedRows": 0,
+          "insertId": 0,
+          "info": "Records: 0  Duplicates: 0  Warnings: 0"
+        },
+        {
+          "kind": "rows",
+          "statement": "DESCRIBE demo_tickets",
+          "columns": [
+            {
+              "name": "Field",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "Type",
+              "type": "BLOB",
+              "numeric": false
+            },
+            {
+              "name": "Null",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "Key",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "Default",
+              "type": "BLOB",
+              "numeric": false
+            },
+            {
+              "name": "Extra",
+              "type": "VAR_STRING",
+              "numeric": false
+            }
+          ],
+          "rowCount": 4,
+          "rows": [
+            [
+              "id",
+              "int(10) unsigned",
+              "NO",
+              "PRI",
+              null,
+              "auto_increment"
+            ],
+            [
+              "title",
+              "varchar(100)",
+              "NO",
+              "",
+              null,
+              ""
+            ],
+            [
+              "priority",
+              "tinyint(4)",
+              "NO",
+              "MUL",
+              "3",
+              ""
+            ],
+            [
+              "assignee",
+              "varchar(30)",
+              "YES",
+              "",
+              null,
+              ""
+            ]
+          ]
+        }
+      ],
+      "demoId": "alter-table",
+      "durationMs": 45,
+      "executedAt": "2026-11-25T06:47:05.063Z",
+      "capture": "direct"
+    },
+    "constraint-error": {
+      "ok": false,
+      "error": {
+        "code": "ER_NO_REFERENCED_ROW_2",
+        "errno": 1452,
+        "sqlState": "23000",
+        "message": "Cannot add or update a child row: a foreign key constraint fails (`mysql_example`.`products`, CONSTRAINT `fk_products_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`id`))"
+      },
+      "sets": [],
+      "demoId": "constraint-error",
+      "durationMs": 2,
+      "executedAt": "2026-11-25T06:47:05.065Z",
+      "capture": "rollback"
+    },
+    "describe-table": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "rows",
+          "statement": "DESCRIBE orders",
+          "columns": [
+            {
+              "name": "Field",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "Type",
+              "type": "BLOB",
+              "numeric": false
+            },
+            {
+              "name": "Null",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "Key",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "Default",
+              "type": "BLOB",
+              "numeric": false
+            },
+            {
+              "name": "Extra",
+              "type": "VAR_STRING",
+              "numeric": false
+            }
+          ],
+          "rowCount": 6,
+          "rows": [
+            [
+              "id",
+              "int(10) unsigned",
+              "NO",
+              "PRI",
+              null,
+              "auto_increment"
+            ],
+            [
+              "customer_id",
+              "int(10) unsigned",
+              "NO",
+              "MUL",
+              null,
+              ""
+            ],
+            [
+              "status",
+              "enum('pending','paid','shipped','completed','cancelled')",
+              "NO",
+              "",
+              "pending",
+              ""
+            ],
+            [
+              "total_amount",
+              "decimal(10,2)",
+              "NO",
+              "",
+              "0.00",
+              ""
+            ],
+            [
+              "ordered_at",
+              "datetime",
+              "NO",
+              "MUL",
+              null,
+              ""
+            ],
+            [
+              "remark",
+              "varchar(200)",
+              "YES",
+              "",
+              null,
+              ""
+            ]
+          ]
+        }
+      ],
+      "demoId": "describe-table",
+      "durationMs": 1,
+      "executedAt": "2026-11-25T06:47:05.066Z",
+      "capture": "rollback"
+    },
+    "show-tables": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "rows",
+          "statement": "SHOW TABLES",
+          "columns": [
+            {
+              "name": "Tables_in_mysql_example",
+              "type": "VAR_STRING",
+              "numeric": false
+            }
+          ],
+          "rowCount": 9,
+          "rows": [
+            [
+              "categories"
+            ],
+            [
+              "customer_archive"
+            ],
+            [
+              "customers"
+            ],
+            [
+              "demo_notes"
+            ],
+            [
+              "demo_tickets"
+            ],
+            [
+              "employees"
+            ],
+            [
+              "order_items"
+            ],
+            [
+              "orders"
+            ],
+            [
+              "products"
+            ]
+          ]
+        }
+      ],
+      "demoId": "show-tables",
+      "durationMs": 0,
+      "executedAt": "2026-11-25T06:47:05.066Z",
+      "capture": "rollback"
+    },
+    "create-index": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "affected",
+          "statement": "CREATE INDEX idx_orders_status ON orders (status)",
+          "affectedRows": 0,
+          "changedRows": 0,
+          "insertId": 0,
+          "info": "Records: 0  Duplicates: 0  Warnings: 0"
+        },
+        {
+          "kind": "rows",
+          "statement": "SHOW INDEX FROM orders WHERE Key_name = 'idx_orders_status'",
+          "columns": [
+            {
+              "name": "Table",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "Non_unique",
+              "type": "LONGLONG",
+              "numeric": true
+            },
+            {
+              "name": "Key_name",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "Seq_in_index",
+              "type": "LONGLONG",
+              "numeric": true
+            },
+            {
+              "name": "Column_name",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "Collation",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "Cardinality",
+              "type": "LONGLONG",
+              "numeric": true
+            },
+            {
+              "name": "Sub_part",
+              "type": "LONGLONG",
+              "numeric": true
+            },
+            {
+              "name": "Packed",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "Null",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "Index_type",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "Comment",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "Index_comment",
+              "type": "VAR_STRING",
+              "numeric": false
+            }
+          ],
+          "rowCount": 1,
+          "rows": [
+            [
+              "orders",
+              1,
+              "idx_orders_status",
+              1,
+              "status",
+              "A",
+              5,
+              null,
+              null,
+              "",
+              "BTREE",
+              "",
+              ""
+            ]
+          ]
+        },
+        {
+          "kind": "affected",
+          "statement": "DROP INDEX idx_orders_status ON orders",
+          "affectedRows": 0,
+          "changedRows": 0,
+          "insertId": 0,
+          "info": "Records: 0  Duplicates: 0  Warnings: 0"
+        }
+      ],
+      "demoId": "create-index",
+      "durationMs": 22,
+      "executedAt": "2026-11-25T06:47:05.088Z",
+      "capture": "direct"
+    },
+    "rename-table": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "affected",
+          "statement": "RENAME TABLE demo_notes TO demo_notes_backup",
+          "affectedRows": 0,
+          "changedRows": 0,
+          "insertId": 0,
+          "info": ""
+        },
+        {
+          "kind": "rows",
+          "statement": "SHOW TABLES LIKE 'demo_notes%'",
+          "columns": [
+            {
+              "name": "Tables_in_mysql_example (demo_notes%)",
+              "type": "VAR_STRING",
+              "numeric": false
+            }
+          ],
+          "rowCount": 1,
+          "rows": [
+            [
+              "demo_notes_backup"
+            ]
+          ]
+        },
+        {
+          "kind": "affected",
+          "statement": "RENAME TABLE demo_notes_backup TO demo_notes",
+          "affectedRows": 0,
+          "changedRows": 0,
+          "insertId": 0,
+          "info": ""
+        }
+      ],
+      "demoId": "rename-table",
+      "durationMs": 7,
+      "executedAt": "2026-11-25T06:47:05.095Z",
+      "capture": "direct"
+    },
+    "show-create": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "rows",
+          "statement": "SHOW CREATE TABLE orders",
+          "columns": [
+            {
+              "name": "Table",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "Create Table",
+              "type": "VAR_STRING",
+              "numeric": false
+            }
+          ],
+          "rowCount": 1,
+          "rows": [
+            [
+              "orders",
+              "CREATE TABLE `orders` (\n  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,\n  `customer_id` int(10) unsigned NOT NULL,\n  `status` enum('pending','paid','shipped','completed','cancelled') NOT NULL DEFAULT 'pending',\n  `total_amount` decimal(10,2) NOT NULL DEFAULT '0.00',\n  `ordered_at` datetime NOT NULL,\n  `remark` varchar(200) DEFAULT NULL,\n  PRIMARY KEY (`id`),\n  KEY `idx_orders_customer` (`customer_id`),\n  KEY `idx_orders_ordered_at` (`ordered_at`),\n  CONSTRAINT `fk_orders_customer` FOREIGN KEY (`customer_id`) REFERENCES `customers` (`id`)\n) ENGINE=InnoDB AUTO_INCREMENT=22 DEFAULT CHARSET=utf8mb4 COMMENT='订单表'"
+            ]
+          ]
+        }
+      ],
+      "demoId": "show-create",
+      "durationMs": 1,
+      "executedAt": "2026-11-25T06:47:05.096Z",
+      "capture": "rollback"
+    },
+    "create-view": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "affected",
+          "statement": "CREATE OR REPLACE VIEW v_customer_summary AS\nSELECT\n  c.id AS customer_id,\n  c.name AS customer_name,\n  c.city,\n  c.level,\n  COUNT(o.id) AS order_count,\n  IFNULL(SUM(o.total_amount), 0) AS total_spent\nFROM customers c\nLEFT JOIN orders o\n  ON o.customer_id = c.id AND o.status <> 'cancelled'\nGROUP BY c.id, c.name, c.city, c.level",
+          "affectedRows": 0,
+          "changedRows": 0,
+          "insertId": 0,
+          "info": ""
+        },
+        {
+          "kind": "rows",
+          "statement": "SELECT * FROM v_customer_summary ORDER BY total_spent DESC LIMIT 8",
+          "columns": [
+            {
+              "name": "customer_id",
+              "type": "LONG",
+              "numeric": true
+            },
+            {
+              "name": "customer_name",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "city",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "level",
+              "type": "STRING",
+              "numeric": false
+            },
+            {
+              "name": "order_count",
+              "type": "LONGLONG",
+              "numeric": true
+            },
+            {
+              "name": "total_spent",
+              "type": "NEWDECIMAL",
+              "numeric": true
+            }
+          ],
+          "rowCount": 8,
+          "rows": [
+            [
+              3,
+              "王强",
+              "北京",
+              "gold",
+              3,
+              "3422.00"
+            ],
+            [
+              7,
+              "赵敏",
+              "上海",
+              "gold",
+              2,
+              "2757.00"
+            ],
+            [
+              8,
+              "孙悦",
+              "广州",
+              "silver",
+              2,
+              "2726.00"
+            ],
+            [
+              9,
+              "周杰",
+              "北京",
+              "bronze",
+              1,
+              "2499.00"
+            ],
+            [
+              1,
+              "张伟",
+              "杭州",
+              "gold",
+              4,
+              "1693.00"
+            ],
+            [
+              10,
+              "吴倩",
+              "杭州",
+              "gold",
+              2,
+              "906.00"
+            ],
+            [
+              5,
+              "陈静",
+              "杭州",
+              "silver",
+              2,
+              "606.00"
+            ],
+            [
+              2,
+              "李娜",
+              "上海",
+              "silver",
+              2,
+              "394.00"
+            ]
+          ]
+        }
+      ],
+      "demoId": "create-view",
+      "durationMs": 8,
+      "executedAt": "2026-11-25T06:47:05.104Z",
+      "capture": "direct"
+    },
+    "explain-join": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "rows",
+          "statement": "EXPLAIN\nSELECT c.city, COUNT(*) AS orders\nFROM customers c\nJOIN orders o ON o.customer_id = c.id\nGROUP BY c.city",
+          "columns": [
+            {
+              "name": "id",
+              "type": "LONGLONG",
+              "numeric": true
+            },
+            {
+              "name": "select_type",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "table",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "partitions",
+              "type": "MEDIUM_BLOB",
+              "numeric": false
+            },
+            {
+              "name": "type",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "possible_keys",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "key",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "key_len",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "ref",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "rows",
+              "type": "LONGLONG",
+              "numeric": true
+            },
+            {
+              "name": "filtered",
+              "type": "DOUBLE",
+              "numeric": true
+            },
+            {
+              "name": "Extra",
+              "type": "VAR_STRING",
+              "numeric": false
+            }
+          ],
+          "rowCount": 2,
+          "rows": [
+            [
+              1,
+              "SIMPLE",
+              "c",
+              null,
+              "ALL",
+              "PRIMARY",
+              null,
+              null,
+              null,
+              12,
+              100,
+              "Using temporary; Using filesort"
+            ],
+            [
+              1,
+              "SIMPLE",
+              "o",
+              null,
+              "ref",
+              "idx_orders_customer",
+              "idx_orders_customer",
+              "4",
+              "mysql_example.c.id",
+              2,
+              100,
+              "Using index"
+            ]
+          ]
+        }
+      ],
+      "demoId": "explain-join",
+      "durationMs": 0,
+      "executedAt": "2026-11-25T06:47:05.104Z",
+      "capture": "rollback"
+    },
+    "explain-index": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "rows",
+          "statement": "EXPLAIN\nSELECT product_id, quantity\nFROM order_items\nWHERE order_id = 3",
+          "columns": [
+            {
+              "name": "id",
+              "type": "LONGLONG",
+              "numeric": true
+            },
+            {
+              "name": "select_type",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "table",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "partitions",
+              "type": "MEDIUM_BLOB",
+              "numeric": false
+            },
+            {
+              "name": "type",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "possible_keys",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "key",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "key_len",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "ref",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "rows",
+              "type": "LONGLONG",
+              "numeric": true
+            },
+            {
+              "name": "filtered",
+              "type": "DOUBLE",
+              "numeric": true
+            },
+            {
+              "name": "Extra",
+              "type": "VAR_STRING",
+              "numeric": false
+            }
+          ],
+          "rowCount": 1,
+          "rows": [
+            [
+              1,
+              "SIMPLE",
+              "order_items",
+              null,
+              "ref",
+              "idx_items_order",
+              "idx_items_order",
+              "4",
+              "const",
+              2,
+              100,
+              null
+            ]
+          ]
+        }
+      ],
+      "demoId": "explain-index",
+      "durationMs": 1,
+      "executedAt": "2026-11-25T06:47:05.105Z",
+      "capture": "rollback"
+    },
+    "show-index": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "rows",
+          "statement": "SHOW INDEX FROM order_items",
+          "columns": [
+            {
+              "name": "Table",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "Non_unique",
+              "type": "LONGLONG",
+              "numeric": true
+            },
+            {
+              "name": "Key_name",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "Seq_in_index",
+              "type": "LONGLONG",
+              "numeric": true
+            },
+            {
+              "name": "Column_name",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "Collation",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "Cardinality",
+              "type": "LONGLONG",
+              "numeric": true
+            },
+            {
+              "name": "Sub_part",
+              "type": "LONGLONG",
+              "numeric": true
+            },
+            {
+              "name": "Packed",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "Null",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "Index_type",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "Comment",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "Index_comment",
+              "type": "VAR_STRING",
+              "numeric": false
+            }
+          ],
+          "rowCount": 3,
+          "rows": [
+            [
+              "order_items",
+              0,
+              "PRIMARY",
+              1,
+              "id",
+              "A",
+              1,
+              null,
+              null,
+              "",
+              "BTREE",
+              "",
+              ""
+            ],
+            [
+              "order_items",
+              1,
+              "idx_items_order",
+              1,
+              "order_id",
+              "A",
+              1,
+              null,
+              null,
+              "",
+              "BTREE",
+              "",
+              ""
+            ],
+            [
+              "order_items",
+              1,
+              "idx_items_product",
+              1,
+              "product_id",
+              "A",
+              1,
+              null,
+              null,
+              "",
+              "BTREE",
+              "",
+              ""
+            ]
+          ]
+        }
+      ],
+      "demoId": "show-index",
+      "durationMs": 1,
+      "executedAt": "2026-11-25T06:47:05.106Z",
+      "capture": "rollback"
+    },
+    "view-query": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "rows",
+          "statement": "SELECT customer_name AS 客户, city AS 城市, level AS 等级,\n       order_count AS 订单数, total_spent AS 总消费\nFROM v_customer_summary\nWHERE total_spent > 1000\nORDER BY total_spent DESC",
+          "columns": [
+            {
+              "name": "客户",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "城市",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "等级",
+              "type": "STRING",
+              "numeric": false
+            },
+            {
+              "name": "订单数",
+              "type": "LONGLONG",
+              "numeric": true
+            },
+            {
+              "name": "总消费",
+              "type": "NEWDECIMAL",
+              "numeric": true
+            }
+          ],
+          "rowCount": 5,
+          "rows": [
+            [
+              "王强",
+              "北京",
+              "gold",
+              3,
+              "3422.00"
+            ],
+            [
+              "赵敏",
+              "上海",
+              "gold",
+              2,
+              "2757.00"
+            ],
+            [
+              "孙悦",
+              "广州",
+              "silver",
+              2,
+              "2726.00"
+            ],
+            [
+              "周杰",
+              "北京",
+              "bronze",
+              1,
+              "2499.00"
+            ],
+            [
+              "张伟",
+              "杭州",
+              "gold",
+              4,
+              "1693.00"
+            ]
+          ]
+        }
+      ],
+      "demoId": "view-query",
+      "durationMs": 0,
+      "executedAt": "2026-11-25T06:47:05.106Z",
+      "capture": "rollback"
+    },
+    "explain-json": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "rows",
+          "statement": "EXPLAIN FORMAT=JSON\nSELECT o.id, o.total_amount, c.name\nFROM orders o\nJOIN customers c ON c.id = o.customer_id\nWHERE o.status = 'completed'\nORDER BY o.ordered_at DESC\nLIMIT 5",
+          "columns": [
+            {
+              "name": "EXPLAIN",
+              "type": "VAR_STRING",
+              "numeric": false
+            }
+          ],
+          "rowCount": 1,
+          "rows": [
+            [
+              "{\n  \"query_block\": {\n    \"select_id\": 1,\n    \"cost_info\": {\n      \"query_cost\": \"14.44\"\n    },\n    \"ordering_operation\": {\n      \"using_filesort\": true,\n      \"cost_info\": {\n        \"sort_cost\": \"4.20\"\n      },\n      \"nested_loop\": [\n        {\n          \"table\": {\n            \"table_name\": \"o\",\n            \"access_type\": \"ALL\",\n            \"possible_keys\": [\n              \"idx_orders_customer\"\n            ],\n            \"rows_examined_per_scan\": 21,\n            \"rows_produced_per_join\": 4,\n            \"filtered\": \"20.00\",\n            \"cost_info\": {\n              \"read_cost\": \"4.36\",\n              \"eval_cost\": \"0.84\",\n              \"prefix_cost\": \"5.20\",\n              \"data_read_per_join\": \"3K\"\n            },\n            \"used_columns\": [\n              \"id\",\n              \"customer_id\",\n              \"status\",\n              \"total_amount\",\n              \"ordered_at\"\n            ],\n            \"attached_condition\": \"(`o`.`status` = 'completed')\"\n          }\n        },\n        {\n          \"table\": {\n            \"table_name\": \"c\",\n            \"access_type\": \"eq_ref\",\n            \"possible_keys\": [\n              \"PRIMARY\"\n            ],\n            \"key\": \"PRIMARY\",\n            \"used_key_parts\": [\n              \"id\"\n            ],\n            \"key_length\": \"4\",\n            \"ref\": [\n              \"mysql_example.o.customer_id\"\n            ],\n            \"rows_examined_per_scan\": 1,\n            \"rows_produced_per_join\": 4,\n            \"filtered\": \"100.00\",\n            \"cost_info\": {\n              \"read_cost\": \"4.20\",\n              \"eval_cost\": \"0.84\",\n              \"prefix_cost\": \"10.24\",\n              \"data_read_per_join\": \"3K\"\n            },\n            \"used_columns\": [\n              \"id\",\n              \"name\"\n            ]\n          }\n        }\n      ]\n    }\n  }\n}"
+            ]
+          ]
+        }
+      ],
+      "demoId": "explain-json",
+      "durationMs": 1,
+      "executedAt": "2026-11-25T06:47:05.107Z",
+      "capture": "rollback"
+    },
+    "show-create-view": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "rows",
+          "statement": "SHOW CREATE VIEW v_customer_summary",
+          "columns": [
+            {
+              "name": "View",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "Create View",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "character_set_client",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "collation_connection",
+              "type": "VAR_STRING",
+              "numeric": false
+            }
+          ],
+          "rowCount": 1,
+          "rows": [
+            [
+              "v_customer_summary",
+              "CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `v_customer_summary` AS select `c`.`id` AS `customer_id`,`c`.`name` AS `customer_name`,`c`.`city` AS `city`,`c`.`level` AS `level`,count(`o`.`id`) AS `order_count`,ifnull(sum(`o`.`total_amount`),0) AS `total_spent` from (`customers` `c` left join `orders` `o` on(((`o`.`customer_id` = `c`.`id`) and (`o`.`status` <> 'cancelled')))) group by `c`.`id`,`c`.`name`,`c`.`city`,`c`.`level`",
+              "utf8mb4",
+              "utf8mb4_general_ci"
+            ]
+          ]
+        }
+      ],
+      "demoId": "show-create-view",
+      "durationMs": 0,
+      "executedAt": "2026-11-25T06:47:05.107Z",
+      "capture": "rollback"
+    },
+    "tx-commit": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "affected",
+          "statement": "-- 模拟下单：校验库存 → 写订单 → 写明细 → 提交\nSTART TRANSACTION",
+          "affectedRows": 0,
+          "changedRows": 0,
+          "insertId": 0,
+          "info": ""
+        },
+        {
+          "kind": "affected",
+          "statement": "UPDATE products\nSET stock = stock - 2\nWHERE id = 8 AND stock >= 2",
+          "affectedRows": 1,
+          "changedRows": 1,
+          "insertId": 0,
+          "info": "Rows matched: 1  Changed: 1  Warnings: 0"
+        },
+        {
+          "kind": "affected",
+          "statement": "INSERT INTO orders (customer_id, status, total_amount, ordered_at, remark)\nVALUES (2, 'paid', 158.00, NOW(), '事务提交演示')",
+          "affectedRows": 1,
+          "changedRows": 0,
+          "insertId": 22,
+          "info": ""
+        },
+        {
+          "kind": "affected",
+          "statement": "SET @new_order_id = LAST_INSERT_ID()",
+          "affectedRows": 0,
+          "changedRows": 0,
+          "insertId": 0,
+          "info": ""
+        },
+        {
+          "kind": "affected",
+          "statement": "INSERT INTO order_items (order_id, product_id, quantity, unit_price)\nVALUES (@new_order_id, 8, 2, 79.00)",
+          "affectedRows": 1,
+          "changedRows": 0,
+          "insertId": 37,
+          "info": ""
+        },
+        {
+          "kind": "info",
+          "statement": "COMMIT",
+          "message": "快照捕获时跳过事务控制语句，结果与真实执行一致"
+        },
+        {
+          "kind": "rows",
+          "statement": "SELECT @new_order_id AS 新订单号,\n       o.total_amount AS 金额,\n       o.status AS 状态,\n       (SELECT stock FROM products WHERE id = 8) AS 收纳箱剩余库存\nFROM orders o\nWHERE o.id = @new_order_id",
+          "columns": [
+            {
+              "name": "新订单号",
+              "type": "LONGLONG",
+              "numeric": true
+            },
+            {
+              "name": "金额",
+              "type": "NEWDECIMAL",
+              "numeric": true
+            },
+            {
+              "name": "状态",
+              "type": "STRING",
+              "numeric": false
+            },
+            {
+              "name": "收纳箱剩余库存",
+              "type": "LONG",
+              "numeric": true
+            }
+          ],
+          "rowCount": 1,
+          "rows": [
+            [
+              22,
+              "158.00",
+              "paid",
+              208
+            ]
+          ]
+        }
+      ],
+      "demoId": "tx-commit",
+      "durationMs": 2,
+      "executedAt": "2026-11-25T06:47:05.109Z",
+      "capture": "rollback"
+    },
+    "tx-rollback": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "rows",
+          "statement": "-- 对比操作前、事务内、回滚后的库存\nSELECT stock AS 回滚前库存 FROM products WHERE id = 6",
+          "columns": [
+            {
+              "name": "回滚前库存",
+              "type": "LONG",
+              "numeric": true
+            }
+          ],
+          "rowCount": 1,
+          "rows": [
+            [
+              36
+            ]
+          ]
+        },
+        {
+          "kind": "info",
+          "statement": "START TRANSACTION",
+          "message": "快照捕获时跳过事务控制语句，结果与真实执行一致"
+        },
+        {
+          "kind": "affected",
+          "statement": "UPDATE products SET stock = stock - 999 WHERE id = 6",
+          "affectedRows": 1,
+          "changedRows": 1,
+          "insertId": 0,
+          "info": "Rows matched: 1  Changed: 1  Warnings: 0"
+        },
+        {
+          "kind": "rows",
+          "statement": "SELECT stock AS 事务内库存 FROM products WHERE id = 6",
+          "columns": [
+            {
+              "name": "事务内库存",
+              "type": "LONG",
+              "numeric": true
+            }
+          ],
+          "rowCount": 1,
+          "rows": [
+            [
+              -963
+            ]
+          ]
+        },
+        {
+          "kind": "affected",
+          "statement": "ROLLBACK",
+          "affectedRows": 0,
+          "changedRows": 0,
+          "insertId": 0,
+          "info": ""
+        },
+        {
+          "kind": "rows",
+          "statement": "SELECT stock AS 回滚后库存 FROM products WHERE id = 6",
+          "columns": [
+            {
+              "name": "回滚后库存",
+              "type": "LONG",
+              "numeric": true
+            }
+          ],
+          "rowCount": 1,
+          "rows": [
+            [
+              36
+            ]
+          ]
+        }
+      ],
+      "demoId": "tx-rollback",
+      "durationMs": 1,
+      "executedAt": "2026-11-25T06:47:05.111Z",
+      "capture": "rollback"
+    },
+    "tx-savepoint": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "info",
+          "statement": "START TRANSACTION",
+          "message": "快照捕获时跳过事务控制语句，结果与真实执行一致"
+        },
+        {
+          "kind": "affected",
+          "statement": "UPDATE demo_notes SET done = 1 WHERE id IN (2, 3)",
+          "affectedRows": 2,
+          "changedRows": 2,
+          "insertId": 0,
+          "info": "Rows matched: 2  Changed: 2  Warnings: 0"
+        },
+        {
+          "kind": "affected",
+          "statement": "SAVEPOINT after_first_update",
+          "affectedRows": 0,
+          "changedRows": 0,
+          "insertId": 0,
+          "info": ""
+        },
+        {
+          "kind": "affected",
+          "statement": "UPDATE demo_notes SET done = 1 WHERE id IN (4, 5)",
+          "affectedRows": 2,
+          "changedRows": 1,
+          "insertId": 0,
+          "info": "Rows matched: 2  Changed: 1  Warnings: 0"
+        },
+        {
+          "kind": "affected",
+          "statement": "ROLLBACK TO SAVEPOINT after_first_update",
+          "affectedRows": 0,
+          "changedRows": 0,
+          "insertId": 0,
+          "info": ""
+        },
+        {
+          "kind": "info",
+          "statement": "COMMIT",
+          "message": "快照捕获时跳过事务控制语句，结果与真实执行一致"
+        },
+        {
+          "kind": "rows",
+          "statement": "SELECT id, title, done FROM demo_notes ORDER BY id",
+          "columns": [
+            {
+              "name": "id",
+              "type": "LONG",
+              "numeric": true
+            },
+            {
+              "name": "title",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "done",
+              "type": "TINY",
+              "numeric": true
+            }
+          ],
+          "rowCount": 5,
+          "rows": [
+            [
+              1,
+              "学习 SELECT 基础",
+              1
+            ],
+            [
+              2,
+              "练习 JOIN 查询",
+              1
+            ],
+            [
+              3,
+              "测试删除我",
+              1
+            ],
+            [
+              4,
+              "测试删除我 2",
+              0
+            ],
+            [
+              5,
+              "阅读执行计划",
+              1
+            ]
+          ]
+        }
+      ],
+      "demoId": "tx-savepoint",
+      "durationMs": 3,
+      "executedAt": "2026-11-25T06:47:05.114Z",
+      "capture": "rollback"
+    },
+    "tx-for-update": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "info",
+          "statement": "START TRANSACTION",
+          "message": "快照捕获时跳过事务控制语句，结果与真实执行一致"
+        },
+        {
+          "kind": "rows",
+          "statement": "SELECT id, title, done\nFROM demo_notes\nWHERE id IN (2, 5)\nFOR UPDATE",
+          "columns": [
+            {
+              "name": "id",
+              "type": "LONG",
+              "numeric": true
+            },
+            {
+              "name": "title",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "done",
+              "type": "TINY",
+              "numeric": true
+            }
+          ],
+          "rowCount": 2,
+          "rows": [
+            [
+              2,
+              "练习 JOIN 查询",
+              0
+            ],
+            [
+              5,
+              "阅读执行计划",
+              1
+            ]
+          ]
+        },
+        {
+          "kind": "affected",
+          "statement": "UPDATE demo_notes SET done = 1 WHERE id IN (2, 5)",
+          "affectedRows": 2,
+          "changedRows": 1,
+          "insertId": 0,
+          "info": "Rows matched: 2  Changed: 1  Warnings: 0"
+        },
+        {
+          "kind": "info",
+          "statement": "COMMIT",
+          "message": "快照捕获时跳过事务控制语句，结果与真实执行一致"
+        }
+      ],
+      "demoId": "tx-for-update",
+      "durationMs": 1,
+      "executedAt": "2026-11-25T06:47:05.115Z",
+      "capture": "rollback"
+    },
+    "string-fn": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "rows",
+          "statement": "SELECT\n  CONCAT(name, '（', city, '）') AS 名片,\n  UPPER(email) AS 大写邮箱,\n  CHAR_LENGTH(name) AS 姓名长度,\n  LEFT(email, INSTR(email, '@') - 1) AS 邮箱用户名,\n  REVERSE(city) AS 城市倒序\nFROM customers\nORDER BY id\nLIMIT 6",
+          "columns": [
+            {
+              "name": "名片",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "大写邮箱",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "姓名长度",
+              "type": "LONGLONG",
+              "numeric": true
+            },
+            {
+              "name": "邮箱用户名",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "城市倒序",
+              "type": "VAR_STRING",
+              "numeric": false
+            }
+          ],
+          "rowCount": 6,
+          "rows": [
+            [
+              "张伟（杭州）",
+              "ZHANGWEI@EXAMPLE.COM",
+              2,
+              "zhangwei",
+              "州杭"
+            ],
+            [
+              "李娜（上海）",
+              "LINA@EXAMPLE.COM",
+              2,
+              "lina",
+              "海上"
+            ],
+            [
+              "王强（北京）",
+              "WANGQIANG@EXAMPLE.COM",
+              2,
+              "wangqiang",
+              "京北"
+            ],
+            [
+              "刘洋（深圳）",
+              "LIUYANG@EXAMPLE.COM",
+              2,
+              "liuyang",
+              "圳深"
+            ],
+            [
+              "陈静（杭州）",
+              "CHENJING@EXAMPLE.COM",
+              2,
+              "chenjing",
+              "州杭"
+            ],
+            [
+              "杨磊（成都）",
+              "YANGLEI@EXAMPLE.COM",
+              2,
+              "yanglei",
+              "都成"
+            ]
+          ]
+        }
+      ],
+      "demoId": "string-fn",
+      "durationMs": 1,
+      "executedAt": "2026-11-25T06:47:05.116Z",
+      "capture": "rollback"
+    },
+    "date-fn": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "rows",
+          "statement": "SELECT\n  id AS 订单号,\n  DATE_FORMAT(ordered_at, '%Y-%m-%d %H:%i') AS 下单时间,\n  YEAR(ordered_at) AS 年,\n  MONTH(ordered_at) AS 月,\n  DATEDIFF(CURDATE(), ordered_at) AS 距今天数,\n  DATE_ADD(ordered_at, INTERVAL 7 DAY) AS 预计送达\nFROM orders\nORDER BY ordered_at DESC\nLIMIT 5",
+          "columns": [
+            {
+              "name": "订单号",
+              "type": "LONG",
+              "numeric": true
+            },
+            {
+              "name": "下单时间",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "年",
+              "type": "LONGLONG",
+              "numeric": true
+            },
+            {
+              "name": "月",
+              "type": "LONGLONG",
+              "numeric": true
+            },
+            {
+              "name": "距今天数",
+              "type": "LONGLONG",
+              "numeric": true
+            },
+            {
+              "name": "预计送达",
+              "type": "DATETIME",
+              "numeric": false
+            }
+          ],
+          "rowCount": 5,
+          "rows": [
+            [
+              21,
+              "2026-11-20 09:36",
+              2026,
+              11,
+              5,
+              "2026-11-27 09:36:00"
+            ],
+            [
+              20,
+              "2026-11-15 10:25",
+              2026,
+              11,
+              10,
+              "2026-11-22 10:25:00"
+            ],
+            [
+              19,
+              "2026-11-09 20:40",
+              2026,
+              11,
+              16,
+              "2026-11-16 20:40:00"
+            ],
+            [
+              18,
+              "2026-11-02 14:14",
+              2026,
+              11,
+              23,
+              "2026-11-09 14:14:00"
+            ],
+            [
+              17,
+              "2026-10-25 11:56",
+              2026,
+              10,
+              31,
+              "2026-11-01 11:56:00"
+            ]
+          ]
+        }
+      ],
+      "demoId": "date-fn",
+      "durationMs": 0,
+      "executedAt": "2026-11-25T06:47:05.116Z",
+      "capture": "rollback"
+    },
+    "numeric-fn": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "rows",
+          "statement": "SELECT\n  name AS 商品,\n  price AS 原价,\n  ROUND(price * 0.85, 2) AS 八五折,\n  CEIL(price) AS 向上取整,\n  FLOOR(price) AS 向下取整,\n  MOD(stock, 10) AS 库存尾数\nFROM products\nORDER BY price DESC\nLIMIT 6",
+          "columns": [
+            {
+              "name": "商品",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "原价",
+              "type": "NEWDECIMAL",
+              "numeric": true
+            },
+            {
+              "name": "八五折",
+              "type": "NEWDECIMAL",
+              "numeric": true
+            },
+            {
+              "name": "向上取整",
+              "type": "LONGLONG",
+              "numeric": true
+            },
+            {
+              "name": "向下取整",
+              "type": "LONGLONG",
+              "numeric": true
+            },
+            {
+              "name": "库存尾数",
+              "type": "LONGLONG",
+              "numeric": true
+            }
+          ],
+          "rowCount": 6,
+          "rows": [
+            [
+              "跑步机",
+              "2499.00",
+              "2124.15",
+              2499,
+              2499,
+              2
+            ],
+            [
+              "便携显示器",
+              "1299.00",
+              "1104.15",
+              1299,
+              1299,
+              0
+            ],
+            [
+              "无线降噪耳机",
+              "899.00",
+              "764.15",
+              899,
+              899,
+              2
+            ],
+            [
+              "机械键盘",
+              "499.00",
+              "424.15",
+              499,
+              499,
+              5
+            ],
+            [
+              "智能手环",
+              "259.00",
+              "220.15",
+              259,
+              259,
+              0
+            ],
+            [
+              "北欧台灯",
+              "249.00",
+              "211.65",
+              249,
+              249,
+              8
+            ]
+          ]
+        }
+      ],
+      "demoId": "numeric-fn",
+      "durationMs": 1,
+      "executedAt": "2026-11-25T06:47:05.117Z",
+      "capture": "rollback"
+    },
+    "conditional-fn": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "rows",
+          "statement": "SELECT\n  o.id AS 订单号,\n  IFNULL(o.remark, '（无备注）') AS 备注,\n  CASE o.status\n    WHEN 'pending' THEN '待支付'\n    WHEN 'paid' THEN '已支付'\n    WHEN 'shipped' THEN '已发货'\n    WHEN 'completed' THEN '已完成'\n    ELSE '已取消'\n  END AS 状态说明,\n  IF(o.total_amount >= 1000, '大额', '普通') AS 订单级别\nFROM orders o\nORDER BY o.id\nLIMIT 8",
+          "columns": [
+            {
+              "name": "订单号",
+              "type": "LONG",
+              "numeric": true
+            },
+            {
+              "name": "备注",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "状态说明",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "订单级别",
+              "type": "VAR_STRING",
+              "numeric": false
+            }
+          ],
+          "rowCount": 8,
+          "rows": [
+            [
+              1,
+              "（无备注）",
+              "已支付",
+              "大额"
+            ],
+            [
+              2,
+              "加急发货",
+              "已完成",
+              "普通"
+            ],
+            [
+              3,
+              "周末送达",
+              "已完成",
+              "普通"
+            ],
+            [
+              4,
+              "（无备注）",
+              "已发货",
+              "普通"
+            ],
+            [
+              5,
+              "VIP 客户",
+              "已完成",
+              "大额"
+            ],
+            [
+              6,
+              "客户取消",
+              "已取消",
+              "普通"
+            ],
+            [
+              7,
+              "（无备注）",
+              "已完成",
+              "普通"
+            ],
+            [
+              8,
+              "工作日送达",
+              "已支付",
+              "普通"
+            ]
+          ]
+        }
+      ],
+      "demoId": "conditional-fn",
+      "durationMs": 0,
+      "executedAt": "2026-11-25T06:47:05.117Z",
+      "capture": "rollback"
+    },
+    "json-fn": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "rows",
+          "statement": "SELECT\n  id AS 商品ID,\n  name AS 商品,\n  attributes ->> '$.color' AS 颜色,\n  JSON_EXTRACT(attributes, '$.tags') AS 标签数组,\n  JSON_LENGTH(attributes) AS 属性个数\nFROM products\nWHERE JSON_EXTRACT(attributes, '$.color') IS NOT NULL\nORDER BY id",
+          "columns": [
+            {
+              "name": "商品ID",
+              "type": "LONG",
+              "numeric": true
+            },
+            {
+              "name": "商品",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "颜色",
+              "type": "LONG_BLOB",
+              "numeric": false
+            },
+            {
+              "name": "标签数组",
+              "type": "JSON",
+              "numeric": false
+            },
+            {
+              "name": "属性个数",
+              "type": "LONGLONG",
+              "numeric": true
+            }
+          ],
+          "rowCount": 3,
+          "rows": [
+            [
+              1,
+              "无线降噪耳机",
+              "石墨黑",
+              [
+                "蓝牙5.3",
+                "主动降噪"
+              ],
+              3
+            ],
+            [
+              4,
+              "智能手环",
+              "曜石黑",
+              null,
+              2
+            ],
+            [
+              9,
+              "北欧台灯",
+              "暖白",
+              null,
+              1
+            ]
+          ]
+        }
+      ],
+      "demoId": "json-fn",
+      "durationMs": 1,
+      "executedAt": "2026-11-25T06:47:05.118Z",
+      "capture": "rollback"
+    },
+    "cast-fn": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "rows",
+          "statement": "SELECT\n  id AS 订单号,\n  CONCAT('订单 #', CAST(id AS CHAR)) AS 订单标签,\n  total_amount AS 原始金额,\n  CAST(total_amount AS SIGNED) AS 整数金额,\n  FORMAT(total_amount, 2) AS 千分位金额\nFROM orders\nWHERE id IN (2, 5, 18)\nORDER BY id",
+          "columns": [
+            {
+              "name": "订单号",
+              "type": "LONG",
+              "numeric": true
+            },
+            {
+              "name": "订单标签",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "原始金额",
+              "type": "NEWDECIMAL",
+              "numeric": true
+            },
+            {
+              "name": "整数金额",
+              "type": "LONGLONG",
+              "numeric": true
+            },
+            {
+              "name": "千分位金额",
+              "type": "VAR_STRING",
+              "numeric": false
+            }
+          ],
+          "rowCount": 3,
+          "rows": [
+            [
+              2,
+              "订单 #2",
+              "758.00",
+              758,
+              "758.00"
+            ],
+            [
+              5,
+              "订单 #5",
+              "1458.00",
+              1458,
+              "1,458.00"
+            ],
+            [
+              18,
+              "订单 #18",
+              "1247.00",
+              1247,
+              "1,247.00"
+            ]
+          ]
+        }
+      ],
+      "demoId": "cast-fn",
+      "durationMs": 0,
+      "executedAt": "2026-11-25T06:47:05.118Z",
+      "capture": "rollback"
+    },
+    "string-concat-ws": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "rows",
+          "statement": "SELECT\n  CONCAT_WS(' · ', name, city, level) AS 客户概况,\n  SUBSTRING_INDEX(email, '@', 1) AS 邮箱用户名,\n  REPLACE(email, 'example.com', 'demo.cn') AS 替换域名,\n  LPAD(id, 4, '0') AS 客户编号,\n  TRIM('  前后有空格  ') AS 去空格\nFROM customers\nORDER BY id\nLIMIT 5",
+          "columns": [
+            {
+              "name": "客户概况",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "邮箱用户名",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "替换域名",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "客户编号",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "去空格",
+              "type": "VAR_STRING",
+              "numeric": false
+            }
+          ],
+          "rowCount": 5,
+          "rows": [
+            [
+              "张伟 · 杭州 · gold",
+              "zhangwei",
+              "zhangwei@demo.cn",
+              "0001",
+              "前后有空格"
+            ],
+            [
+              "李娜 · 上海 · silver",
+              "lina",
+              "lina@demo.cn",
+              "0002",
+              "前后有空格"
+            ],
+            [
+              "王强 · 北京 · gold",
+              "wangqiang",
+              "wangqiang@demo.cn",
+              "0003",
+              "前后有空格"
+            ],
+            [
+              "刘洋 · 深圳 · bronze",
+              "liuyang",
+              "liuyang@demo.cn",
+              "0004",
+              "前后有空格"
+            ],
+            [
+              "陈静 · 杭州 · silver",
+              "chenjing",
+              "chenjing@demo.cn",
+              "0005",
+              "前后有空格"
+            ]
+          ]
+        }
+      ],
+      "demoId": "string-concat-ws",
+      "durationMs": 1,
+      "executedAt": "2026-11-25T06:47:05.119Z",
+      "capture": "rollback"
+    },
+    "string-inspect": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "rows",
+          "statement": "SELECT\n  name AS 姓名,\n  LENGTH(name) AS 字节数,\n  CHAR_LENGTH(name) AS 字符数,\n  LEFT(email, 4) AS 邮箱前缀,\n  RIGHT(email, 11) AS 邮箱后缀,\n  INSTR(email, '@') AS at位置,\n  SUBSTRING(email, 1, 3) AS 前三字符,\n  LOWER(city) AS 城市小写\nFROM customers\nORDER BY id\nLIMIT 5",
+          "columns": [
+            {
+              "name": "姓名",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "字节数",
+              "type": "LONGLONG",
+              "numeric": true
+            },
+            {
+              "name": "字符数",
+              "type": "LONGLONG",
+              "numeric": true
+            },
+            {
+              "name": "邮箱前缀",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "邮箱后缀",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "at位置",
+              "type": "LONGLONG",
+              "numeric": true
+            },
+            {
+              "name": "前三字符",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "城市小写",
+              "type": "VAR_STRING",
+              "numeric": false
+            }
+          ],
+          "rowCount": 5,
+          "rows": [
+            [
+              "张伟",
+              6,
+              2,
+              "zhan",
+              "example.com",
+              9,
+              "zha",
+              "杭州"
+            ],
+            [
+              "李娜",
+              6,
+              2,
+              "lina",
+              "example.com",
+              5,
+              "lin",
+              "上海"
+            ],
+            [
+              "王强",
+              6,
+              2,
+              "wang",
+              "example.com",
+              10,
+              "wan",
+              "北京"
+            ],
+            [
+              "刘洋",
+              6,
+              2,
+              "liuy",
+              "example.com",
+              8,
+              "liu",
+              "深圳"
+            ],
+            [
+              "陈静",
+              6,
+              2,
+              "chen",
+              "example.com",
+              9,
+              "che",
+              "杭州"
+            ]
+          ]
+        }
+      ],
+      "demoId": "string-inspect",
+      "durationMs": 1,
+      "executedAt": "2026-11-25T06:47:05.120Z",
+      "capture": "rollback"
+    },
+    "date-calc": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "rows",
+          "statement": "SELECT\n  id AS 订单号,\n  ordered_at AS 下单时间,\n  DATE_ADD(ordered_at, INTERVAL 3 DAY) AS 加三天,\n  DATE_SUB(ordered_at, INTERVAL 1 DAY) AS 减一天,\n  LAST_DAY(ordered_at) AS 当月最后一天,\n  DAYOFWEEK(ordered_at) AS 星期索引,\n  WEEKDAY(ordered_at) AS 工作日索引,\n  TIMESTAMPDIFF(DAY, ordered_at, NOW()) AS 距今天数\nFROM orders\nORDER BY ordered_at DESC\nLIMIT 5",
+          "columns": [
+            {
+              "name": "订单号",
+              "type": "LONG",
+              "numeric": true
+            },
+            {
+              "name": "下单时间",
+              "type": "DATETIME",
+              "numeric": false
+            },
+            {
+              "name": "加三天",
+              "type": "DATETIME",
+              "numeric": false
+            },
+            {
+              "name": "减一天",
+              "type": "DATETIME",
+              "numeric": false
+            },
+            {
+              "name": "当月最后一天",
+              "type": "DATE",
+              "numeric": false
+            },
+            {
+              "name": "星期索引",
+              "type": "LONGLONG",
+              "numeric": true
+            },
+            {
+              "name": "工作日索引",
+              "type": "LONGLONG",
+              "numeric": true
+            },
+            {
+              "name": "距今天数",
+              "type": "LONGLONG",
+              "numeric": true
+            }
+          ],
+          "rowCount": 5,
+          "rows": [
+            [
+              21,
+              "2026-11-20 09:36:00",
+              "2026-11-23 09:36:00",
+              "2026-11-19 09:36:00",
+              "2026-11-30",
+              6,
+              4,
+              5
+            ],
+            [
+              20,
+              "2026-11-15 10:25:00",
+              "2026-11-18 10:25:00",
+              "2026-11-14 10:25:00",
+              "2026-11-30",
+              1,
+              6,
+              10
+            ],
+            [
+              19,
+              "2026-11-09 20:40:00",
+              "2026-11-12 20:40:00",
+              "2026-11-08 20:40:00",
+              "2026-11-30",
+              2,
+              0,
+              15
+            ],
+            [
+              18,
+              "2026-11-02 14:14:00",
+              "2026-11-05 14:14:00",
+              "2026-11-01 14:14:00",
+              "2026-11-30",
+              2,
+              0,
+              23
+            ],
+            [
+              17,
+              "2026-10-25 11:56:00",
+              "2026-10-28 11:56:00",
+              "2026-10-24 11:56:00",
+              "2026-10-31",
+              1,
+              6,
+              31
+            ]
+          ]
+        }
+      ],
+      "demoId": "date-calc",
+      "durationMs": 0,
+      "executedAt": "2026-11-25T06:47:05.120Z",
+      "capture": "rollback"
+    },
+    "date-convert": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "rows",
+          "statement": "SELECT\n  id AS 订单号,\n  DATE_FORMAT(ordered_at, '%Y年%m月%d日 %H:%i') AS 格式化,\n  STR_TO_DATE('2026-11-25 08:30', '%Y-%m-%d %H:%i') AS 解析日期,\n  EXTRACT(YEAR FROM ordered_at) AS 年,\n  UNIX_TIMESTAMP(ordered_at) AS 时间戳,\n  FROM_UNIXTIME(UNIX_TIMESTAMP(ordered_at)) AS 转回日期,\n  CURDATE() AS 今天\nFROM orders\nORDER BY ordered_at DESC\nLIMIT 3",
+          "columns": [
+            {
+              "name": "订单号",
+              "type": "LONG",
+              "numeric": true
+            },
+            {
+              "name": "格式化",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "解析日期",
+              "type": "DATETIME",
+              "numeric": false
+            },
+            {
+              "name": "年",
+              "type": "LONGLONG",
+              "numeric": true
+            },
+            {
+              "name": "时间戳",
+              "type": "LONGLONG",
+              "numeric": true
+            },
+            {
+              "name": "转回日期",
+              "type": "DATETIME",
+              "numeric": false
+            },
+            {
+              "name": "今天",
+              "type": "DATE",
+              "numeric": false
+            }
+          ],
+          "rowCount": 3,
+          "rows": [
+            [
+              21,
+              "2026年11月20日 09:36",
+              "2026-11-25 08:30:00",
+              2026,
+              1795138560,
+              "2026-11-20 09:36:00",
+              "2026-11-25"
+            ],
+            [
+              20,
+              "2026年11月15日 10:25",
+              "2026-11-25 08:30:00",
+              2026,
+              1794709500,
+              "2026-11-15 10:25:00",
+              "2026-11-25"
+            ],
+            [
+              19,
+              "2026年11月09日 20:40",
+              "2026-11-25 08:30:00",
+              2026,
+              1794228000,
+              "2026-11-09 20:40:00",
+              "2026-11-25"
+            ]
+          ]
+        }
+      ],
+      "demoId": "date-convert",
+      "durationMs": 1,
+      "executedAt": "2026-11-25T06:47:05.121Z",
+      "capture": "rollback"
+    },
+    "numeric-more": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "rows",
+          "statement": "SELECT\n  name AS 商品,\n  price AS 原价,\n  POWER(price, 2) AS 平方,\n  SQRT(price) AS 平方根,\n  ABS(price - 500) AS 与500的差,\n  MOD(stock, 7) AS 库存余数,\n  TRUNCATE(price * 1.13, 2) AS 截断含税价,\n  GREATEST(price, stock) AS 两者较大,\n  LEAST(price, 100) AS 与100的较小\nFROM products\nORDER BY id\nLIMIT 6",
+          "columns": [
+            {
+              "name": "商品",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "原价",
+              "type": "NEWDECIMAL",
+              "numeric": true
+            },
+            {
+              "name": "平方",
+              "type": "DOUBLE",
+              "numeric": true
+            },
+            {
+              "name": "平方根",
+              "type": "DOUBLE",
+              "numeric": true
+            },
+            {
+              "name": "与500的差",
+              "type": "NEWDECIMAL",
+              "numeric": true
+            },
+            {
+              "name": "库存余数",
+              "type": "LONGLONG",
+              "numeric": true
+            },
+            {
+              "name": "截断含税价",
+              "type": "NEWDECIMAL",
+              "numeric": true
+            },
+            {
+              "name": "两者较大",
+              "type": "NEWDECIMAL",
+              "numeric": true
+            },
+            {
+              "name": "与100的较小",
+              "type": "NEWDECIMAL",
+              "numeric": true
+            }
+          ],
+          "rowCount": 6,
+          "rows": [
+            [
+              "无线降噪耳机",
+              "899.00",
+              808201,
+              29.9833287011299,
+              "399.00",
+              0,
+              "1015.87",
+              "899.00",
+              "100.00"
+            ],
+            [
+              "机械键盘",
+              "499.00",
+              249001,
+              22.338307903688676,
+              "1.00",
+              2,
+              "563.87",
+              "499.00",
+              "100.00"
+            ],
+            [
+              "便携显示器",
+              "1299.00",
+              1687401,
+              36.0416425818802,
+              "799.00",
+              0,
+              "1467.87",
+              "1299.00",
+              "100.00"
+            ],
+            [
+              "智能手环",
+              "259.00",
+              67081,
+              16.09347693943108,
+              "241.00",
+              1,
+              "292.67",
+              "259.00",
+              "100.00"
+            ],
+            [
+              "移动电源",
+              "159.00",
+              25281,
+              12.609520212918492,
+              "341.00",
+              4,
+              "179.67",
+              "159.00",
+              "100.00"
+            ],
+            [
+              "香薰加湿器",
+              "199.00",
+              39601,
+              14.106735979665885,
+              "301.00",
+              1,
+              "224.87",
+              "199.00",
+              "100.00"
+            ]
+          ]
+        }
+      ],
+      "demoId": "numeric-more",
+      "durationMs": 0,
+      "executedAt": "2026-11-25T06:47:05.121Z",
+      "capture": "rollback"
+    },
+    "null-coalesce": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "rows",
+          "statement": "SELECT\n  id AS 订单号,\n  remark AS 原始备注,\n  IFNULL(remark, '无备注') AS IFNULL结果,\n  COALESCE(remark, '无备注', '兜底') AS COALESCE结果,\n  NULLIF(remark, '加急发货') AS NULLIF结果\nFROM orders\nWHERE remark IS NOT NULL\nORDER BY id\nLIMIT 6",
+          "columns": [
+            {
+              "name": "订单号",
+              "type": "LONG",
+              "numeric": true
+            },
+            {
+              "name": "原始备注",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "IFNULL结果",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "COALESCE结果",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "NULLIF结果",
+              "type": "VAR_STRING",
+              "numeric": false
+            }
+          ],
+          "rowCount": 6,
+          "rows": [
+            [
+              2,
+              "加急发货",
+              "加急发货",
+              "加急发货",
+              null
+            ],
+            [
+              3,
+              "周末送达",
+              "周末送达",
+              "周末送达",
+              "周末送达"
+            ],
+            [
+              5,
+              "VIP 客户",
+              "VIP 客户",
+              "VIP 客户",
+              "VIP 客户"
+            ],
+            [
+              6,
+              "客户取消",
+              "客户取消",
+              "客户取消",
+              "客户取消"
+            ],
+            [
+              8,
+              "工作日送达",
+              "工作日送达",
+              "工作日送达",
+              "工作日送达"
+            ],
+            [
+              11,
+              "VIP 客户",
+              "VIP 客户",
+              "VIP 客户",
+              "VIP 客户"
+            ]
+          ]
+        }
+      ],
+      "demoId": "null-coalesce",
+      "durationMs": 1,
+      "executedAt": "2026-11-25T06:47:05.122Z",
+      "capture": "rollback"
+    },
+    "case-search": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "rows",
+          "statement": "SELECT\n  id AS 订单号,\n  total_amount AS 金额,\n  CASE\n    WHEN total_amount >= 2000 THEN '大额订单'\n    WHEN total_amount >= 500 THEN '中额订单'\n    ELSE '小额订单'\n  END AS 金额区间\nFROM orders\nORDER BY total_amount DESC",
+          "columns": [
+            {
+              "name": "订单号",
+              "type": "LONG",
+              "numeric": true
+            },
+            {
+              "name": "金额",
+              "type": "NEWDECIMAL",
+              "numeric": true
+            },
+            {
+              "name": "金额区间",
+              "type": "VAR_STRING",
+              "numeric": false
+            }
+          ],
+          "rowCount": 21,
+          "rows": [
+            [
+              19,
+              "2588.00",
+              "大额订单"
+            ],
+            [
+              9,
+              "2499.00",
+              "大额订单"
+            ],
+            [
+              5,
+              "1458.00",
+              "中额订单"
+            ],
+            [
+              10,
+              "1417.00",
+              "中额订单"
+            ],
+            [
+              14,
+              "1299.00",
+              "中额订单"
+            ],
+            [
+              18,
+              "1247.00",
+              "中额订单"
+            ],
+            [
+              1,
+              "1058.00",
+              "中额订单"
+            ],
+            [
+              2,
+              "758.00",
+              "中额订单"
+            ],
+            [
+              17,
+              "499.00",
+              "小额订单"
+            ],
+            [
+              11,
+              "407.00",
+              "小额订单"
+            ],
+            [
+              4,
+              "357.00",
+              "小额订单"
+            ],
+            [
+              20,
+              "257.00",
+              "小额订单"
+            ],
+            [
+              13,
+              "249.00",
+              "小额订单"
+            ],
+            [
+              15,
+              "238.00",
+              "小额订单"
+            ],
+            [
+              3,
+              "217.00",
+              "小额订单"
+            ],
+            [
+              21,
+              "199.00",
+              "小额订单"
+            ],
+            [
+              7,
+              "198.00",
+              "小额订单"
+            ],
+            [
+              12,
+              "177.00",
+              "小额订单"
+            ],
+            [
+              8,
+              "138.00",
+              "小额订单"
+            ],
+            [
+              6,
+              "119.00",
+              "小额订单"
+            ],
+            [
+              16,
+              "69.00",
+              "小额订单"
+            ]
+          ]
+        }
+      ],
+      "demoId": "case-search",
+      "durationMs": 0,
+      "executedAt": "2026-11-25T06:47:05.122Z",
+      "capture": "rollback"
+    },
+    "json-inspect": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "rows",
+          "statement": "SELECT\n  id,\n  JSON_VALID(profile) AS 合法JSON,\n  JSON_TYPE(profile) AS 类型,\n  JSON_KEYS(profile) AS 键列表,\n  JSON_CONTAINS(profile, '\"数码\"', '$.tags') AS 喜欢数码,\n  JSON_SEARCH(profile, 'one', '咖啡') AS 咖啡位置,\n  profile ->> '$.tags' AS 标签文本\nFROM customers\nLIMIT 6",
+          "columns": [
+            {
+              "name": "id",
+              "type": "LONG",
+              "numeric": true
+            },
+            {
+              "name": "合法JSON",
+              "type": "LONGLONG",
+              "numeric": true
+            },
+            {
+              "name": "类型",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "键列表",
+              "type": "JSON",
+              "numeric": false
+            },
+            {
+              "name": "喜欢数码",
+              "type": "LONGLONG",
+              "numeric": true
+            },
+            {
+              "name": "咖啡位置",
+              "type": "JSON",
+              "numeric": false
+            },
+            {
+              "name": "标签文本",
+              "type": "LONG_BLOB",
+              "numeric": false
+            }
+          ],
+          "rowCount": 6,
+          "rows": [
+            [
+              1,
+              1,
+              "OBJECT",
+              [
+                "vip",
+                "tags"
+              ],
+              1,
+              "$.tags[1]",
+              "[\"数码\", \"咖啡\"]"
+            ],
+            [
+              2,
+              1,
+              "OBJECT",
+              [
+                "tags"
+              ],
+              0,
+              null,
+              "[\"图书\"]"
+            ],
+            [
+              3,
+              1,
+              "OBJECT",
+              [
+                "vip",
+                "tags"
+              ],
+              1,
+              null,
+              "[\"运动\", \"数码\"]"
+            ],
+            [
+              4,
+              1,
+              "OBJECT",
+              [
+                "tags"
+              ],
+              0,
+              null,
+              "[\"美妆\"]"
+            ],
+            [
+              5,
+              1,
+              "OBJECT",
+              [
+                "tags"
+              ],
+              0,
+              null,
+              "[\"家居\"]"
+            ],
+            [
+              6,
+              1,
+              "OBJECT",
+              [
+                "tags"
+              ],
+              0,
+              null,
+              "[]"
+            ]
+          ]
+        }
+      ],
+      "demoId": "json-inspect",
+      "durationMs": 1,
+      "executedAt": "2026-11-25T06:47:05.123Z",
+      "capture": "rollback"
+    },
+    "json-transform": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "rows",
+          "statement": "SELECT\n  id,\n  name,\n  JSON_SET(attributes, '$.stock_note', '库存紧张') AS 设置新键,\n  JSON_REPLACE(attributes, '$.color', '限定色') AS 替换颜色,\n  JSON_REMOVE(attributes, '$.weight') AS 删除重量,\n  JSON_ARRAY_APPEND(attributes, '$.tags', '新品') AS 追加标签,\n  JSON_LENGTH(attributes) AS 顶层属性数\nFROM products\nWHERE id IN (1, 2)\nORDER BY id",
+          "columns": [
+            {
+              "name": "id",
+              "type": "LONG",
+              "numeric": true
+            },
+            {
+              "name": "name",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "设置新键",
+              "type": "JSON",
+              "numeric": false
+            },
+            {
+              "name": "替换颜色",
+              "type": "JSON",
+              "numeric": false
+            },
+            {
+              "name": "删除重量",
+              "type": "JSON",
+              "numeric": false
+            },
+            {
+              "name": "追加标签",
+              "type": "JSON",
+              "numeric": false
+            },
+            {
+              "name": "顶层属性数",
+              "type": "LONGLONG",
+              "numeric": true
+            }
+          ],
+          "rowCount": 2,
+          "rows": [
+            [
+              1,
+              "无线降噪耳机",
+              {
+                "tags": [
+                  "蓝牙5.3",
+                  "主动降噪"
+                ],
+                "color": "石墨黑",
+                "weight": "254g",
+                "stock_note": "库存紧张"
+              },
+              {
+                "tags": [
+                  "蓝牙5.3",
+                  "主动降噪"
+                ],
+                "color": "限定色",
+                "weight": "254g"
+              },
+              {
+                "tags": [
+                  "蓝牙5.3",
+                  "主动降噪"
+                ],
+                "color": "石墨黑"
+              },
+              {
+                "tags": [
+                  "蓝牙5.3",
+                  "主动降噪",
+                  "新品"
+                ],
+                "color": "石墨黑",
+                "weight": "254g"
+              },
+              3
+            ],
+            [
+              2,
+              "机械键盘",
+              {
+                "layout": "87键",
+                "switch": "红轴",
+                "stock_note": "库存紧张"
+              },
+              {
+                "layout": "87键",
+                "switch": "红轴"
+              },
+              {
+                "layout": "87键",
+                "switch": "红轴"
+              },
+              {
+                "layout": "87键",
+                "switch": "红轴"
+              },
+              2
+            ]
+          ]
+        }
+      ],
+      "demoId": "json-transform",
+      "durationMs": 0,
+      "executedAt": "2026-11-25T06:47:05.123Z",
+      "capture": "rollback"
+    },
+    "cast-more": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "rows",
+          "statement": "SELECT\n  name AS 商品,\n  price AS 原价,\n  CAST(price AS SIGNED) AS 转为整数,\n  CAST(price AS CHAR) AS 转为字符串,\n  CONVERT(price, DECIMAL(8, 1)) AS 一位小数,\n  FORMAT(stock * price, 0) AS 库存金额,\n  ROUND(price / 7, 3) AS 三位小数\nFROM products\nORDER BY price DESC\nLIMIT 5",
+          "columns": [
+            {
+              "name": "商品",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "原价",
+              "type": "NEWDECIMAL",
+              "numeric": true
+            },
+            {
+              "name": "转为整数",
+              "type": "LONGLONG",
+              "numeric": true
+            },
+            {
+              "name": "转为字符串",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "一位小数",
+              "type": "NEWDECIMAL",
+              "numeric": true
+            },
+            {
+              "name": "库存金额",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "三位小数",
+              "type": "NEWDECIMAL",
+              "numeric": true
+            }
+          ],
+          "rowCount": 5,
+          "rows": [
+            [
+              "跑步机",
+              "2499.00",
+              2499,
+              "2499.00",
+              "2499.0",
+              "4,998",
+              "357.000"
+            ],
+            [
+              "便携显示器",
+              "1299.00",
+              1299,
+              "1299.00",
+              "1299.0",
+              "0",
+              "185.571"
+            ],
+            [
+              "无线降噪耳机",
+              "899.00",
+              899,
+              "899.00",
+              "899.0",
+              "37,758",
+              "128.429"
+            ],
+            [
+              "机械键盘",
+              "499.00",
+              499,
+              "499.00",
+              "499.0",
+              "32,435",
+              "71.286"
+            ],
+            [
+              "智能手环",
+              "259.00",
+              259,
+              "259.00",
+              "259.0",
+              "31,080",
+              "37.000"
+            ]
+          ]
+        }
+      ],
+      "demoId": "cast-more",
+      "durationMs": 1,
+      "executedAt": "2026-11-25T06:47:05.124Z",
+      "capture": "rollback"
+    },
+    "aggregate-fn": {
+      "ok": true,
+      "sets": [
+        {
+          "kind": "rows",
+          "statement": "SELECT\n  c.name AS 分类,\n  COUNT(*) AS 商品数,\n  SUM(p.stock) AS 总库存,\n  ROUND(AVG(p.price), 2) AS 均价,\n  MIN(p.price) AS 最低价,\n  MAX(p.price) AS 最高价,\n  GROUP_CONCAT(p.name ORDER BY p.price DESC SEPARATOR ' / ') AS 商品列表\nFROM products p\nJOIN categories c ON c.id = p.category_id\nGROUP BY c.id, c.name\nORDER BY 总库存 DESC",
+          "columns": [
+            {
+              "name": "分类",
+              "type": "VAR_STRING",
+              "numeric": false
+            },
+            {
+              "name": "商品数",
+              "type": "LONGLONG",
+              "numeric": true
+            },
+            {
+              "name": "总库存",
+              "type": "NEWDECIMAL",
+              "numeric": true
+            },
+            {
+              "name": "均价",
+              "type": "NEWDECIMAL",
+              "numeric": true
+            },
+            {
+              "name": "最低价",
+              "type": "NEWDECIMAL",
+              "numeric": true
+            },
+            {
+              "name": "最高价",
+              "type": "NEWDECIMAL",
+              "numeric": true
+            },
+            {
+              "name": "商品列表",
+              "type": "BLOB",
+              "numeric": false
+            }
+          ],
+          "rowCount": 5,
+          "rows": [
+            [
+              "数码",
+              5,
+              "315",
+              "623.00",
+              "159.00",
+              "1299.00",
+              "便携显示器 / 无线降噪耳机 / 机械键盘 / 智能手环 / 移动电源"
+            ],
+            [
+              "家居",
+              4,
+              "308",
+              "164.00",
+              "79.00",
+              "249.00",
+              "北欧台灯 / 香薰加湿器 / 记忆棉枕头 / 折叠收纳箱"
+            ],
+            [
+              "图书",
+              3,
+              "214",
+              "99.00",
+              "59.00",
+              "139.00",
+              "深入理解计算机系统 / 设计数据密集型应用 / MySQL 必知必会"
+            ],
+            [
+              "美妆",
+              2,
+              "102",
+              "94.00",
+              "69.00",
+              "119.00",
+              "防晒霜 / 氨基酸洁面"
+            ],
+            [
+              "运动",
+              3,
+              "98",
+              "879.00",
+              "49.00",
+              "2499.00",
+              "跑步机 / 瑜伽垫 / 运动水壶"
+            ]
+          ]
+        }
+      ],
+      "demoId": "aggregate-fn",
+      "durationMs": 1,
+      "executedAt": "2026-11-25T06:47:05.125Z",
+      "capture": "rollback"
+    }
+  }
+}

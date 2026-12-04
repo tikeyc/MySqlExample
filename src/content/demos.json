@@ -1,0 +1,1753 @@
+{
+  "topics": [
+    {
+      "slug": "basics",
+      "title": "基础查询",
+      "titleEn": "SELECT Basics",
+      "icon": "search",
+      "level": "入门",
+      "description": "用 SELECT 取数：列选择、条件过滤、排序分页、去重、模糊匹配与空值判断。"
+    },
+    {
+      "slug": "aggregate",
+      "title": "聚合与分组",
+      "titleEn": "Aggregation",
+      "icon": "chart",
+      "level": "基础",
+      "description": "COUNT / SUM / AVG 等聚合函数，配合 GROUP BY、HAVING 与 GROUP_CONCAT 做统计。"
+    },
+    {
+      "slug": "joins",
+      "title": "多表连接",
+      "titleEn": "Joins",
+      "icon": "link",
+      "level": "进阶",
+      "description": "INNER / LEFT / RIGHT JOIN、自连接、CROSS JOIN 与 UNION，把分散在多张表里的数据拼起来。"
+    },
+    {
+      "slug": "subquery",
+      "title": "子查询",
+      "titleEn": "Subqueries",
+      "icon": "layers",
+      "level": "进阶",
+      "description": "标量子查询、IN / EXISTS、ANY / ALL、派生表与关联子查询，用查询结果驱动另一层查询。"
+    },
+    {
+      "slug": "dml",
+      "title": "数据修改",
+      "titleEn": "INSERT · UPDATE · DELETE",
+      "icon": "edit",
+      "level": "基础",
+      "description": "插入、INSERT ... SELECT、INSERT IGNORE、REPLACE、条件更新、多表更新、删除与 UPSERT。"
+    },
+    {
+      "slug": "ddl",
+      "title": "表结构与约束",
+      "titleEn": "DDL & Constraints",
+      "icon": "table",
+      "level": "进阶",
+      "description": "建表、改表、索引增删、表重命名、外键约束校验与结构查看，理解数据库如何保证数据质量。"
+    },
+    {
+      "slug": "views",
+      "title": "视图、索引与执行计划",
+      "titleEn": "Views & Indexes",
+      "icon": "eye",
+      "level": "进阶",
+      "description": "用视图封装查询、创建与查看索引，再用 EXPLAIN / FORMAT=JSON 观察执行计划。"
+    },
+    {
+      "slug": "transaction",
+      "title": "事务",
+      "titleEn": "Transactions",
+      "icon": "shield",
+      "level": "进阶",
+      "description": "START TRANSACTION / COMMIT / ROLLBACK / SAVEPOINT / FOR UPDATE，保证一组操作要么全部成功、要么全部撤销。"
+    },
+    {
+      "slug": "locks",
+      "title": "锁机制",
+      "titleEn": "Locks & Concurrency",
+      "icon": "key",
+      "level": "高级",
+      "description": "全局锁、表锁、元数据锁 MDL、意向锁、记录锁、间隙锁、临键锁、插入意向锁、自增锁、命名锁与乐观锁：逐类加锁、观察锁状态，再释放。"
+    },
+    {
+      "slug": "functions",
+      "title": "常用函数",
+      "titleEn": "Built-in Functions",
+      "icon": "function",
+      "level": "基础",
+      "description": "字符串、日期、数值、空值、条件、JSON、类型转换与聚合函数，覆盖日常数据加工的常用写法。"
+    },
+    {
+      "slug": "mysql8",
+      "title": "MySQL 8 新特性",
+      "titleEn": "MySQL 8.0+",
+      "icon": "spark",
+      "level": "高级",
+      "description": "窗口函数（ROW_NUMBER / RANK / LAG 等）与 CTE。当前演示库运行在 MySQL 5.7 时只展示 SQL，连接 8.0+ 即可执行。"
+    }
+  ],
+  "demos": [
+    {
+      "id": "select-all",
+      "topic": "basics",
+      "title": "查询全部数据",
+      "description": "最基础的 SELECT：读取 customers 表全部列，按主键排序后返回全部客户。",
+      "capture": "rollback",
+      "tags": [
+        "SELECT",
+        "全表查询"
+      ],
+      "statements": [
+        "-- 查询客户表全部列\nSELECT * FROM customers ORDER BY id;"
+      ]
+    },
+    {
+      "id": "select-columns",
+      "topic": "basics",
+      "title": "选择列与中文别名",
+      "description": "只取需要的列可以减少传输与内存开销；AS 别名让结果表头更易读。",
+      "capture": "rollback",
+      "tags": [
+        "SELECT",
+        "AS 别名"
+      ],
+      "statements": [
+        "-- 只取需要的列，并用 AS 起中文别名\nSELECT id, name AS 姓名, city AS 城市, level AS 等级, points AS 积分\nFROM customers\nORDER BY points DESC\nLIMIT 8;"
+      ]
+    },
+    {
+      "id": "where-filter",
+      "topic": "basics",
+      "title": "WHERE 条件过滤",
+      "description": "用 AND 组合多个条件，只返回杭州的金卡客户。",
+      "capture": "rollback",
+      "tags": [
+        "WHERE",
+        "AND"
+      ],
+      "statements": [
+        "SELECT name AS 姓名, city AS 城市, level AS 等级, points AS 积分\nFROM customers\nWHERE city = '杭州' AND level = 'gold'\nORDER BY points DESC;"
+      ]
+    },
+    {
+      "id": "order-limit",
+      "topic": "basics",
+      "title": "排序与分页",
+      "description": "ORDER BY 排序后用 LIMIT / OFFSET 翻页，是接口分页最常见的写法。",
+      "capture": "rollback",
+      "tags": [
+        "ORDER BY",
+        "LIMIT",
+        "OFFSET"
+      ],
+      "statements": [
+        "-- 在售商品按价格降序，跳过前 3 条再取 5 条\nSELECT name AS 商品, price AS 价格, stock AS 库存\nFROM products\nWHERE status = 'on_sale'\nORDER BY price DESC\nLIMIT 5 OFFSET 3;"
+      ]
+    },
+    {
+      "id": "distinct",
+      "topic": "basics",
+      "title": "DISTINCT 去重",
+      "description": "统计客户分布在哪些城市，DISTINCT 会去掉重复值。",
+      "capture": "rollback",
+      "tags": [
+        "DISTINCT"
+      ],
+      "statements": [
+        "SELECT DISTINCT city AS 城市\nFROM customers\nORDER BY city;"
+      ]
+    },
+    {
+      "id": "like-match",
+      "topic": "basics",
+      "title": "LIKE 模糊匹配",
+      "description": "% 匹配任意长度字符，_ 匹配单个字符。这里找出张姓、陈姓客户与邮箱含 sun 的客户。",
+      "capture": "rollback",
+      "tags": [
+        "LIKE",
+        "%",
+        "_"
+      ],
+      "statements": [
+        "SELECT name AS 姓名, email AS 邮箱, city AS 城市\nFROM customers\nWHERE name LIKE '张%' OR name LIKE '陈%' OR email LIKE '%sun%'\nORDER BY id;"
+      ]
+    },
+    {
+      "id": "between",
+      "topic": "basics",
+      "title": "BETWEEN 范围查询",
+      "description": "BETWEEN 包含左右边界，等价于 price >= 100 AND price <= 500。",
+      "capture": "rollback",
+      "tags": [
+        "BETWEEN"
+      ],
+      "statements": [
+        "SELECT name AS 商品, price AS 单价\nFROM products\nWHERE price BETWEEN 100 AND 500\nORDER BY price;"
+      ]
+    },
+    {
+      "id": "in-list",
+      "topic": "basics",
+      "title": "IN 集合过滤",
+      "description": "IN 用来匹配一组候选值，配合枚举排序可按等级从高到低展示。",
+      "capture": "rollback",
+      "tags": [
+        "IN",
+        "ENUM 排序"
+      ],
+      "statements": [
+        "SELECT name AS 姓名, level AS 等级, points AS 积分\nFROM customers\nWHERE level IN ('gold', 'silver')\nORDER BY level DESC, points DESC;"
+      ]
+    },
+    {
+      "id": "null-check",
+      "topic": "basics",
+      "title": "NULL 值判断",
+      "description": "NULL 表示“未知”，= NULL 永远不成立，必须使用 IS NULL / IS NOT NULL。",
+      "capture": "rollback",
+      "tags": [
+        "IS NULL",
+        "三值逻辑"
+      ],
+      "statements": [
+        "-- 找出没有填写备注的订单\nSELECT id AS 订单号, customer_id AS 客户, remark AS 备注\nFROM orders\nWHERE remark IS NULL\nORDER BY id\nLIMIT 8;"
+      ]
+    },
+    {
+      "id": "date-between",
+      "topic": "basics",
+      "title": "按时间范围筛选",
+      "description": "日期字符串可以直接参与比较；跨天边界时建议带上 23:59:59，避免漏掉当天的记录。",
+      "capture": "rollback",
+      "tags": [
+        "DATETIME",
+        "BETWEEN"
+      ],
+      "statements": [
+        "SELECT id AS 订单号, status AS 状态, total_amount AS 金额, ordered_at AS 下单时间\nFROM orders\nWHERE ordered_at BETWEEN '2026-10-01 00:00:00' AND '2026-10-31 23:59:59'\nORDER BY ordered_at;"
+      ]
+    },
+    {
+      "id": "select-expression",
+      "topic": "basics",
+      "title": "在 SELECT 里直接计算",
+      "description": "SELECT 不只能选列：可以直接计算、拼接字符串，甚至返回当前时间。",
+      "statements": [
+        "SELECT\n  CONCAT(name, ' / ', city) AS 客户,\n  points * 2 AS 双倍积分,\n  ROUND(points / 100, 1) AS 等级分,\n  NOW() AS 当前时间\nFROM customers\nORDER BY points DESC\nLIMIT 5;"
+      ],
+      "capture": "rollback",
+      "tags": [
+        "SELECT",
+        "CONCAT",
+        "ROUND",
+        "NOW"
+      ]
+    },
+    {
+      "id": "regexp",
+      "topic": "basics",
+      "title": "REGEXP 正则匹配",
+      "description": "REGEXP 用正则表达式筛选文本，适合邮箱、编号、姓名等多规则匹配。",
+      "statements": [
+        "SELECT id, name, email, city\nFROM customers\nWHERE email REGEXP '@example\\.com$'\n  AND name REGEXP '^(张|陈|王)'\nORDER BY id;"
+      ],
+      "capture": "rollback",
+      "tags": [
+        "REGEXP",
+        "WHERE",
+        "AND"
+      ],
+      "note": "MySQL 5.7 的 REGEXP 不区分大小写；8.0 可用 REGEXP_LIKE 指定匹配模式。"
+    },
+    {
+      "id": "order-multi",
+      "topic": "basics",
+      "title": "多列排序与分页",
+      "description": "ORDER BY 支持多列排序：先按城市升序，再按等级和积分降序。",
+      "statements": [
+        "SELECT name, city, level, points\nFROM customers\nWHERE is_active = 1\nORDER BY city ASC, level DESC, points DESC\nLIMIT 12;"
+      ],
+      "capture": "rollback",
+      "tags": [
+        "ORDER BY",
+        "LIMIT",
+        "WHERE"
+      ]
+    },
+    {
+      "id": "agg-basic",
+      "topic": "aggregate",
+      "title": "五大聚合函数",
+      "description": "COUNT / SUM / AVG / MAX / MIN 一行 SQL 就能完成整表统计。",
+      "capture": "rollback",
+      "tags": [
+        "COUNT",
+        "SUM",
+        "AVG",
+        "MAX",
+        "MIN"
+      ],
+      "statements": [
+        "SELECT\n  COUNT(*) AS 客户总数,\n  SUM(points) AS 积分总和,\n  ROUND(AVG(points), 1) AS 平均积分,\n  MAX(points) AS 最高积分,\n  MIN(points) AS 最低积分\nFROM customers;"
+      ]
+    },
+    {
+      "id": "group-by-city",
+      "topic": "aggregate",
+      "title": "GROUP BY 分组统计",
+      "description": "按城市分组，统计每个城市的客户数量与积分总和。",
+      "capture": "rollback",
+      "tags": [
+        "GROUP BY",
+        "COUNT"
+      ],
+      "statements": [
+        "SELECT city AS 城市, COUNT(*) AS 客户数, SUM(points) AS 总积分\nFROM customers\nGROUP BY city\nORDER BY 客户数 DESC, 城市;"
+      ]
+    },
+    {
+      "id": "group-by-join",
+      "topic": "aggregate",
+      "title": "分组 + 关联统计",
+      "description": "LEFT JOIN 保证没有商品的分类也会出现，再按分类聚合商品数、均价与库存。",
+      "capture": "rollback",
+      "tags": [
+        "JOIN",
+        "GROUP BY",
+        "AVG"
+      ],
+      "statements": [
+        "SELECT c.name AS 分类,\n       COUNT(p.id) AS 商品数,\n       ROUND(AVG(p.price), 2) AS 平均价格,\n       SUM(p.stock) AS 总库存\nFROM categories c\nLEFT JOIN products p ON p.category_id = c.id\nGROUP BY c.id, c.name\nORDER BY 商品数 DESC, c.id;"
+      ]
+    },
+    {
+      "id": "having",
+      "topic": "aggregate",
+      "title": "HAVING 过滤分组",
+      "description": "WHERE 在分组前过滤行，HAVING 在分组后过滤组。这里保留有效订单数 ≥ 2 的客户。",
+      "capture": "rollback",
+      "tags": [
+        "HAVING",
+        "GROUP BY"
+      ],
+      "statements": [
+        "SELECT c.id AS 客户ID, c.name AS 客户,\n       COUNT(o.id) AS 订单数, SUM(o.total_amount) AS 总消费\nFROM customers c\nJOIN orders o ON o.customer_id = c.id\nWHERE o.status <> 'cancelled'\nGROUP BY c.id, c.name\nHAVING COUNT(o.id) >= 2\nORDER BY 总消费 DESC;"
+      ]
+    },
+    {
+      "id": "group-concat",
+      "topic": "aggregate",
+      "title": "GROUP_CONCAT 拼接",
+      "description": "把同一订单下的商品名合并成一个字符串，适合导出报表或做行转列。",
+      "capture": "rollback",
+      "tags": [
+        "GROUP_CONCAT"
+      ],
+      "statements": [
+        "SELECT o.id AS 订单号, c.name AS 客户,\n       GROUP_CONCAT(p.name ORDER BY p.name SEPARATOR ' / ') AS 商品清单\nFROM orders o\nJOIN customers c ON c.id = o.customer_id\nJOIN order_items oi ON oi.order_id = o.id\nJOIN products p ON p.id = oi.product_id\nGROUP BY o.id, c.name\nORDER BY o.id\nLIMIT 6;"
+      ]
+    },
+    {
+      "id": "conditional-agg",
+      "topic": "aggregate",
+      "title": "条件聚合",
+      "description": "SUM(条件) 会把布尔值 1/0 相加，一条 SQL 得到各状态订单数与完成率。",
+      "capture": "rollback",
+      "tags": [
+        "SUM",
+        "布尔聚合"
+      ],
+      "statements": [
+        "SELECT\n  COUNT(*) AS 订单总数,\n  SUM(status = 'completed') AS 已完成,\n  SUM(status = 'pending') AS 待处理,\n  SUM(status = 'cancelled') AS 已取消,\n  ROUND(SUM(status = 'completed') / COUNT(*) * 100, 1) AS 完成率百分比\nFROM orders;"
+      ]
+    },
+    {
+      "id": "count-distinct",
+      "topic": "aggregate",
+      "title": "COUNT 的三种用法",
+      "description": "COUNT(*) 统计行数，COUNT(列) 忽略 NULL，COUNT(DISTINCT 列) 统计不重复值。",
+      "statements": [
+        "SELECT\n  COUNT(*) AS 订单总数,\n  COUNT(remark) AS 有备注订单,\n  COUNT(DISTINCT customer_id) AS 下单客户数,\n  COUNT(DISTINCT status) AS 状态种类\nFROM orders;"
+      ],
+      "capture": "rollback",
+      "tags": [
+        "COUNT",
+        "DISTINCT"
+      ]
+    },
+    {
+      "id": "min-max-avg",
+      "topic": "aggregate",
+      "title": "MIN / MAX / AVG / SUM",
+      "description": "一次查询算出商品价格与库存的汇总指标，是最常见的报表写法。",
+      "statements": [
+        "SELECT\n  COUNT(*) AS 商品数,\n  MIN(price) AS 最低价,\n  MAX(price) AS 最高价,\n  ROUND(AVG(price), 2) AS 均价,\n  SUM(stock) AS 总库存\nFROM products;"
+      ],
+      "capture": "rollback",
+      "tags": [
+        "MIN",
+        "MAX",
+        "AVG",
+        "SUM",
+        "ROUND",
+        "COUNT"
+      ]
+    },
+    {
+      "id": "group-rollup",
+      "topic": "aggregate",
+      "title": "WITH ROLLUP 追加总计",
+      "description": "GROUP BY ... WITH ROLLUP 在分组结果后追加小计/总计行，适合直接出报表。",
+      "statements": [
+        "SELECT\n  status AS 状态,\n  COUNT(*) AS 订单数,\n  ROUND(SUM(total_amount), 2) AS 金额\nFROM orders\nGROUP BY status WITH ROLLUP;"
+      ],
+      "capture": "rollback",
+      "tags": [
+        "GROUP BY",
+        "ROLLUP",
+        "SUM",
+        "COUNT"
+      ],
+      "note": "总计行的分组列显示为 NULL；对汇总结果过滤要用 HAVING。"
+    },
+    {
+      "id": "inner-join",
+      "topic": "joins",
+      "title": "INNER JOIN",
+      "description": "只保留两表都能匹配上的记录：每笔订单带上客户姓名。",
+      "capture": "rollback",
+      "tags": [
+        "INNER JOIN"
+      ],
+      "statements": [
+        "SELECT o.id AS 订单号, c.name AS 客户, o.status AS 状态,\n       o.total_amount AS 金额, o.ordered_at AS 下单时间\nFROM orders o\nINNER JOIN customers c ON c.id = o.customer_id\nORDER BY o.ordered_at DESC\nLIMIT 8;"
+      ]
+    },
+    {
+      "id": "multi-join",
+      "topic": "joins",
+      "title": "三表 / 四表连接",
+      "description": "订单、客户、明细、商品四张表串联，展开每一行购买记录。",
+      "capture": "rollback",
+      "tags": [
+        "JOIN",
+        "多表"
+      ],
+      "statements": [
+        "SELECT o.id AS 订单号, c.name AS 客户,\n       p.name AS 商品, oi.quantity AS 数量,\n       oi.unit_price AS 单价,\n       oi.quantity * oi.unit_price AS 小计\nFROM orders o\nJOIN customers c ON c.id = o.customer_id\nJOIN order_items oi ON oi.order_id = o.id\nJOIN products p ON p.id = oi.product_id\nORDER BY o.id, oi.id\nLIMIT 12;"
+      ]
+    },
+    {
+      "id": "left-join",
+      "topic": "joins",
+      "title": "LEFT JOIN 保留左表",
+      "description": "以客户为左表，即使从未下单也会出现，订单数为 0。",
+      "capture": "rollback",
+      "tags": [
+        "LEFT JOIN",
+        "COUNT"
+      ],
+      "statements": [
+        "SELECT c.id AS 客户ID, c.name AS 客户, COUNT(o.id) AS 订单数\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id\nGROUP BY c.id, c.name\nORDER BY 订单数 ASC, c.id\nLIMIT 8;"
+      ]
+    },
+    {
+      "id": "right-join",
+      "topic": "joins",
+      "title": "RIGHT JOIN 找无订单客户",
+      "description": "RIGHT JOIN 保留右表全部客户，再用 o.id IS NULL 筛出从未下单的人。",
+      "capture": "rollback",
+      "tags": [
+        "RIGHT JOIN",
+        "IS NULL"
+      ],
+      "statements": [
+        "SELECT c.id AS 客户ID, c.name AS 客户, o.id AS 订单号\nFROM orders o\nRIGHT JOIN customers c ON o.customer_id = c.id\nWHERE o.id IS NULL\nORDER BY c.id;"
+      ]
+    },
+    {
+      "id": "self-join",
+      "topic": "joins",
+      "title": "自连接：员工与上级",
+      "description": "把 employees 表当成两张表关联，查询每名员工的直属上级。",
+      "capture": "rollback",
+      "tags": [
+        "SELF JOIN",
+        "IFNULL"
+      ],
+      "statements": [
+        "SELECT e.id AS 工号, e.name AS 员工, e.department AS 部门,\n       IFNULL(m.name, '—') AS 直属上级, e.salary AS 月薪\nFROM employees e\nLEFT JOIN employees m ON m.id = e.manager_id\nORDER BY e.department, e.id;"
+      ]
+    },
+    {
+      "id": "union-all",
+      "topic": "joins",
+      "title": "UNION ALL 合并结果",
+      "description": "把客户与员工放进同一个结果集，列数、顺序和类型必须对应。UNION 会去重，UNION ALL 不会。",
+      "capture": "rollback",
+      "tags": [
+        "UNION ALL"
+      ],
+      "statements": [
+        "SELECT name AS 姓名, '客户' AS 类型, city AS 城市\nFROM customers\nWHERE city = '上海'\nUNION ALL\nSELECT name, '员工', department\nFROM employees\nWHERE department = '销售部'\nORDER BY 类型 DESC, 姓名;"
+      ]
+    },
+    {
+      "id": "join-agg",
+      "topic": "joins",
+      "title": "连接后聚合：商品销量榜",
+      "description": "LEFT JOIN 明细后按商品聚合销量与销售额，没有销量的商品显示 NULL。",
+      "capture": "rollback",
+      "tags": [
+        "JOIN",
+        "GROUP BY",
+        "SUM"
+      ],
+      "statements": [
+        "SELECT p.id AS 商品ID, p.name AS 商品, c.name AS 分类,\n       SUM(oi.quantity) AS 累计销量,\n       SUM(oi.quantity * oi.unit_price) AS 销售额\nFROM products p\nJOIN categories c ON c.id = p.category_id\nLEFT JOIN order_items oi ON oi.product_id = p.id\nGROUP BY p.id, p.name, c.name\nORDER BY 累计销量 DESC\nLIMIT 8;"
+      ]
+    },
+    {
+      "id": "cross-join",
+      "topic": "joins",
+      "title": "CROSS JOIN 组合",
+      "description": "CROSS JOIN 返回两表的笛卡尔积，用来生成所有组合，再按条件筛选。",
+      "statements": [
+        "SELECT\n  c.name AS 客户,\n  c.city AS 城市,\n  cat.name AS 分类\nFROM customers c\nCROSS JOIN categories cat\nWHERE c.city = '杭州'\nORDER BY c.name, cat.name;"
+      ],
+      "capture": "rollback",
+      "tags": [
+        "CROSS JOIN",
+        "WHERE",
+        "ORDER BY"
+      ]
+    },
+    {
+      "id": "union-mix",
+      "topic": "joins",
+      "title": "UNION 与 UNION ALL",
+      "description": "UNION 合并结果并去重，UNION ALL 保留重复行；第二条语句用 UNION ALL 汇总人数。",
+      "statements": [
+        "SELECT department AS 名称, '部门' AS 类型 FROM employees\nUNION\nSELECT DISTINCT city, '城市' FROM customers\nORDER BY 类型, 名称;",
+        "SELECT department AS 部门, COUNT(*) AS 人数\nFROM employees\nGROUP BY department\nUNION ALL\nSELECT '合计', COUNT(*) FROM employees;"
+      ],
+      "capture": "rollback",
+      "tags": [
+        "UNION",
+        "UNION ALL",
+        "DISTINCT",
+        "ORDER BY",
+        "COUNT"
+      ]
+    },
+    {
+      "id": "left-anti",
+      "topic": "joins",
+      "title": "反连接：从未下单的商品",
+      "description": "LEFT JOIN 后用右表主键 IS NULL，就能找出没有任何匹配的行。",
+      "statements": [
+        "SELECT p.id, p.name, p.price, p.stock\nFROM products p\nLEFT JOIN order_items oi ON oi.product_id = p.id\nWHERE oi.product_id IS NULL\nORDER BY p.id;"
+      ],
+      "capture": "rollback",
+      "tags": [
+        "LEFT JOIN",
+        "IS NULL",
+        "反连接",
+        "ORDER BY"
+      ]
+    },
+    {
+      "id": "scalar-subquery",
+      "topic": "subquery",
+      "title": "标量子查询",
+      "description": "子查询返回单个值（全场均价），主查询用它筛选高于均价的商品。",
+      "capture": "rollback",
+      "tags": [
+        "标量子查询",
+        "AVG"
+      ],
+      "statements": [
+        "SELECT name AS 商品, price AS 单价,\n       ROUND((SELECT AVG(price) FROM products), 2) AS 全场均价\nFROM products\nWHERE price > (SELECT AVG(price) FROM products)\nORDER BY price DESC;"
+      ]
+    },
+    {
+      "id": "in-subquery",
+      "topic": "subquery",
+      "title": "IN 子查询",
+      "description": "先查出有大额订单的客户 ID，再筛选客户资料。",
+      "capture": "rollback",
+      "tags": [
+        "IN",
+        "子查询"
+      ],
+      "statements": [
+        "SELECT id AS 客户ID, name AS 客户, city AS 城市\nFROM customers\nWHERE id IN (\n  SELECT customer_id FROM orders WHERE total_amount > 1000\n)\nORDER BY id;"
+      ]
+    },
+    {
+      "id": "exists",
+      "topic": "subquery",
+      "title": "EXISTS 相关子查询",
+      "description": "EXISTS 只关心子查询是否返回行，找到至少有一笔已完成订单的客户。",
+      "capture": "rollback",
+      "tags": [
+        "EXISTS"
+      ],
+      "statements": [
+        "SELECT c.id AS 客户ID, c.name AS 客户\nFROM customers c\nWHERE EXISTS (\n  SELECT 1 FROM orders o\n  WHERE o.customer_id = c.id AND o.status = 'completed'\n)\nORDER BY c.id;"
+      ]
+    },
+    {
+      "id": "not-exists",
+      "topic": "subquery",
+      "title": "NOT EXISTS",
+      "description": "反向筛选：找出从未产生任何订单的客户。",
+      "capture": "rollback",
+      "tags": [
+        "NOT EXISTS"
+      ],
+      "statements": [
+        "SELECT c.id AS 客户ID, c.name AS 客户\nFROM customers c\nWHERE NOT EXISTS (\n  SELECT 1 FROM orders o WHERE o.customer_id = c.id\n)\nORDER BY c.id;"
+      ]
+    },
+    {
+      "id": "derived-table",
+      "topic": "subquery",
+      "title": "派生表（FROM 子查询）",
+      "description": "把分组统计放进 FROM，再对聚合结果做二次过滤。",
+      "capture": "rollback",
+      "tags": [
+        "派生表",
+        "GROUP BY"
+      ],
+      "statements": [
+        "SELECT t.city AS 城市, t.avg_points AS 平均积分, t.customer_count AS 客户数\nFROM (\n  SELECT city, ROUND(AVG(points), 1) AS avg_points, COUNT(*) AS customer_count\n  FROM customers\n  GROUP BY city\n) AS t\nWHERE t.avg_points > 400\nORDER BY t.avg_points DESC;"
+      ]
+    },
+    {
+      "id": "correlated",
+      "topic": "subquery",
+      "title": "关联子查询",
+      "description": "子查询引用外层查询的 p.id，为每个商品单独统计被购买次数与件数。",
+      "capture": "rollback",
+      "tags": [
+        "关联子查询",
+        "COUNT"
+      ],
+      "statements": [
+        "SELECT p.id AS 商品ID, p.name AS 商品,\n       (SELECT COUNT(*) FROM order_items oi WHERE oi.product_id = p.id) AS 被购买次数,\n       (SELECT IFNULL(SUM(quantity), 0) FROM order_items oi WHERE oi.product_id = p.id) AS 累计件数\nFROM products p\nORDER BY 累计件数 DESC, p.id\nLIMIT 8;"
+      ]
+    },
+    {
+      "id": "any-all",
+      "topic": "subquery",
+      "title": "ANY 与 ALL",
+      "description": "ANY / ALL 把列与子查询返回的一组值比较：满足任意一个，或必须全部满足。",
+      "statements": [
+        "SELECT name, department, salary\nFROM employees\nWHERE salary > ANY (\n    SELECT salary FROM employees WHERE department = '运营部'\n  )\n  AND salary < ALL (\n    SELECT salary FROM employees WHERE department = '技术部'\n  )\nORDER BY salary;"
+      ],
+      "capture": "rollback",
+      "tags": [
+        "ANY",
+        "ALL",
+        "子查询",
+        "ORDER BY"
+      ],
+      "note": "> ANY 等价于大于最小值，< ALL 等价于小于最小值，两者组合可以筛出中间区间。"
+    },
+    {
+      "id": "scalar-column",
+      "topic": "subquery",
+      "title": "把子查询当成一列",
+      "description": "标量子查询可以写在 SELECT 里，为每一行计算一个汇总值。",
+      "statements": [
+        "SELECT\n  c.id,\n  c.name,\n  (SELECT COUNT(*) FROM orders o WHERE o.customer_id = c.id) AS 订单数,\n  (SELECT COALESCE(SUM(o.total_amount), 0)\n     FROM orders o\n    WHERE o.customer_id = c.id AND o.status <> 'cancelled') AS 有效消费\nFROM customers c\nORDER BY 有效消费 DESC, c.id\nLIMIT 6;"
+      ],
+      "capture": "rollback",
+      "tags": [
+        "标量子查询",
+        "COUNT",
+        "COALESCE",
+        "ORDER BY",
+        "LIMIT"
+      ]
+    },
+    {
+      "id": "insert-row",
+      "topic": "dml",
+      "title": "INSERT 插入单行",
+      "description": "向便签表写入一条记录，随后查询最近 5 条确认结果。反复执行会不断新增。",
+      "capture": "rollback",
+      "tags": [
+        "INSERT"
+      ],
+      "statements": [
+        "INSERT INTO demo_notes (title, done)\nVALUES ('从示例页插入的便签', 0);\n\nSELECT id, title, done, created_at\nFROM demo_notes\nORDER BY id DESC\nLIMIT 5;"
+      ]
+    },
+    {
+      "id": "insert-multi",
+      "topic": "dml",
+      "title": "多行插入与 IGNORE",
+      "description": "一次插入多行；INSERT IGNORE 跳过唯一键冲突，让示例可以重复执行。",
+      "capture": "rollback",
+      "tags": [
+        "INSERT",
+        "INSERT IGNORE"
+      ],
+      "statements": [
+        "INSERT IGNORE INTO categories (name, slug)\nVALUES ('食品', 'food'), ('宠物', 'pets');\n\nSELECT id, name, slug FROM categories ORDER BY id;"
+      ]
+    },
+    {
+      "id": "insert-select",
+      "topic": "dml",
+      "title": "INSERT ... SELECT 归档",
+      "description": "把金卡客户写入归档表；用 LEFT JOIN 反连接避免重复归档。",
+      "capture": "rollback",
+      "tags": [
+        "INSERT ... SELECT",
+        "反连接"
+      ],
+      "statements": [
+        "INSERT INTO customer_archive (customer_id, name, level, archived_at)\nSELECT c.id, c.name, c.level, '2026-11-01 00:00:00'\nFROM customers c\nLEFT JOIN customer_archive a ON a.customer_id = c.id\nWHERE c.level = 'gold' AND a.customer_id IS NULL;\n\nSELECT customer_id AS 客户ID, name AS 客户, level AS 等级, archived_at AS 归档时间\nFROM customer_archive\nORDER BY customer_id;"
+      ]
+    },
+    {
+      "id": "update-basic",
+      "topic": "dml",
+      "title": "UPDATE 条件更新",
+      "description": "给所有金卡客户加 50 积分，并通过查询核对结果。",
+      "capture": "rollback",
+      "tags": [
+        "UPDATE",
+        "WHERE"
+      ],
+      "statements": [
+        "UPDATE customers\nSET points = points + 50\nWHERE level = 'gold';\n\nSELECT id, name, level, points\nFROM customers\nWHERE level = 'gold'\nORDER BY id;"
+      ]
+    },
+    {
+      "id": "update-join",
+      "topic": "dml",
+      "title": "多表 UPDATE",
+      "description": "UPDATE ... JOIN 可以引用另一张表的数据，这里给金卡客户的无备注订单补上来源城市。",
+      "capture": "rollback",
+      "tags": [
+        "UPDATE ... JOIN",
+        "CONCAT"
+      ],
+      "statements": [
+        "UPDATE orders o\nJOIN customers c ON c.id = o.customer_id\nSET o.remark = CONCAT('VIP 客户 · ', c.city)\nWHERE c.level = 'gold' AND o.remark IS NULL;\n\nSELECT o.id AS 订单号, c.name AS 客户, o.remark AS 备注\nFROM orders o\nJOIN customers c ON c.id = o.customer_id\nWHERE c.level = 'gold'\nORDER BY o.id;"
+      ]
+    },
+    {
+      "id": "delete-rows",
+      "topic": "dml",
+      "title": "DELETE 删除数据",
+      "description": "删除标题以“测试”开头的便签。执行 DELETE 前务必先用同样条件 SELECT 验证范围。",
+      "capture": "rollback",
+      "tags": [
+        "DELETE",
+        "LIKE"
+      ],
+      "statements": [
+        "DELETE FROM demo_notes\nWHERE title LIKE '测试%';\n\nSELECT id, title, done FROM demo_notes ORDER BY id;"
+      ]
+    },
+    {
+      "id": "upsert",
+      "topic": "dml",
+      "title": "UPSERT：冲突时更新",
+      "description": "ON DUPLICATE KEY UPDATE 在唯一键冲突时改为更新，常用于计数与幂等写入。",
+      "capture": "rollback",
+      "tags": [
+        "ON DUPLICATE KEY",
+        "UPSERT"
+      ],
+      "statements": [
+        "INSERT INTO demo_notes (id, title, done)\nVALUES (1, '学习 SELECT 基础', 1)\nON DUPLICATE KEY UPDATE done = done + 1, title = VALUES(title);\n\nSELECT id, title, done FROM demo_notes WHERE id = 1;"
+      ]
+    },
+    {
+      "id": "insert-ignore",
+      "topic": "dml",
+      "title": "INSERT IGNORE 跳过冲突",
+      "description": "INSERT IGNORE 遇到重复主键等可忽略错误时跳过该行，而不是中断整条语句。",
+      "statements": [
+        "INSERT IGNORE INTO demo_notes (id, title, done)\nVALUES (5, '重复主键会被忽略', 0), (6, '新便签可以插入', 0);\n\nSELECT id, title, done FROM demo_notes ORDER BY id;"
+      ],
+      "capture": "rollback",
+      "tags": [
+        "INSERT IGNORE",
+        "SELECT",
+        "ORDER BY"
+      ],
+      "note": "id = 5 已存在会被忽略，id = 6 正常插入；对比结果即可看出差异。"
+    },
+    {
+      "id": "replace-into",
+      "topic": "dml",
+      "title": "REPLACE INTO 覆盖整行",
+      "description": "REPLACE INTO 先删除冲突行再插入，效果是用新行覆盖旧行。",
+      "statements": [
+        "REPLACE INTO demo_notes (id, title, done)\nVALUES (5, 'REPLACE 覆盖了这条便签', 0);\n\nSELECT id, title, done FROM demo_notes WHERE id = 5;"
+      ],
+      "capture": "rollback",
+      "tags": [
+        "REPLACE",
+        "SELECT",
+        "WHERE"
+      ],
+      "note": "执行后 id = 5 的标题会被覆盖，需要恢复请点击「重置示例库」。"
+    },
+    {
+      "id": "update-case",
+      "topic": "dml",
+      "title": "UPDATE 配合 CASE 分类调价",
+      "description": "UPDATE 中使用 CASE 表达式，可以按不同分类写入不同折扣。",
+      "statements": [
+        "UPDATE products\nSET price = ROUND(price * CASE category_id\n    WHEN 1 THEN 0.95\n    WHEN 3 THEN 0.90\n    ELSE 0.98\n  END, 2)\nWHERE category_id IN (1, 3, 5);\n\nSELECT id, name, category_id, price\nFROM products\nWHERE category_id IN (1, 3, 5)\nORDER BY category_id, id;"
+      ],
+      "capture": "rollback",
+      "tags": [
+        "UPDATE",
+        "CASE",
+        "IN",
+        "ROUND"
+      ],
+      "note": "重复执行会继续按比例打折，练习后可用「重置示例库」恢复价格。"
+    },
+    {
+      "id": "create-table",
+      "topic": "ddl",
+      "title": "CREATE TABLE 建表",
+      "description": "包含自增主键、默认值、枚举、唯一索引与表注释。脚本先 DROP 再建，可重复执行。",
+      "capture": "direct",
+      "tags": [
+        "CREATE TABLE",
+        "UNIQUE"
+      ],
+      "statements": [
+        "DROP TABLE IF EXISTS demo_tickets;\n\nCREATE TABLE demo_tickets (\n  id INT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '主键',\n  title VARCHAR(100) NOT NULL COMMENT '工单标题',\n  priority TINYINT NOT NULL DEFAULT 3 COMMENT '优先级 1-5',\n  status ENUM('open', 'closed') NOT NULL DEFAULT 'open',\n  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,\n  PRIMARY KEY (id),\n  UNIQUE KEY uk_tickets_title (title)\n) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT = '演示工单表';\n\nSHOW CREATE TABLE demo_tickets;"
+      ]
+    },
+    {
+      "id": "alter-table",
+      "topic": "ddl",
+      "title": "ALTER TABLE 改表",
+      "description": "创建一张简化表后，添加列与索引，并用 DESCRIBE 查看最终结构。",
+      "capture": "direct",
+      "tags": [
+        "ALTER TABLE",
+        "ADD INDEX"
+      ],
+      "statements": [
+        "DROP TABLE IF EXISTS demo_tickets;\nCREATE TABLE demo_tickets (\n  id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,\n  title VARCHAR(100) NOT NULL\n) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4;\n\nALTER TABLE demo_tickets\n  ADD COLUMN priority TINYINT NOT NULL DEFAULT 3 COMMENT '优先级',\n  ADD COLUMN assignee VARCHAR(30) DEFAULT NULL COMMENT '处理人',\n  ADD INDEX idx_tickets_priority (priority);\n\nDESCRIBE demo_tickets;"
+      ]
+    },
+    {
+      "id": "constraint-error",
+      "topic": "ddl",
+      "title": "外键约束校验",
+      "description": "插入不存在的分类 999 会触发外键错误 1452。执行按钮会展示真实的错误信息。",
+      "capture": "rollback",
+      "expectError": true,
+      "tags": [
+        "FOREIGN KEY",
+        "错误演示"
+      ],
+      "note": "这是一条故意失败的 SQL，用来观察数据库的约束保护。",
+      "statements": [
+        "-- 分类 999 不存在，插入会触发外键约束错误\nINSERT INTO products (name, category_id, price, stock, created_at)\nVALUES ('幽灵商品', 999, 9.90, 1, NOW());"
+      ]
+    },
+    {
+      "id": "describe-table",
+      "topic": "ddl",
+      "title": "DESCRIBE 查看表结构",
+      "description": "DESCRIBE / SHOW COLUMNS 可以快速查看字段类型、是否为空、键与默认值。",
+      "capture": "rollback",
+      "tags": [
+        "DESCRIBE"
+      ],
+      "statements": [
+        "DESCRIBE orders;"
+      ]
+    },
+    {
+      "id": "show-tables",
+      "topic": "ddl",
+      "title": "SHOW TABLES 列出表",
+      "description": "查看当前数据库中的全部表；执行过建表示例后，会多出 demo_tickets。",
+      "capture": "rollback",
+      "tags": [
+        "SHOW TABLES"
+      ],
+      "statements": [
+        "SHOW TABLES;"
+      ]
+    },
+    {
+      "id": "create-index",
+      "topic": "ddl",
+      "title": "创建、查看与删除索引",
+      "description": "CREATE INDEX 为订单状态建索引，SHOW INDEX 验证后再删除，演示不会留下索引。",
+      "statements": [
+        "CREATE INDEX idx_orders_status ON orders (status);\n\nSHOW INDEX FROM orders WHERE Key_name = 'idx_orders_status';\n\nDROP INDEX idx_orders_status ON orders;"
+      ],
+      "capture": "direct",
+      "tags": [
+        "CREATE INDEX",
+        "SHOW INDEX",
+        "DROP INDEX"
+      ],
+      "note": "索引能加速过滤，但会增加写入成本；这里完整演示 创建 → 查看 → 删除。"
+    },
+    {
+      "id": "rename-table",
+      "topic": "ddl",
+      "title": "RENAME TABLE 重命名表",
+      "description": "RENAME TABLE 可以原子地重命名表，示例改名查询后再改回来。",
+      "statements": [
+        "RENAME TABLE demo_notes TO demo_notes_backup;\n\nSHOW TABLES LIKE 'demo_notes%';\n\nRENAME TABLE demo_notes_backup TO demo_notes;"
+      ],
+      "capture": "direct",
+      "tags": [
+        "RENAME TABLE",
+        "SHOW TABLES"
+      ]
+    },
+    {
+      "id": "show-create",
+      "topic": "ddl",
+      "title": "SHOW CREATE TABLE",
+      "description": "SHOW CREATE TABLE 返回完整的建表语句，便于备份、对比结构或复制表。",
+      "statements": [
+        "SHOW CREATE TABLE orders;"
+      ],
+      "capture": "rollback",
+      "tags": [
+        "SHOW CREATE TABLE"
+      ]
+    },
+    {
+      "id": "create-view",
+      "topic": "views",
+      "title": "CREATE VIEW 视图",
+      "description": "把客户消费汇总封装成视图，后续查询像普通表一样简单。OR REPLACE 保证可重复创建。",
+      "capture": "direct",
+      "tags": [
+        "VIEW",
+        "CREATE OR REPLACE"
+      ],
+      "statements": [
+        "CREATE OR REPLACE VIEW v_customer_summary AS\nSELECT\n  c.id AS customer_id,\n  c.name AS customer_name,\n  c.city,\n  c.level,\n  COUNT(o.id) AS order_count,\n  IFNULL(SUM(o.total_amount), 0) AS total_spent\nFROM customers c\nLEFT JOIN orders o\n  ON o.customer_id = c.id AND o.status <> 'cancelled'\nGROUP BY c.id, c.name, c.city, c.level;\n\nSELECT * FROM v_customer_summary ORDER BY total_spent DESC LIMIT 8;"
+      ]
+    },
+    {
+      "id": "explain-join",
+      "topic": "views",
+      "title": "EXPLAIN 查看执行计划",
+      "description": "EXPLAIN 展示优化器选择的访问方式、使用的索引与扫描行数，是 SQL 调优的起点。",
+      "capture": "rollback",
+      "tags": [
+        "EXPLAIN",
+        "调优"
+      ],
+      "statements": [
+        "EXPLAIN\nSELECT c.city, COUNT(*) AS orders\nFROM customers c\nJOIN orders o ON o.customer_id = c.id\nGROUP BY c.city;"
+      ]
+    },
+    {
+      "id": "explain-index",
+      "topic": "views",
+      "title": "索引命中验证",
+      "description": "按 order_id 查询明细会命中 idx_items_order 索引，possible_keys 与 key 中都能看到它。",
+      "capture": "rollback",
+      "tags": [
+        "EXPLAIN",
+        "INDEX"
+      ],
+      "statements": [
+        "EXPLAIN\nSELECT product_id, quantity\nFROM order_items\nWHERE order_id = 3;"
+      ]
+    },
+    {
+      "id": "show-index",
+      "topic": "views",
+      "title": "SHOW INDEX 查看索引",
+      "description": "查看 order_items 表上的主键、普通索引与外键索引。",
+      "capture": "rollback",
+      "tags": [
+        "SHOW INDEX"
+      ],
+      "statements": [
+        "SHOW INDEX FROM order_items;"
+      ]
+    },
+    {
+      "id": "view-query",
+      "topic": "views",
+      "title": "查询视图结果",
+      "description": "视图的结果可以继续过滤与排序，这里找出消费超过 1000 元的客户。",
+      "capture": "rollback",
+      "tags": [
+        "VIEW",
+        "WHERE"
+      ],
+      "note": "请先执行上方的“CREATE VIEW 视图”，否则当前数据库里还没有这个视图。",
+      "statements": [
+        "SELECT customer_name AS 客户, city AS 城市, level AS 等级,\n       order_count AS 订单数, total_spent AS 总消费\nFROM v_customer_summary\nWHERE total_spent > 1000\nORDER BY total_spent DESC;"
+      ]
+    },
+    {
+      "id": "explain-json",
+      "topic": "views",
+      "title": "EXPLAIN FORMAT=JSON",
+      "description": "EXPLAIN FORMAT=JSON 输出结构化执行计划，包含访问方式、行数估算与成本。",
+      "statements": [
+        "EXPLAIN FORMAT=JSON\nSELECT o.id, o.total_amount, c.name\nFROM orders o\nJOIN customers c ON c.id = o.customer_id\nWHERE o.status = 'completed'\nORDER BY o.ordered_at DESC\nLIMIT 5;"
+      ],
+      "capture": "rollback",
+      "tags": [
+        "EXPLAIN",
+        "JSON",
+        "JOIN",
+        "ORDER BY",
+        "LIMIT"
+      ]
+    },
+    {
+      "id": "show-create-view",
+      "topic": "views",
+      "title": "SHOW CREATE VIEW",
+      "description": "SHOW CREATE VIEW 查看视图背后的 SELECT 定义，方便排查统计口径。",
+      "statements": [
+        "SHOW CREATE VIEW v_customer_summary;"
+      ],
+      "capture": "rollback",
+      "tags": [
+        "SHOW CREATE VIEW",
+        "VIEW"
+      ]
+    },
+    {
+      "id": "tx-commit",
+      "topic": "transaction",
+      "title": "事务提交：下单扣库存",
+      "description": "扣库存、写订单、写明细三步放在同一事务中，最后 COMMIT 一起生效。",
+      "capture": "rollback",
+      "tags": [
+        "START TRANSACTION",
+        "COMMIT",
+        "LAST_INSERT_ID"
+      ],
+      "note": "执行后会真实写入一笔订单并减少库存，可用“重置示例库”恢复种子数据。",
+      "statements": [
+        "-- 模拟下单：校验库存 → 写订单 → 写明细 → 提交\nSTART TRANSACTION;\n\nUPDATE products\nSET stock = stock - 2\nWHERE id = 8 AND stock >= 2;\n\nINSERT INTO orders (customer_id, status, total_amount, ordered_at, remark)\nVALUES (2, 'paid', 158.00, NOW(), '事务提交演示');\n\nSET @new_order_id = LAST_INSERT_ID();\n\nINSERT INTO order_items (order_id, product_id, quantity, unit_price)\nVALUES (@new_order_id, 8, 2, 79.00);\n\nCOMMIT;\n\nSELECT @new_order_id AS 新订单号,\n       o.total_amount AS 金额,\n       o.status AS 状态,\n       (SELECT stock FROM products WHERE id = 8) AS 收纳箱剩余库存\nFROM orders o\nWHERE o.id = @new_order_id;"
+      ]
+    },
+    {
+      "id": "tx-rollback",
+      "topic": "transaction",
+      "title": "事务回滚",
+      "description": "事务内把库存改成负数，ROLLBACK 后数据恢复原值。三次 SELECT 清楚展示回滚前后的差异。",
+      "capture": "rollback",
+      "tags": [
+        "START TRANSACTION",
+        "ROLLBACK"
+      ],
+      "statements": [
+        "-- 对比操作前、事务内、回滚后的库存\nSELECT stock AS 回滚前库存 FROM products WHERE id = 6;\n\nSTART TRANSACTION;\nUPDATE products SET stock = stock - 999 WHERE id = 6;\nSELECT stock AS 事务内库存 FROM products WHERE id = 6;\nROLLBACK;\n\nSELECT stock AS 回滚后库存 FROM products WHERE id = 6;"
+      ]
+    },
+    {
+      "id": "tx-savepoint",
+      "topic": "transaction",
+      "title": "SAVEPOINT 保存点",
+      "description": "回滚到保存点只撤销它之后的操作，之前完成的两条更新仍会随 COMMIT 生效。",
+      "capture": "rollback",
+      "tags": [
+        "SAVEPOINT",
+        "ROLLBACK TO"
+      ],
+      "statements": [
+        "START TRANSACTION;\nUPDATE demo_notes SET done = 1 WHERE id IN (2, 3);\n\nSAVEPOINT after_first_update;\n\nUPDATE demo_notes SET done = 1 WHERE id IN (4, 5);\nROLLBACK TO SAVEPOINT after_first_update;\n\nCOMMIT;\n\nSELECT id, title, done FROM demo_notes ORDER BY id;"
+      ]
+    },
+    {
+      "id": "tx-for-update",
+      "topic": "transaction",
+      "title": "SELECT ... FOR UPDATE 锁行",
+      "description": "在事务中锁定读取的行，防止其他事务并发修改，常用于扣库存、抢单。",
+      "statements": [
+        "START TRANSACTION;\n\nSELECT id, title, done\nFROM demo_notes\nWHERE id IN (2, 5)\nFOR UPDATE;\n\nUPDATE demo_notes SET done = 1 WHERE id IN (2, 5);\n\nCOMMIT;"
+      ],
+      "capture": "rollback",
+      "tags": [
+        "FOR UPDATE",
+        "START TRANSACTION",
+        "COMMIT",
+        "UPDATE"
+      ],
+      "note": "锁在事务提交或回滚后释放；锁等待超时会报 1205 错误。"
+    },
+    {
+      "id": "string-fn",
+      "topic": "functions",
+      "title": "字符串函数",
+      "description": "CONCAT 拼接、UPPER 转大写、CHAR_LENGTH 统计字符数、LEFT + INSTR 截取邮箱用户名。",
+      "capture": "rollback",
+      "tags": [
+        "CONCAT",
+        "CHAR_LENGTH",
+        "LEFT"
+      ],
+      "statements": [
+        "SELECT\n  CONCAT(name, '（', city, '）') AS 名片,\n  UPPER(email) AS 大写邮箱,\n  CHAR_LENGTH(name) AS 姓名长度,\n  LEFT(email, INSTR(email, '@') - 1) AS 邮箱用户名,\n  REVERSE(city) AS 城市倒序\nFROM customers\nORDER BY id\nLIMIT 6;"
+      ]
+    },
+    {
+      "id": "date-fn",
+      "topic": "functions",
+      "title": "日期函数",
+      "description": "DATE_FORMAT 格式化输出，DATEDIFF 计算距今天数，DATE_ADD 推算预计送达时间。",
+      "capture": "rollback",
+      "tags": [
+        "DATE_FORMAT",
+        "DATEDIFF",
+        "DATE_ADD"
+      ],
+      "statements": [
+        "SELECT\n  id AS 订单号,\n  DATE_FORMAT(ordered_at, '%Y-%m-%d %H:%i') AS 下单时间,\n  YEAR(ordered_at) AS 年,\n  MONTH(ordered_at) AS 月,\n  DATEDIFF(CURDATE(), ordered_at) AS 距今天数,\n  DATE_ADD(ordered_at, INTERVAL 7 DAY) AS 预计送达\nFROM orders\nORDER BY ordered_at DESC\nLIMIT 5;"
+      ]
+    },
+    {
+      "id": "numeric-fn",
+      "topic": "functions",
+      "title": "数值函数",
+      "description": "ROUND 四舍五入、CEIL / FLOOR 取整、MOD 取余，常用于金额与库存计算。",
+      "capture": "rollback",
+      "tags": [
+        "ROUND",
+        "CEIL",
+        "MOD"
+      ],
+      "statements": [
+        "SELECT\n  name AS 商品,\n  price AS 原价,\n  ROUND(price * 0.85, 2) AS 八五折,\n  CEIL(price) AS 向上取整,\n  FLOOR(price) AS 向下取整,\n  MOD(stock, 10) AS 库存尾数\nFROM products\nORDER BY price DESC\nLIMIT 6;"
+      ]
+    },
+    {
+      "id": "conditional-fn",
+      "topic": "functions",
+      "title": "IF / CASE / IFNULL",
+      "description": "把状态码翻译成中文，空备注替换为占位符，并标记大额订单。",
+      "capture": "rollback",
+      "tags": [
+        "CASE",
+        "IF",
+        "IFNULL"
+      ],
+      "statements": [
+        "SELECT\n  o.id AS 订单号,\n  IFNULL(o.remark, '（无备注）') AS 备注,\n  CASE o.status\n    WHEN 'pending' THEN '待支付'\n    WHEN 'paid' THEN '已支付'\n    WHEN 'shipped' THEN '已发货'\n    WHEN 'completed' THEN '已完成'\n    ELSE '已取消'\n  END AS 状态说明,\n  IF(o.total_amount >= 1000, '大额', '普通') AS 订单级别\nFROM orders o\nORDER BY o.id\nLIMIT 8;"
+      ]
+    },
+    {
+      "id": "json-fn",
+      "topic": "functions",
+      "title": "JSON 函数",
+      "description": "MySQL 5.7 起支持 JSON 列。用 ->> 提取字符串值，JSON_LENGTH 统计属性个数。",
+      "capture": "rollback",
+      "tags": [
+        "JSON",
+        "->>",
+        "JSON_EXTRACT"
+      ],
+      "statements": [
+        "SELECT\n  id AS 商品ID,\n  name AS 商品,\n  attributes ->> '$.color' AS 颜色,\n  JSON_EXTRACT(attributes, '$.tags') AS 标签数组,\n  JSON_LENGTH(attributes) AS 属性个数\nFROM products\nWHERE JSON_EXTRACT(attributes, '$.color') IS NOT NULL\nORDER BY id;"
+      ]
+    },
+    {
+      "id": "cast-fn",
+      "topic": "functions",
+      "title": "类型转换与格式化",
+      "description": "CAST 转换类型，FORMAT 输出带千分位的金额，适合直接展示给用户。",
+      "capture": "rollback",
+      "tags": [
+        "CAST",
+        "FORMAT"
+      ],
+      "statements": [
+        "SELECT\n  id AS 订单号,\n  CONCAT('订单 #', CAST(id AS CHAR)) AS 订单标签,\n  total_amount AS 原始金额,\n  CAST(total_amount AS SIGNED) AS 整数金额,\n  FORMAT(total_amount, 2) AS 千分位金额\nFROM orders\nWHERE id IN (2, 5, 18)\nORDER BY id;"
+      ]
+    },
+    {
+      "id": "string-concat-ws",
+      "topic": "functions",
+      "title": "字符串拼接与清洗",
+      "description": "用分隔符拼接、按 @ 拆分邮箱、替换域名、左补零与去空格，都是清洗文本的常用手法。",
+      "statements": [
+        "SELECT\n  CONCAT_WS(' · ', name, city, level) AS 客户概况,\n  SUBSTRING_INDEX(email, '@', 1) AS 邮箱用户名,\n  REPLACE(email, 'example.com', 'demo.cn') AS 替换域名,\n  LPAD(id, 4, '0') AS 客户编号,\n  TRIM('  前后有空格  ') AS 去空格\nFROM customers\nORDER BY id\nLIMIT 5;"
+      ],
+      "capture": "rollback",
+      "tags": [
+        "CONCAT_WS",
+        "SUBSTRING_INDEX",
+        "REPLACE",
+        "LPAD",
+        "TRIM"
+      ],
+      "note": "CONCAT 遇到 NULL 会返回 NULL，CONCAT_WS 则会跳过 NULL 参数。"
+    },
+    {
+      "id": "string-inspect",
+      "topic": "functions",
+      "title": "长度、截取与查找",
+      "description": "区分字节长度与字符长度，截取左右片段、定位子串，便于检查与拆分文本。",
+      "statements": [
+        "SELECT\n  name AS 姓名,\n  LENGTH(name) AS 字节数,\n  CHAR_LENGTH(name) AS 字符数,\n  LEFT(email, 4) AS 邮箱前缀,\n  RIGHT(email, 11) AS 邮箱后缀,\n  INSTR(email, '@') AS at位置,\n  SUBSTRING(email, 1, 3) AS 前三字符,\n  LOWER(city) AS 城市小写\nFROM customers\nORDER BY id\nLIMIT 5;"
+      ],
+      "capture": "rollback",
+      "tags": [
+        "LENGTH",
+        "CHAR_LENGTH",
+        "LEFT",
+        "RIGHT",
+        "INSTR",
+        "SUBSTRING",
+        "LOWER"
+      ],
+      "note": "utf8mb4 下中文通常占 3 字节，所以 LENGTH 与 CHAR_LENGTH 的结果不同。"
+    },
+    {
+      "id": "date-calc",
+      "topic": "functions",
+      "title": "日期加减与差值",
+      "description": "给日期加间隔、取当月最后一天、判断星期，再计算距今天数。",
+      "statements": [
+        "SELECT\n  id AS 订单号,\n  ordered_at AS 下单时间,\n  DATE_ADD(ordered_at, INTERVAL 3 DAY) AS 加三天,\n  DATE_SUB(ordered_at, INTERVAL 1 DAY) AS 减一天,\n  LAST_DAY(ordered_at) AS 当月最后一天,\n  DAYOFWEEK(ordered_at) AS 星期索引,\n  WEEKDAY(ordered_at) AS 工作日索引,\n  TIMESTAMPDIFF(DAY, ordered_at, NOW()) AS 距今天数\nFROM orders\nORDER BY ordered_at DESC\nLIMIT 5;"
+      ],
+      "capture": "rollback",
+      "tags": [
+        "DATE_ADD",
+        "DATE_SUB",
+        "LAST_DAY",
+        "DAYOFWEEK",
+        "WEEKDAY",
+        "TIMESTAMPDIFF",
+        "NOW"
+      ],
+      "note": "TIMESTAMPDIFF 的单位由第一个参数决定，例如 DAY、HOUR、MINUTE。"
+    },
+    {
+      "id": "date-convert",
+      "topic": "functions",
+      "title": "日期格式化与时间戳",
+      "description": "日期与字符串互转、抽取年份、换算 Unix 时间戳，是日志与报表中的常见操作。",
+      "statements": [
+        "SELECT\n  id AS 订单号,\n  DATE_FORMAT(ordered_at, '%Y年%m月%d日 %H:%i') AS 格式化,\n  STR_TO_DATE('2026-11-25 08:30', '%Y-%m-%d %H:%i') AS 解析日期,\n  EXTRACT(YEAR FROM ordered_at) AS 年,\n  UNIX_TIMESTAMP(ordered_at) AS 时间戳,\n  FROM_UNIXTIME(UNIX_TIMESTAMP(ordered_at)) AS 转回日期,\n  CURDATE() AS 今天\nFROM orders\nORDER BY ordered_at DESC\nLIMIT 3;"
+      ],
+      "capture": "rollback",
+      "tags": [
+        "DATE_FORMAT",
+        "STR_TO_DATE",
+        "EXTRACT",
+        "UNIX_TIMESTAMP",
+        "FROM_UNIXTIME",
+        "CURDATE"
+      ],
+      "note": "UNIX_TIMESTAMP 与 FROM_UNIXTIME 互为逆运算，格式串区分大小写。"
+    },
+    {
+      "id": "numeric-more",
+      "topic": "functions",
+      "title": "幂、开方、取余与截断",
+      "description": "除了四舍五入，数值函数还能做幂运算、开方、取余、截断与大小比较。",
+      "statements": [
+        "SELECT\n  name AS 商品,\n  price AS 原价,\n  POWER(price, 2) AS 平方,\n  SQRT(price) AS 平方根,\n  ABS(price - 500) AS 与500的差,\n  MOD(stock, 7) AS 库存余数,\n  TRUNCATE(price * 1.13, 2) AS 截断含税价,\n  GREATEST(price, stock) AS 两者较大,\n  LEAST(price, 100) AS 与100的较小\nFROM products\nORDER BY id\nLIMIT 6;"
+      ],
+      "capture": "rollback",
+      "tags": [
+        "POWER",
+        "SQRT",
+        "ABS",
+        "MOD",
+        "TRUNCATE",
+        "GREATEST",
+        "LEAST"
+      ],
+      "note": "TRUNCATE 直接截断小数，ROUND 才四舍五入；GREATEST / LEAST 遇到 NULL 会返回 NULL。"
+    },
+    {
+      "id": "null-coalesce",
+      "topic": "functions",
+      "title": "NULL 处理三件套",
+      "description": "IFNULL 提供默认值，COALESCE 取第一个非 NULL，NULLIF 把特定值变成 NULL。",
+      "statements": [
+        "SELECT\n  id AS 订单号,\n  remark AS 原始备注,\n  IFNULL(remark, '无备注') AS IFNULL结果,\n  COALESCE(remark, '无备注', '兜底') AS COALESCE结果,\n  NULLIF(remark, '加急发货') AS NULLIF结果\nFROM orders\nWHERE remark IS NOT NULL\nORDER BY id\nLIMIT 6;"
+      ],
+      "capture": "rollback",
+      "tags": [
+        "IFNULL",
+        "COALESCE",
+        "NULLIF",
+        "IS NULL"
+      ],
+      "note": "IFNULL 只接收两个参数，COALESCE 可以接收多个候选值。"
+    },
+    {
+      "id": "case-search",
+      "topic": "functions",
+      "title": "CASE 范围判断",
+      "description": "CASE 有两种写法：CASE 列 WHEN 值用于等值匹配，CASE WHEN 条件用于范围判断。",
+      "statements": [
+        "SELECT\n  id AS 订单号,\n  total_amount AS 金额,\n  CASE\n    WHEN total_amount >= 2000 THEN '大额订单'\n    WHEN total_amount >= 500 THEN '中额订单'\n    ELSE '小额订单'\n  END AS 金额区间\nFROM orders\nORDER BY total_amount DESC;"
+      ],
+      "capture": "rollback",
+      "tags": [
+        "CASE",
+        "ORDER BY"
+      ]
+    },
+    {
+      "id": "json-inspect",
+      "topic": "functions",
+      "title": "JSON 检查与搜索",
+      "description": "校验 JSON 是否合法、查看类型与键、判断是否包含某个值，并搜索值所在的路径。",
+      "statements": [
+        "SELECT\n  id,\n  JSON_VALID(profile) AS 合法JSON,\n  JSON_TYPE(profile) AS 类型,\n  JSON_KEYS(profile) AS 键列表,\n  JSON_CONTAINS(profile, '\"数码\"', '$.tags') AS 喜欢数码,\n  JSON_SEARCH(profile, 'one', '咖啡') AS 咖啡位置,\n  profile ->> '$.tags' AS 标签文本\nFROM customers\nLIMIT 6;"
+      ],
+      "capture": "rollback",
+      "tags": [
+        "JSON",
+        "JSON_VALID",
+        "JSON_TYPE",
+        "JSON_KEYS",
+        "JSON_CONTAINS",
+        "JSON_SEARCH",
+        "->>"
+      ],
+      "note": "JSON_CONTAINS 的候选值必须是合法 JSON，例如搜索字符串要写成 '\"数码\"'（带双引号）。"
+    },
+    {
+      "id": "json-transform",
+      "topic": "functions",
+      "title": "构造新的 JSON 值",
+      "description": "JSON_SET / REPLACE / REMOVE / ARRAY_APPEND 返回修改后的 JSON，不修改表中的原值。",
+      "statements": [
+        "SELECT\n  id,\n  name,\n  JSON_SET(attributes, '$.stock_note', '库存紧张') AS 设置新键,\n  JSON_REPLACE(attributes, '$.color', '限定色') AS 替换颜色,\n  JSON_REMOVE(attributes, '$.weight') AS 删除重量,\n  JSON_ARRAY_APPEND(attributes, '$.tags', '新品') AS 追加标签,\n  JSON_LENGTH(attributes) AS 顶层属性数\nFROM products\nWHERE id IN (1, 2)\nORDER BY id;"
+      ],
+      "capture": "rollback",
+      "tags": [
+        "JSON_SET",
+        "JSON_REPLACE",
+        "JSON_REMOVE",
+        "JSON_ARRAY_APPEND",
+        "JSON_LENGTH"
+      ],
+      "note": "这些函数返回新的 JSON 值，不会修改表中的 attributes 列。"
+    },
+    {
+      "id": "cast-more",
+      "topic": "functions",
+      "title": "类型转换与数字格式化",
+      "description": "把价格转整数、转字符串、保留一位小数，再用 FORMAT 输出千分位金额。",
+      "statements": [
+        "SELECT\n  name AS 商品,\n  price AS 原价,\n  CAST(price AS SIGNED) AS 转为整数,\n  CAST(price AS CHAR) AS 转为字符串,\n  CONVERT(price, DECIMAL(8, 1)) AS 一位小数,\n  FORMAT(stock * price, 0) AS 库存金额,\n  ROUND(price / 7, 3) AS 三位小数\nFROM products\nORDER BY price DESC\nLIMIT 5;"
+      ],
+      "capture": "rollback",
+      "tags": [
+        "CAST",
+        "CONVERT",
+        "FORMAT",
+        "ROUND"
+      ]
+    },
+    {
+      "id": "aggregate-fn",
+      "topic": "functions",
+      "title": "聚合函数与 GROUP_CONCAT",
+      "description": "按分类统计商品数、库存、价格区间，并用 GROUP_CONCAT 把商品名拼成一列。",
+      "statements": [
+        "SELECT\n  c.name AS 分类,\n  COUNT(*) AS 商品数,\n  SUM(p.stock) AS 总库存,\n  ROUND(AVG(p.price), 2) AS 均价,\n  MIN(p.price) AS 最低价,\n  MAX(p.price) AS 最高价,\n  GROUP_CONCAT(p.name ORDER BY p.price DESC SEPARATOR ' / ') AS 商品列表\nFROM products p\nJOIN categories c ON c.id = p.category_id\nGROUP BY c.id, c.name\nORDER BY 总库存 DESC;"
+      ],
+      "capture": "rollback",
+      "tags": [
+        "COUNT",
+        "SUM",
+        "AVG",
+        "MIN",
+        "MAX",
+        "GROUP_CONCAT",
+        "JOIN",
+        "GROUP BY",
+        "ORDER BY"
+      ],
+      "note": "聚合函数忽略 NULL；WHERE 先过滤行，再交给 GROUP BY 分组计算。"
+    },
+    {
+      "id": "window-row-number",
+      "topic": "mysql8",
+      "title": "窗口函数：部门薪资排名",
+      "description": "ROW_NUMBER() OVER (PARTITION BY ...) 在不减少行数的前提下做组内排名。",
+      "capture": "none",
+      "minVersion": "8.0.0",
+      "tags": [
+        "ROW_NUMBER",
+        "OVER"
+      ],
+      "statements": [
+        "SELECT\n  name AS 员工,\n  department AS 部门,\n  salary AS 月薪,\n  ROW_NUMBER() OVER (PARTITION BY department ORDER BY salary DESC) AS 部门排名\nFROM employees\nORDER BY department, 部门排名;"
+      ]
+    },
+    {
+      "id": "window-sum",
+      "topic": "mysql8",
+      "title": "窗口聚合：累计消费",
+      "description": "SUM(...) OVER (PARTITION BY ... ORDER BY ...) 计算每名客户按时间累计的消费额。",
+      "capture": "none",
+      "minVersion": "8.0.0",
+      "tags": [
+        "SUM OVER",
+        "累计值"
+      ],
+      "statements": [
+        "SELECT\n  customer_id AS 客户,\n  ordered_at AS 下单时间,\n  total_amount AS 金额,\n  SUM(total_amount) OVER (\n    PARTITION BY customer_id ORDER BY ordered_at\n  ) AS 累计消费\nFROM orders\nWHERE status <> 'cancelled'\nORDER BY customer_id, ordered_at;"
+      ]
+    },
+    {
+      "id": "cte",
+      "topic": "mysql8",
+      "title": "CTE 公共表表达式",
+      "description": "WITH 子句把中间结果命名，让多层查询像积木一样组合。",
+      "capture": "none",
+      "minVersion": "8.0.0",
+      "tags": [
+        "WITH",
+        "CTE"
+      ],
+      "statements": [
+        "WITH city_stats AS (\n  SELECT city, COUNT(*) AS customer_count, AVG(points) AS avg_points\n  FROM customers\n  GROUP BY city\n)\nSELECT * FROM city_stats ORDER BY avg_points DESC;"
+      ]
+    },
+    {
+      "id": "recursive-cte",
+      "topic": "mysql8",
+      "title": "递归 CTE：组织架构",
+      "description": "递归 CTE 从顶级管理者出发逐层展开，输出完整的汇报层级。",
+      "capture": "none",
+      "minVersion": "8.0.0",
+      "tags": [
+        "RECURSIVE",
+        "层级查询"
+      ],
+      "statements": [
+        "WITH RECURSIVE org AS (\n  SELECT id, name, manager_id, 1 AS depth\n  FROM employees\n  WHERE manager_id IS NULL\n  UNION ALL\n  SELECT e.id, e.name, e.manager_id, org.depth + 1\n  FROM employees e\n  JOIN org ON e.manager_id = org.id\n)\nSELECT * FROM org ORDER BY depth, id;"
+      ]
+    },
+    {
+      "id": "window-rank",
+      "topic": "mysql8",
+      "title": "RANK 与 DENSE_RANK",
+      "description": "在部门内按薪资排名，对比并列后跳号与不跳号两种排名方式。",
+      "statements": [
+        "SELECT\n  name AS 员工,\n  department AS 部门,\n  salary AS 月薪,\n  RANK() OVER (PARTITION BY department ORDER BY salary DESC) AS 排名,\n  DENSE_RANK() OVER (PARTITION BY department ORDER BY salary DESC) AS 密集排名\nFROM employees\nORDER BY department, 排名;"
+      ],
+      "capture": "none",
+      "minVersion": "8.0.0",
+      "tags": [
+        "RANK",
+        "DENSE_RANK",
+        "OVER"
+      ]
+    },
+    {
+      "id": "window-lag",
+      "topic": "mysql8",
+      "title": "LAG / LEAD 取前后行",
+      "description": "读取窗口内上一行或下一行的值，适合做环比、同环比与相邻记录分析。",
+      "statements": [
+        "SELECT\n  id AS 订单号,\n  ordered_at AS 下单时间,\n  total_amount AS 金额,\n  LAG(total_amount) OVER (ORDER BY ordered_at) AS 上一单金额,\n  LEAD(total_amount) OVER (ORDER BY ordered_at) AS 下一单金额\nFROM orders\nORDER BY ordered_at;"
+      ],
+      "capture": "none",
+      "minVersion": "8.0.0",
+      "tags": [
+        "LAG",
+        "LEAD",
+        "OVER"
+      ]
+    },
+    {
+      "id": "lock-config",
+      "topic": "locks",
+      "title": "锁相关参数与隔离级别",
+      "description": "先看影响加锁行为的系统变量：隔离级别决定锁定范围，自增锁模式影响并发插入，锁等待超时决定阻塞多久报错。",
+      "capture": "direct",
+      "tags": [
+        "SHOW VARIABLES",
+        "隔离级别",
+        "innodb_autoinc_lock_mode"
+      ],
+      "statements": [
+        "SHOW VARIABLES LIKE '%isolation%';\n\nSHOW VARIABLES LIKE 'innodb_autoinc_lock_mode';\n\nSHOW VARIABLES LIKE 'innodb_lock_wait_timeout';"
+      ],
+      "note": "MySQL 5.7 中隔离级别变量叫 tx_isolation，8.0 改为 transaction_isolation，这里用模糊匹配一次看到。"
+    },
+    {
+      "id": "lock-global",
+      "topic": "locks",
+      "title": "全局锁：FLUSH TABLES WITH READ LOCK",
+      "description": "FTWRL 对整个实例加全局读锁，阻塞所有写入与 DDL，是逻辑备份常用的加锁方式；观察完必须 UNLOCK TABLES。",
+      "capture": "rollback",
+      "tags": [
+        "FLUSH TABLES WITH READ LOCK",
+        "UNLOCK TABLES",
+        "metadata_locks"
+      ],
+      "statements": [
+        "FLUSH TABLES WITH READ LOCK;\n\nSELECT OBJECT_TYPE, LOCK_TYPE, LOCK_DURATION, LOCK_STATUS\nFROM performance_schema.metadata_locks\nWHERE OBJECT_TYPE = 'GLOBAL';\n\nUNLOCK TABLES;"
+      ],
+      "note": "全局锁只允许读：加锁期间其他会话的 INSERT / UPDATE / DDL 都会等待。示例在同一连接内加锁后立即解锁，执行时请不要同时在别的窗口写库。"
+    },
+    {
+      "id": "lock-table-read",
+      "topic": "locks",
+      "title": "表级共享读锁：LOCK TABLES ... READ",
+      "description": "给 products 加表级读锁后，本会话只能读它；其他会话可以读，但写入会被阻塞。用 SHOW OPEN TABLES 观察表是否处于使用中。",
+      "capture": "rollback",
+      "tags": [
+        "LOCK TABLES",
+        "UNLOCK TABLES",
+        "SHOW OPEN TABLES"
+      ],
+      "statements": [
+        "LOCK TABLES products READ;\n\nSELECT id, name, stock\nFROM products\nWHERE id IN (1, 2);\n\nSHOW OPEN TABLES WHERE In_use > 0;\n\nUNLOCK TABLES;"
+      ],
+      "note": "表锁由 MySQL Server 层实现，MyISAM 依赖它；InnoDB 日常更常用行锁，但显式 LOCK TABLES 仍然生效。加锁期间本会话只能访问已锁定的表。"
+    },
+    {
+      "id": "lock-table-write",
+      "topic": "locks",
+      "title": "表级排他写锁：LOCK TABLES ... WRITE",
+      "description": "表级写锁会让其他会话的读写都等待，本会话可以自由读写。这里只读演示，避免污染示例数据。",
+      "capture": "rollback",
+      "tags": [
+        "LOCK TABLES",
+        "UNLOCK TABLES",
+        "SHOW OPEN TABLES"
+      ],
+      "statements": [
+        "LOCK TABLES demo_notes WRITE;\n\nSELECT COUNT(*) AS 便签数 FROM demo_notes;\n\nSHOW OPEN TABLES WHERE In_use > 0;\n\nUNLOCK TABLES;"
+      ],
+      "note": "写锁是表级排他锁，粒度比行锁粗；并发写入频繁时表锁会成为瓶颈。"
+    },
+    {
+      "id": "lock-mdl",
+      "topic": "locks",
+      "title": "元数据锁 MDL：SELECT 与 DDL 互斥",
+      "description": "事务内的 SELECT 会持有表的 MDL 共享锁，直到事务结束；此时另一个会话的 ALTER TABLE 必须等待。",
+      "capture": "rollback",
+      "tags": [
+        "START TRANSACTION",
+        "COMMIT",
+        "MDL"
+      ],
+      "statements": [
+        "START TRANSACTION;\n\nSELECT id, name, price\nFROM products\nWHERE id = 1;\n\nSELECT OBJECT_TYPE, OBJECT_NAME, LOCK_TYPE, LOCK_DURATION, LOCK_STATUS\nFROM performance_schema.metadata_locks\nWHERE OBJECT_SCHEMA = DATABASE()\n  AND OBJECT_NAME = 'products';\n\nCOMMIT;"
+      ],
+      "note": "这里只展示本会话持有的 MDL。要观察「DDL 等待 MDL」，需要另开一个 MySQL 会话执行 ALTER TABLE，再回到 performance_schema.metadata_locks 看到 PENDING 的行。"
+    },
+    {
+      "id": "lock-share",
+      "topic": "locks",
+      "title": "共享锁（S 锁）：LOCK IN SHARE MODE",
+      "description": "多个事务可以同时持有同一行的 S 锁，但任何事务想修改这行都要等 S 锁释放。用 INNODB_TRX 观察本事务锁住的行数。",
+      "capture": "rollback",
+      "tags": [
+        "LOCK IN SHARE MODE",
+        "START TRANSACTION",
+        "COMMIT",
+        "INNODB_TRX"
+      ],
+      "statements": [
+        "START TRANSACTION;\n\nSELECT id, name, stock\nFROM products\nWHERE id = 1\nLOCK IN SHARE MODE;\n\nSELECT trx_id, trx_state, trx_rows_locked, trx_rows_modified\nFROM information_schema.INNODB_TRX\nWHERE trx_mysql_thread_id = CONNECTION_ID();\n\nCOMMIT;"
+      ],
+      "note": "MySQL 8.0 起推荐写法为 SELECT ... FOR SHARE。S 锁适合「先读再校验」的读多写少场景。"
+    },
+    {
+      "id": "lock-exclusive",
+      "topic": "locks",
+      "title": "排他锁（X 锁）与记录锁",
+      "description": "对主键等值条件执行 FOR UPDATE，只锁住命中的那一条记录，这就是记录锁；表上同时会出现意向排他锁 IX。",
+      "capture": "rollback",
+      "tags": [
+        "FOR UPDATE",
+        "记录锁",
+        "意向锁",
+        "INNODB_TRX"
+      ],
+      "statements": [
+        "START TRANSACTION;\n\nSELECT id, name, stock\nFROM products\nWHERE id = 8\nFOR UPDATE;\n\nSELECT trx_id, trx_state, trx_rows_locked, trx_rows_modified\nFROM information_schema.INNODB_TRX\nWHERE trx_mysql_thread_id = CONNECTION_ID();\n\nCOMMIT;"
+      ],
+      "note": "记录锁锁的是索引记录。WHERE 没有走索引时，InnoDB 会扫描并锁住更多记录，甚至全表，务必让加锁语句命中索引。"
+    },
+    {
+      "id": "lock-gap",
+      "topic": "locks",
+      "title": "间隙锁（Gap Lock）：锁住不存在的区间",
+      "description": "默认的 REPEATABLE READ 下，对不存在的 id 范围加 FOR UPDATE 会锁住索引间隙，阻止其他事务往区间里插入，而不是锁住某条记录。",
+      "capture": "rollback",
+      "tags": [
+        "FOR UPDATE",
+        "间隙锁",
+        "隔离级别",
+        "INNODB_TRX"
+      ],
+      "statements": [
+        "START TRANSACTION;\n\nSELECT id, name\nFROM products\nWHERE id BETWEEN 100 AND 200\nFOR UPDATE;\n\nSELECT trx_id, trx_state, trx_rows_locked, trx_rows_modified\nFROM information_schema.INNODB_TRX\nWHERE trx_mysql_thread_id = CONNECTION_ID();\n\nCOMMIT;"
+      ],
+      "note": "间隙锁是防幻读的代价：它会阻塞区间内的 INSERT。MySQL 8.0 可在 performance_schema.data_locks 中看到 LOCK_MODE = X,GAP。"
+    },
+    {
+      "id": "lock-next-key",
+      "topic": "locks",
+      "title": "临键锁（Next-Key Lock）：记录 + 间隙",
+      "description": "默认的 RR 隔离级别下，范围查询会锁住命中的记录以及记录前面的间隙，形成临键锁，这是可重复读的默认加锁方式。",
+      "capture": "rollback",
+      "tags": [
+        "FOR UPDATE",
+        "临键锁",
+        "间隙锁",
+        "隔离级别",
+        "INNODB_TRX"
+      ],
+      "statements": [
+        "START TRANSACTION;\n\nSELECT id, name, stock\nFROM products\nWHERE id BETWEEN 10 AND 12\nFOR UPDATE;\n\nSELECT trx_id, trx_state, trx_rows_locked, trx_rows_modified\nFROM information_schema.INNODB_TRX\nWHERE trx_mysql_thread_id = CONNECTION_ID();\n\nCOMMIT;"
+      ],
+      "note": "临键锁 = 记录锁 + 间隙锁。READ COMMITTED 下间隙锁基本消失，很多互联网业务因此改用 RC 隔离级别。"
+    },
+    {
+      "id": "lock-insert",
+      "topic": "locks",
+      "title": "插入意向锁（Insert Intention Lock）",
+      "description": "INSERT 会先申请插入意向锁，再对新记录加隐式排他锁。插入意向锁之间不冲突，只有撞上其他事务的间隙锁才会等待。",
+      "capture": "rollback",
+      "tags": [
+        "INSERT",
+        "插入意向锁",
+        "间隙锁",
+        "INNODB_TRX"
+      ],
+      "statements": [
+        "START TRANSACTION;\n\nINSERT INTO demo_notes (title, done)\nVALUES ('插入意向锁演示', 0);\n\nSELECT trx_id, trx_state, trx_rows_locked, trx_rows_modified\nFROM information_schema.INNODB_TRX\nWHERE trx_mysql_thread_id = CONNECTION_ID();\n\nROLLBACK;"
+      ],
+      "note": "插入意向锁只在等待时才会出现在锁等待中，单会话只能看到插入后持有的记录锁。用两个会话「先锁间隙、再插入」即可复现等待。"
+    },
+    {
+      "id": "lock-auto-inc",
+      "topic": "locks",
+      "title": "自增锁（AUTO-INC Lock）",
+      "description": "自增列插入需要先分配自增值。innodb_autoinc_lock_mode 决定加锁方式，而且回滚事务不会归还已分配的自增号。",
+      "capture": "rollback",
+      "tags": [
+        "innodb_autoinc_lock_mode",
+        "自增锁",
+        "ROLLBACK",
+        "INSERT"
+      ],
+      "statements": [
+        "SHOW VARIABLES LIKE 'innodb_autoinc_lock_mode';\n\nSELECT MAX(id) AS 插入前最大ID FROM demo_notes;\n\nSTART TRANSACTION;\n\nINSERT INTO demo_notes (title, done)\nVALUES ('自增锁演示 A', 0), ('自增锁演示 B', 0);\n\nSELECT LAST_INSERT_ID() AS 本次第一个自增号;\n\nROLLBACK;\n\nSELECT MAX(id) AS 回滚后最大ID FROM demo_notes;"
+      ],
+      "note": "回滚后两行数据消失，但自增计数器已经前进，下一次插入会从更大的值继续。8.0 默认 lock_mode=2（交错模式），并发插入性能更好。"
+    },
+    {
+      "id": "lock-named",
+      "topic": "locks",
+      "title": "用户命名锁：GET_LOCK / RELEASE_LOCK",
+      "description": "命名锁是应用层互斥锁，按名字跨会话生效，不依赖表或行，也不受事务提交、回滚影响。",
+      "capture": "rollback",
+      "tags": [
+        "GET_LOCK",
+        "RELEASE_LOCK",
+        "IS_USED_LOCK"
+      ],
+      "statements": [
+        "SELECT GET_LOCK('mysql_example_lock', 5) AS 获取结果;\n\nSELECT IS_USED_LOCK('mysql_example_lock') AS 持有线程,\n       IS_FREE_LOCK('mysql_example_lock') AS 是否空闲;\n\nSELECT RELEASE_LOCK('mysql_example_lock') AS 释放结果;\n\nSELECT IS_FREE_LOCK('mysql_example_lock') AS 释放后是否空闲;"
+      ],
+      "note": "命名锁由 MySQL Server 层维护，跟 InnoDB 表锁、行锁无关；连接断开时自动释放，常用于定时任务防重跑。"
+    },
+    {
+      "id": "lock-optimistic",
+      "topic": "locks",
+      "title": "乐观锁：基于版本值的 CAS 更新",
+      "description": "不加数据库锁，更新时把旧值当作版本条件：第一次命中 1 行，第二次用同一个版本条件命中 0 行，应用层据此判断冲突。",
+      "capture": "rollback",
+      "tags": [
+        "乐观锁",
+        "UPDATE",
+        "ROW_COUNT",
+        "START TRANSACTION"
+      ],
+      "statements": [
+        "START TRANSACTION;\n\nSELECT points INTO @old_points FROM customers WHERE id = 2;\n\nUPDATE customers\nSET points = points + 10\nWHERE id = 2 AND points = @old_points;\n\nSELECT ROW_COUNT() AS 第一次更新行数;\n\nUPDATE customers\nSET points = points + 10\nWHERE id = 2 AND points = @old_points;\n\nSELECT ROW_COUNT() AS 第二次更新行数;\n\nROLLBACK;"
+      ],
+      "note": "@old_points 相当于版本号，并发下只有一个事务能更新成功。冲突少时乐观锁吞吐高于 SELECT ... FOR UPDATE 的悲观锁，冲突多时重试成本更高。"
+    },
+    {
+      "id": "lock-deadlock",
+      "topic": "locks",
+      "title": "死锁与锁等待：查看 InnoDB 状态",
+      "description": "两个事务以相反顺序加锁会形成死锁，InnoDB 检测后回滚代价较小的一方并返回 1213。SHOW ENGINE INNODB STATUS 可查看最近的死锁现场。",
+      "capture": "none",
+      "tags": [
+        "死锁",
+        "SHOW ENGINE INNODB STATUS",
+        "FOR UPDATE"
+      ],
+      "statements": [
+        "-- 查看最近的死锁现场（没有发生过死锁时该段落为空）\nSHOW ENGINE INNODB STATUS;\n\nSHOW VARIABLES LIKE 'innodb_lock_wait_timeout';"
+      ],
+      "note": "复现方式：会话 A 锁 id=1、会话 B 锁 id=2，然后 A 去锁 id=2、B 去锁 id=1，双方互相等待触发死锁。只有 PROCESS 权限才能查看完整 InnoDB 状态。"
+    },
+    {
+      "id": "lock-data-locks",
+      "topic": "locks",
+      "title": "8.0 锁观测：performance_schema.data_locks",
+      "description": "MySQL 8.0 的 data_locks 能看到当前事务持有的每一把锁：表级意向锁 IX、主键记录锁一目了然。",
+      "capture": "rollback",
+      "minVersion": "8.0.0",
+      "tags": [
+        "data_locks",
+        "意向锁",
+        "记录锁",
+        "间隙锁"
+      ],
+      "statements": [
+        "START TRANSACTION;\n\nSELECT id, stock\nFROM products\nWHERE id = 8\nFOR UPDATE;\n\nSELECT OBJECT_NAME, INDEX_NAME, LOCK_TYPE, LOCK_MODE, LOCK_STATUS, LOCK_DATA\nFROM performance_schema.data_locks\nWHERE OBJECT_SCHEMA = DATABASE()\n  AND OBJECT_NAME = 'products';\n\nROLLBACK;"
+      ],
+      "note": "等值 FOR UPDATE 只锁主键 id=8：TABLE 级 IX 意向锁 + RECORD 级 X,REC_NOT_GAP 记录锁。把条件改成范围，就能看到间隙锁与临键锁。"
+    },
+    {
+      "id": "lock-data-gap",
+      "topic": "locks",
+      "title": "8.0 锁观测：间隙锁与临键锁",
+      "description": "用 data_locks 对比两种范围加锁：不存在的区间只出现 GAP 间隙锁，已存在的区间出现不带后缀的临键锁。",
+      "capture": "rollback",
+      "minVersion": "8.0.0",
+      "tags": [
+        "data_locks",
+        "间隙锁",
+        "临键锁",
+        "记录锁"
+      ],
+      "statements": [
+        "START TRANSACTION;\n\nSELECT id FROM products\nWHERE id BETWEEN 100 AND 200\nFOR UPDATE;\n\nSELECT id FROM products\nWHERE id BETWEEN 10 AND 12\nFOR UPDATE;\n\nSELECT OBJECT_NAME, INDEX_NAME, LOCK_TYPE, LOCK_MODE, LOCK_DATA\nFROM performance_schema.data_locks\nWHERE OBJECT_SCHEMA = DATABASE()\n  AND OBJECT_NAME = 'products';\n\nROLLBACK;"
+      ],
+      "note": "LOCK_MODE 的后缀就是锁类型：REC_NOT_GAP = 记录锁，GAP = 间隙锁，不带后缀 = 临键锁（记录 + 间隙）；LOCK_DATA = supremum pseudo-record 表示锁到索引末尾。"
+    }
+  ]
+}
